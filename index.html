@@ -1,427 +1,1180 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-  <!-- Basic -->
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <!-- Mobile Metas -->
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-  <!-- Site Metas -->
-  <meta name="keywords" content="" />
-  <meta name="description" content="" />
-  <meta name="author" content="" />
-
-  <title>Vedprabha</title>
-
-  <!-- slider stylesheet -->
-  <link rel="stylesheet" type="text/css"
-    href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.1.3/assets/owl.carousel.min.css" />
-
-  <!-- bootstrap core css -->
-  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
-
-  <!-- Custom styles for this template -->
-  <link href="css/style.css" rel="stylesheet" />
-  <!-- responsive style -->
-  <link href="css/responsive.css" rel="stylesheet" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedprabha Ayurvedic — Traditional Formulations &amp; Phase-Based Care</title>
+  <!-- Tailwind CSS for responsive layout & utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial typography: Fraunces for serif authority, Inter for crisp UI, Noto Sans Devanagari for script accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FBF9F5',
+            linen: '#F3EFE6',
+            ink: '#1E241E',
+            muted: '#5A6258',
+            forest: '#244233',
+            forestDark: '#193024',
+            turmeric: '#B87A28',
+            sand: '#DDD5C5'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            devanagari: ['"Noto Sans Devanagari"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #FBF9F5;
+      color: #1E241E;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .font-editorial { font-family: 'Fraunces', Georgia, serif; }
+    .font-hindi { font-family: 'Noto Sans Devanagari', sans-serif; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .animate-marquee:hover { animation-play-state: paused; }
+  </style>
 </head>
+<body class="antialiased selection:bg-forest selection:text-paper">
 
-<body>
-  <div class="hero_area">
-    <!-- header section strats -->
-    <header class="header_section">
-      <div class="container-fluid">
-        <nav class="navbar navbar-expand-lg custom_nav-container pt-3">
-          <a class="navbar-brand" href="index.html">
-            <img src="images/logo.png" alt="" />
-            <span>
-              Vedprabha
-            </span>
-          </a>
-          <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-          </button>
+  <!-- Top announcement bar -->
+  <div class="bg-forestDark text-paper text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide">
+    <span>Free pan-India shipping over ₹999</span>
+    <span class="mx-2 opacity-50">•</span>
+    <span>Use <strong class="font-semibold text-[#F4D59B]">VEDPRABHA5</strong> for 5% off your first order</span>
+    <span class="hidden md:inline mx-2 opacity-50">•</span>
+    <span class="hidden md:inline">Freshly compounded in small batches • FSSAI &amp; AYUSH compliant</span>
+  </div>
 
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <div class="d-flex ml-auto flex-column flex-lg-row align-items-center">
-              <ul class="navbar-nav  ">
-                <li class="nav-item active">
-                  <a class="nav-link" href="index.html">Home <span class="sr-only">(current)</span></a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="about.html"> About </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="product.html"> Product </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="client.html"> Client </a>
-                </li>
-                <li class="nav-item">
-                  <a class="nav-link" href="contact.html">Contact us</a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </nav>
+  <!-- Sticky editorial header -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand wordmark -->
+      <a href="#" class="flex flex-col leading-none">
+        <span class="font-editorial text-xl sm:text-2xl font-medium tracking-tight text-forest">Vedprabha Ayurvedic</span>
+        <span class="font-hindi text-[11px] text-muted mt-0.5">वेदप्रभा आयुर्वेदिक · क्रमबद्ध पोषण</span>
+      </a>
+
+      <!-- Desktop navigation -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm text-ink/85">
+        <a href="#" class="hover:text-forest transition">Home</a>
+        <a href="#kitchens" class="hover:text-forest transition">About</a>
+        <a href="#sequence" class="hover:text-forest transition">Ayurved</a>
+        <a href="#finder" class="hover:text-forest transition">Nutrition</a>
+        <a href="#shop" class="hover:text-forest transition">Shop</a>
+        <a href="#consultation" class="hover:text-forest transition">Consultation</a>
+        <button id="openContactBtn" type="button" class="hover:text-forest transition">Contact</button>
+      </nav>
+
+      <!-- Actions: Search toggle & Cart drawer button -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="toggleSearchBtn" type="button" class="p-2.5 rounded-full border border-sand hover:border-forest text-ink transition" aria-label="Toggle search">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+        </button>
+        <button id="openCartBtn" type="button" class="inline-flex items-center gap-2 bg-forest hover:bg-forestDark text-paper text-sm font-medium px-4 py-2.5 rounded-full transition">
+          <span>Bag</span>
+          <span id="cartCountBadge" class="bg-paper text-forest text-xs font-semibold px-2 py-0.5 rounded-full">0</span>
+        </button>
       </div>
-    </header>
-    <!-- end header section -->
-    <!-- hero section -->
-    <section class="hero_section">
-      <div class="hero_detail">
-        <h1>
-          <span>
-            h
-          </span>
-          <span>
-            e
-          </span>
-          <span>
-            r
-          </span>
-          <span>
-            b
-          </span>
-          <span>
-            a
-          </span>
-          <span>
-            l
-          </span>
-        </h1>
-        <h3>
-          Natural product
-          </h2>
+    </div>
+
+    <!-- Expandable live search bar -->
+    <div id="searchBarWrap" class="hidden border-t border-sand bg-linen px-4 sm:px-6 lg:px-8 py-3">
+      <div class="max-w-3xl mx-auto flex flex-col sm:flex-row gap-2 sm:items-center">
+        <input id="searchInput" type="text" placeholder="Search gond, battisa, dana methi, saunth, panjiri, ragi..." class="flex-1 bg-paper border border-sand rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-forest" />
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" data-quick-search="Gond" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest">Gond Giri</button>
+          <button type="button" data-quick-search="Battisa" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest">Battisa</button>
+          <button type="button" data-quick-search="Methi" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest">Dana Methi</button>
+          <button type="button" data-quick-search="" class="quick-search px-3 py-1.5 rounded-full text-muted hover:text-ink">Clear</button>
+        </div>
       </div>
-      <div class="hero_btn-box">
-        <a href="">
-          Contact Us
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-7 space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-linen border border-sand text-xs text-forest font-medium">
+        <span class="font-hindi">वेद प्रभा सेवा संकल्प</span>
+        <span>•</span>
+        <span>Indore clinic &amp; monthly care subscription · vedprabha.in</span>
+      </div>
+      <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight text-ink leading-[1.08]">
+        Ancient wisdom, <span class="italic text-forest">counted</span> properly.
+      </h1>
+      <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+        Classical Ayurvedic formulations, Vedprabha Special Laddu, and personalized in-person or online consultations from our Indore clinic — paired with phase-based postpartum care and monthly subscription care.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a href="#finder" class="bg-forest hover:bg-forestDark text-paper font-medium px-6 py-3.5 rounded-full text-sm transition">
+          Find your day
+        </a>
+        <a href="#consultation" class="bg-linen hover:bg-sand/70 text-ink border border-sand font-medium px-6 py-3.5 rounded-full text-sm transition">
+          Book a consultation
         </a>
       </div>
-    </section>
-    <!-- end hero section -->
-  </div>
-  <!-- end hero area -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-sand text-xs text-muted">
+        <div><strong class="block text-ink font-medium">Indore clinic</strong>Silver Star City, Silicon City</div>
+        <div><strong class="block text-ink font-medium">Mon–Sat hours</strong>10 AM–1 PM &amp; 5–8 PM</div>
+        <div><strong class="block text-ink font-medium">Call / WhatsApp</strong>+91 9232665177</div>
+        <div><strong class="block text-ink font-medium">Subscriptions</strong>Monthly Ayurvedic care</div>
+      </div>
+    </div>
 
-
-  <!-- about section -->
-  <section class="about_section layout_padding">
-    <div class="about_container">
-      <div class="container">
-        <div class="detail">
-          <h2 class="custom_heading">
-            About Us
-          </h2>
-          <p>
-            It is a long established fact that a reader will be distracted by the readable content of a page when
-            looking at its layout. The point of g it
-          </p>
+    <!-- Editorial hero card -->
+    <div class="lg:col-span-5">
+      <div class="rounded-3xl bg-linen border border-sand p-6 sm:p-8 space-y-5 shadow-sm">
+        <div class="flex items-center justify-between text-xs text-muted">
+          <span class="uppercase tracking-wider font-medium text-forest">Phase 2 · Days 8–21</span>
+          <span class="font-hindi text-sm text-ink">गोंद गिरी</span>
+        </div>
+        <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#E6DAC3] via-[#D8C5A3] to-[#B7996B] p-6 flex flex-col justify-between text-ink relative overflow-hidden">
+          <img
+            src="https://placehold.co/800x600/E6DAC3/1E241E?text=Gond+Giri+Laddu"
+            alt="Gond Giri Laddu in A2 Bilona Ghee"
+            onerror="this.onerror=null;this.src='https://placehold.co/800x600/F3EFE6/244233?text=Vedprabha+Ayurvedic';"
+            class="absolute inset-0 w-full h-full object-cover opacity-35 mix-blend-multiply"
+          />
+          <div class="relative z-10 flex justify-between items-start">
+            <span class="px-3 py-1 rounded-full bg-paper/90 text-xs font-medium">200 g · 500 g · 1 kg</span>
+            <span class="text-xs bg-forest text-paper px-2.5 py-1 rounded-full">A2 Bilona Ghee</span>
+          </div>
+          <div class="relative z-10">
+            <p class="font-editorial text-2xl sm:text-3xl font-medium">Gond Giri Laddu</p>
+            <p class="text-xs sm:text-sm text-ink/80 mt-1">Puffed edible gum, dry ginger, jaggery, and roasted nuts for back &amp; joint recovery.</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-4 pt-1">
           <div>
-            <a href="">
-              Read More
+            <span class="text-xs text-muted block">Starts at</span>
+            <span class="font-editorial text-2xl font-medium text-ink">₹490</span>
+            <span class="text-xs text-muted ml-1">200 g</span>
+          </div>
+          <button type="button" data-add-id="gond-giri" data-weight="200g" class="add-to-cart-btn bg-forest hover:bg-forestDark text-paper text-sm font-medium px-5 py-3 rounded-full transition">
+            Add to bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- As Featured In marquee -->
+  <section class="border-y border-sand bg-linen/70 py-4 overflow-hidden">
+    <div class="animate-marquee text-xs sm:text-sm text-muted tracking-wide">
+      <div class="flex items-center gap-10 px-5 whitespace-nowrap">
+        <span class="uppercase tracking-[0.2em] text-ink/60 font-medium">As discussed in</span>
+        <span class="font-editorial text-base text-ink">Ayurveda Digest</span>
+        <span class="font-medium text-ink">Pune Maternal Collective</span>
+        <span class="font-editorial text-base text-ink">Deccan Wellness</span>
+        <span class="font-medium text-ink">Jaipur Kitchen Notes</span>
+        <span class="font-editorial text-base text-ink">Indian Pediatrics Forum</span>
+      </div>
+      <div class="flex items-center gap-10 px-5 whitespace-nowrap" aria-hidden="true">
+        <span class="uppercase tracking-[0.2em] text-ink/60 font-medium">As discussed in</span>
+        <span class="font-editorial text-base text-ink">Ayurveda Digest</span>
+        <span class="font-medium text-ink">Pune Maternal Collective</span>
+        <span class="font-editorial text-base text-ink">Deccan Wellness</span>
+        <span class="font-medium text-ink">Jaipur Kitchen Notes</span>
+        <span class="font-editorial text-base text-ink">Indian Pediatrics Forum</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive "Where are you in the forty days?" Finder -->
+  <section id="finder" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="rounded-3xl bg-linen border border-sand p-6 sm:p-10 lg:p-12">
+      <div class="max-w-2xl space-y-2">
+        <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Interactive Day Finder</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink">Where are you in the forty days?</h2>
+        <p class="text-sm sm:text-base text-muted">
+          Tell us the day, and we’ll show what traditionally belongs to it. Every household counts a little differently — adjust the counter or pick a stage.
+        </p>
+      </div>
+
+      <!-- Stage pills -->
+      <div id="stagePills" class="flex flex-wrap gap-2 mt-6">
+        <button type="button" data-stage="1-7" class="stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-sand bg-paper hover:border-forest transition">Days 1–7</button>
+        <button type="button" data-stage="8-21" class="stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-forest bg-forest text-paper transition">Days 8–21</button>
+        <button type="button" data-stage="22-40" class="stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-sand bg-paper hover:border-forest transition">Days 22–40</button>
+        <button type="button" data-stage="40+" class="stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-sand bg-paper hover:border-forest transition">40+ Feeding</button>
+        <button type="button" data-stage="pregnant" class="stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-sand bg-paper hover:border-forest transition">Pregnant</button>
+        <button type="button" data-stage="gift" class="stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-sand bg-paper hover:border-forest transition">Sending a gift</button>
+      </div>
+
+      <!-- Day stepper + dynamic recommendation card -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-4 rounded-2xl bg-paper border border-sand p-6 flex flex-col justify-between space-y-5">
+          <div>
+            <label class="text-xs uppercase tracking-wider text-muted block">Exact postpartum day</label>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <button id="dayMinusBtn" type="button" class="w-12 h-12 rounded-full border border-sand hover:border-forest text-xl font-medium flex items-center justify-center transition" aria-label="Decrease day">−</button>
+              <div class="text-center">
+                <span id="dayValueDisplay" class="font-editorial text-4xl font-medium text-ink">12</span>
+                <span class="block text-xs text-muted mt-0.5">Day after delivery</span>
+              </div>
+              <button id="dayPlusBtn" type="button" class="w-12 h-12 rounded-full border border-sand hover:border-forest text-xl font-medium flex items-center justify-center transition" aria-label="Increase day">+</button>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-sand text-xs text-muted space-y-1">
+            <p id="dayRemainingText">28 days of jaapa sequence remaining.</p>
+            <p>Sending to someone else? Add her delivery date inside your bag note.</p>
+          </div>
+        </div>
+
+        <div id="finderResultCard" class="lg:col-span-8 rounded-2xl bg-paper border border-sand p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Catalog ("What families actually buy") -->
+  <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div class="space-y-1.5">
+        <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Small-Batch Shop</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink">What families actually buy</h2>
+        <p class="text-sm text-muted max-w-2xl">
+          Sold in 200 g, 500 g, and 1 kg jars. Most households pair two or three preparations across the forty days rather than relying on a single jar.
+        </p>
+      </div>
+      <!-- Category filter tabs -->
+      <div id="categoryTabs" class="flex flex-wrap gap-2">
+        <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-forest text-paper font-medium">Everything</button>
+        <button type="button" data-cat="jaapa" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest">Jaapa</button>
+        <button type="button" data-cat="feeding" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest">Feeding</button>
+        <button type="button" data-cat="pregnancy" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest">Pregnancy</button>
+        <button type="button" data-cat="gifting" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest">Gifting</button>
+      </div>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- Four Kitchens -->
+  <section id="kitchens" class="bg-linen border-y border-sand py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10 space-y-2">
+        <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Stage-Specific Formulation</p>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink">Four kitchens, not one shelf</h2>
+        <p class="text-sm sm:text-base text-muted">
+          What a body needs in week one after delivery is not what it needs at day thirty, and neither is what it needs while carrying.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="rounded-2xl bg-paper border border-sand p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="font-hindi text-2xl text-turmeric block">जापा</span>
+            <h3 class="font-editorial text-xl font-medium text-ink mt-1">Jaapa · First 40 days</h3>
+            <p class="text-sm text-muted mt-2">Gond, battisa, dana methi, saunth, and panjiri — confinement foods made to the full recipe.</p>
+          </div>
+          <div class="text-xs font-medium text-forest pt-3 border-t border-sand">From ₹450 · 200 g to 1 kg</div>
+        </div>
+        <div class="rounded-2xl bg-paper border border-sand p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="font-hindi text-2xl text-turmeric block">दूध</span>
+            <h3 class="font-editorial text-xl font-medium text-ink mt-1">Feeding · Beyond 40 days</h3>
+            <p class="text-sm text-muted mt-2">Ragi, multigrain, dry fruit, and haldi preparations for the long months of nursing and rebuilding.</p>
+          </div>
+          <div class="text-xs font-medium text-forest pt-3 border-t border-sand">From ₹490 · 200 g to 1 kg</div>
+        </div>
+        <div class="rounded-2xl bg-paper border border-sand p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="font-hindi text-2xl text-turmeric block">गर्भ</span>
+            <h3 class="font-editorial text-xl font-medium text-ink mt-1">Pregnancy · All trimesters</h3>
+            <p class="text-sm text-muted mt-2">Lighter preparations for the carrying months — dhaniya, oats, coconut, ragi, and dry fruit.</p>
+          </div>
+          <div class="text-xs font-medium text-forest pt-3 border-t border-sand">From ₹299 · 70 g to 1 kg</div>
+        </div>
+        <div class="rounded-2xl bg-paper border border-sand p-6 flex flex-col justify-between space-y-4">
+          <div>
+            <span class="font-hindi text-2xl text-turmeric block">उपहार</span>
+            <h3 class="font-editorial text-xl font-medium text-ink mt-1">Gifting · For a new mother</h3>
+            <p class="text-sm text-muted mt-2">Thoughtful boxes you send when someone in the family has just delivered and you cannot cook there.</p>
+          </div>
+          <div class="text-xs font-medium text-forest pt-3 border-t border-sand">From ₹750 · Ships pan-India</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Forty Days Sequence Table -->
+  <section id="sequence" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="max-w-2xl mb-8 space-y-2">
+      <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Traditional Order</p>
+      <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-ink">What is eaten when, and why</h2>
+      <p class="text-sm sm:text-base text-muted">
+        Jaapa is a sequence rather than a single food. The order matters because digestion and recovery shift across the six weeks.
+      </p>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl border border-sand bg-paper">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-linen border-b border-sand text-xs uppercase tracking-wider text-muted">
+            <th class="py-3.5 px-4 sm:px-6">Days</th>
+            <th class="py-3.5 px-4 sm:px-6">Preparation</th>
+            <th class="py-3.5 px-4 sm:px-6">Why, traditionally</th>
+            <th class="py-3.5 px-4 sm:px-6 text-right">From</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-sand">
+          <tr>
+            <td class="py-4 px-4 sm:px-6 font-medium whitespace-nowrap">1–7</td>
+            <td class="py-4 px-4 sm:px-6"><span class="font-medium text-ink">Harira, ajwain &amp; haldi</span> <span class="font-hindi text-xs text-muted ml-1">हरीरा · अजवाइन</span></td>
+            <td class="py-4 px-4 sm:px-6 text-muted">Thin, warm, and digestible. The first week asks for nothing heavy while tissues settle.</td>
+            <td class="py-4 px-4 sm:px-6 text-right font-medium whitespace-nowrap">₹490</td>
+          </tr>
+          <tr>
+            <td class="py-4 px-4 sm:px-6 font-medium whitespace-nowrap">8–21</td>
+            <td class="py-4 px-4 sm:px-6"><span class="font-medium text-ink">Gond giri laddu</span> <span class="font-hindi text-xs text-muted ml-1">गोंद गिरी</span></td>
+            <td class="py-4 px-4 sm:px-6 text-muted">Held until week two when richness can be handled; traditionally supports back and joints.</td>
+            <td class="py-4 px-4 sm:px-6 text-right font-medium whitespace-nowrap">₹490</td>
+          </tr>
+          <tr>
+            <td class="py-4 px-4 sm:px-6 font-medium whitespace-nowrap">8–21</td>
+            <td class="py-4 px-4 sm:px-6"><span class="font-medium text-ink">Dana methi laddu</span> <span class="font-hindi text-xs text-muted ml-1">दाना मेथी</span></td>
+            <td class="py-4 px-4 sm:px-6 text-muted">Soaked and roasted fenugreek paired through the middle weeks for warmth and lactation support.</td>
+            <td class="py-4 px-4 sm:px-6 text-right font-medium whitespace-nowrap">₹485</td>
+          </tr>
+          <tr>
+            <td class="py-4 px-4 sm:px-6 font-medium whitespace-nowrap">22–40</td>
+            <td class="py-4 px-4 sm:px-6"><span class="font-medium text-ink">Battisa laddu</span> <span class="font-hindi text-xs text-muted ml-1">बत्तीसा</span></td>
+            <td class="py-4 px-4 sm:px-6 text-muted">Thirty-two herbs and roots — concentrated and bitter, kept for later weeks of recovery.</td>
+            <td class="py-4 px-4 sm:px-6 text-right font-medium whitespace-nowrap">₹495</td>
+          </tr>
+          <tr>
+            <td class="py-4 px-4 sm:px-6 font-medium whitespace-nowrap">22–40</td>
+            <td class="py-4 px-4 sm:px-6"><span class="font-medium text-ink">Nari kalyan panjiri</span> <span class="font-hindi text-xs text-muted ml-1">पंजीरी</span></td>
+            <td class="py-4 px-4 sm:px-6 text-muted">Loose coconut and spice blend to stir into warm milk on tired nights.</td>
+            <td class="py-4 px-4 sm:px-6 text-right font-medium whitespace-nowrap">₹450</td>
+          </tr>
+          <tr>
+            <td class="py-4 px-4 sm:px-6 font-medium whitespace-nowrap">40+</td>
+            <td class="py-4 px-4 sm:px-6"><span class="font-medium text-ink">Ragi &amp; multigrain laddu</span> <span class="font-hindi text-xs text-muted ml-1">रागी · मल्टीग्रेन</span></td>
+            <td class="py-4 px-4 sm:px-6 text-muted">Shifts from intensive confinement to everyday sustaining nourishment during feeding.</td>
+            <td class="py-4 px-4 sm:px-6 text-right font-medium whitespace-nowrap">₹490</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-muted mt-3">
+      Doctors and households differ. If you are recovering from a C-section or managing gestational diabetes or hypertension, confirm with your physician first.
+    </p>
+  </section>
+
+  <!-- Whole Forty-Day Box -->
+  <section id="box" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="rounded-3xl bg-forest text-paper p-7 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-4">
+        <span class="inline-block text-xs uppercase tracking-[0.2em] text-[#F4D59B] font-semibold">प्रसवित्री · Complete Sequence</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-medium">One box, packed in the order the days go</h2>
+        <p class="text-sm sm:text-base text-paper/85 leading-relaxed">
+          Everything arrives together, labelled by phase, so nobody has to calculate quantities at 3 a.m. Made to order and dispatched in 4–7 working days with free pan-India shipping.
+        </p>
+        <div class="overflow-hidden rounded-2xl border border-paper/20 bg-forestDark/50">
+          <img
+            src="https://placehold.co/960x360/193024/F4D59B?text=Prasavitri+40-Day+Phase-Labelled+Box"
+            alt="Prasavitri 40-Day Box with phase-labelled jars"
+            onerror="this.onerror=null;this.src='https://placehold.co/960x360/244233/FBF9F5?text=Vedprabha+40-Day+Care';"
+            class="w-full h-36 sm:h-44 object-cover"
+          />
+        </div>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-paper/90 pt-2">
+          <li>• Days 1–7: Harira, ajwain &amp; haldi (500 g)</li>
+          <li>• Days 8–21: Gond giri laddu (1 kg)</li>
+          <li>• Days 8–21: Dana methi laddu (500 g)</li>
+          <li>• Days 22–40: Battisa &amp; panjiri (1.3 kg)</li>
+        </ul>
+      </div>
+      <div class="lg:col-span-5 rounded-2xl bg-paper text-ink p-6 sm:p-7 space-y-4">
+        <div class="flex items-baseline justify-between">
+          <div>
+            <span class="text-xs uppercase tracking-wider text-muted">Prasavitri 40-Day Box</span>
+            <p class="font-editorial text-3xl font-medium">₹11,500</p>
+          </div>
+          <span class="text-xs bg-linen border border-sand px-3 py-1 rounded-full text-forest font-medium">~₹288 / day</span>
+        </div>
+        <p class="text-xs text-muted">Need a shorter run? The Jannani 30-day box is available at ₹9,550.</p>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button type="button" data-add-id="prasavitri-box" data-weight="40-Day Box" class="add-to-cart-btn flex-1 bg-forest hover:bg-forestDark text-paper text-sm font-medium py-3 px-4 rounded-full transition">
+            Add 40-day box to bag
+          </button>
+          <button type="button" data-add-id="jannani-box" data-weight="30-Day Box" class="add-to-cart-btn bg-linen hover:bg-sand text-ink border border-sand text-sm font-medium py-3 px-4 rounded-full transition">
+            30-day · ₹9,550
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Being Straight With You + Reviews -->
+  <section class="bg-linen border-y border-sand py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-5 space-y-4">
+        <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Candid Note</p>
+        <h2 class="font-editorial text-3xl font-medium text-ink">Being straight with you</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Tradition records what households practiced; it is not a clinical trial. A laddu will not heal a C-section incision, replace prescribed iron, or guarantee milk output on a timer. What it can do is put warm, honest food in front of a new mother when nobody has time to roast spices.
+        </p>
+        <div class="rounded-2xl bg-paper border border-sand p-5 text-xs text-muted space-y-1.5">
+          <strong class="text-ink block">Boundary of care</strong>
+          If your obstetrician advises limiting ghee, gond, fenugreek, or jaggery, follow your doctor’s guidance.
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-editorial text-2xl font-medium text-ink">Reviews — including mixed ones</h3>
+            <p class="text-xs text-muted">Battisa is genuinely bitter; we publish honest feedback rather than hiding it.</p>
+          </div>
+          <div class="text-right">
+            <span class="font-editorial text-2xl font-medium text-ink">4.5</span>
+            <span class="text-xs text-muted block">/ 5 · 134 verified notes</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="rounded-2xl bg-paper border border-sand p-5 space-y-2">
+            <div class="text-turmeric text-sm">★★★★★</div>
+            <p class="text-xs text-ink leading-relaxed">“Gond giri smelled freshly roasted and wasn’t overly sweet. Easy on the stomach after week one.”</p>
+            <p class="text-[11px] text-muted">Farida N. · Verified buyer</p>
+          </div>
+          <div class="rounded-2xl bg-paper border border-sand p-5 space-y-2">
+            <div class="text-turmeric text-sm">★★★★★</div>
+            <p class="text-xs text-ink leading-relaxed">“Having jars labelled by week saved our family so much guesswork during night feeds.”</p>
+            <p class="text-[11px] text-muted">Payal J. · Verified buyer</p>
+          </div>
+          <div class="rounded-2xl bg-paper border border-sand p-5 space-y-2">
+            <div class="text-turmeric text-sm">★★★☆☆</div>
+            <p class="text-xs text-ink leading-relaxed">“Battisa is very bitter — my mother loved it, though I needed warm milk right after.”</p>
+            <p class="text-[11px] text-muted">Kirti S. · Verified buyer</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Glossary -->
+  <section id="glossary" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="max-w-2xl mb-8 space-y-1.5">
+      <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Kitchen Glossary</p>
+      <h2 class="font-editorial text-3xl font-medium text-ink">Words your grandmother used, written down</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="rounded-2xl border border-sand bg-paper p-5 space-y-1.5">
+        <div class="flex items-baseline justify-between">
+          <h3 class="font-editorial text-lg font-medium">Gond</h3>
+          <span class="font-hindi text-sm text-muted">गोंद</span>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">Edible tree gum puffed in ghee until crisp; traditionally introduced after the first week.</p>
+      </div>
+      <div class="rounded-2xl border border-sand bg-paper p-5 space-y-1.5">
+        <div class="flex items-baseline justify-between">
+          <h3 class="font-editorial text-lg font-medium">Battisa</h3>
+          <span class="font-hindi text-sm text-muted">बत्तीसा</span>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">Thirty-two classical herbs and roots ground together — concentrated and bitter, reserved for later weeks.</p>
+      </div>
+      <div class="rounded-2xl border border-sand bg-paper p-5 space-y-1.5">
+        <div class="flex items-baseline justify-between">
+          <h3 class="font-editorial text-lg font-medium">Dana Methi</h3>
+          <span class="font-hindi text-sm text-muted">दाना मेथी</span>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">Whole fenugreek seeds conditioned and roasted to temper bitterness for mid-jaapa recovery.</p>
+      </div>
+      <div class="rounded-2xl border border-sand bg-paper p-5 space-y-1.5">
+        <div class="flex items-baseline justify-between">
+          <h3 class="font-editorial text-lg font-medium">Saunth</h3>
+          <span class="font-hindi text-sm text-muted">सौंठ</span>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">Dried ginger root used for warmth and digestive fire across confinement preparations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vedprabha.in Clinic, Consultation & FAQ -->
+  <section id="consultation" class="bg-linen border-t border-sand py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 rounded-3xl bg-paper border border-sand p-6 sm:p-8 space-y-4">
+        <img
+          src="https://placehold.co/720x320/F3EFE6/244233?text=Indore+Ayurvedic+Clinic+%26+Care"
+          alt="Vedprabha Ayurvedic clinic in Indore"
+          onerror="this.onerror=null;this.src='https://placehold.co/720x320/DDD5C5/1E241E?text=Vedprabha+Clinic';"
+          class="w-full h-36 object-cover rounded-2xl border border-sand"
+        />
+        <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">From vedprabha.in</p>
+        <h2 class="font-editorial text-3xl font-medium text-ink">Consultations &amp; monthly subscription</h2>
+        <p class="text-sm text-muted leading-relaxed">
+          Personalized Ayurvedic guidance rooted in traditional wisdom and lifestyle nutrition — available in person or online, alongside monthly fresh-delivered care.
+        </p>
+        <div class="space-y-2 text-xs text-ink border-t border-sand pt-4">
+          <p><strong>Address:</strong> 374, Silver Star City, Silicon City, Indore, Madhya Pradesh, India</p>
+          <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919232665177" class="underline text-forest">+91 9232665177</a></p>
+          <p><strong>Hours:</strong> Monday – Saturday, 10:00 AM – 1:00 PM &amp; 5:00 PM – 8:00 PM</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5 pt-2">
+          <a href="https://wa.me/919232665177?text=Namaste%20Vedprabha%20Ayurveda%2C%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" rel="noopener" class="bg-forest hover:bg-forestDark text-paper text-sm font-medium px-5 py-3 rounded-full transition">
+            Book on WhatsApp
+          </a>
+          <button type="button" data-add-id="vedprabha-special-laddu" data-weight="500g" class="add-to-cart-btn bg-linen hover:bg-sand text-ink border border-sand text-sm font-medium px-4 py-3 rounded-full transition">
+            Add Special Laddu
+          </button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 space-y-3">
+        <h3 class="font-editorial text-2xl font-medium text-ink mb-2">Common clinic &amp; care questions</h3>
+        <details class="rounded-2xl bg-paper border border-sand p-5" open>
+          <summary class="font-medium text-sm text-ink cursor-pointer">Do you provide personalized Ayurvedic consultations?</summary>
+          <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+            Yes. Both in-person visits at our Indore clinic and online consultations are available Monday to Saturday.
+          </p>
+        </details>
+        <details class="rounded-2xl bg-paper border border-sand p-5">
+          <summary class="font-medium text-sm text-ink cursor-pointer">How does the monthly Ayurvedic subscription work?</summary>
+          <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+            Families can align recurring deliveries of Vedprabha Special Laddu, nutrition blends, and postnatal jars with their consultation plan.
+          </p>
+        </details>
+        <details class="rounded-2xl bg-paper border border-sand p-5">
+          <summary class="font-medium text-sm text-ink cursor-pointer">Is Ayurvedic care suitable for everyone?</summary>
+          <p class="text-xs sm:text-sm text-muted mt-2 leading-relaxed">
+            Formulations are tailored around constitution, digestion, and life stage — always verify C-section, pregnancy, or chronic-condition adjustments with your physician.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-forestDark text-paper/85 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
+      <div class="md:col-span-2 space-y-2">
+        <p class="font-editorial text-2xl text-paper">Vedprabha Ayurvedic</p>
+        <p class="text-xs text-paper/70 max-w-md leading-relaxed">
+          374, Silver Star City, Silicon City, Indore, MP · Call/WhatsApp +91 9232665177 · Rebuilt with content from vedprabha.in.
+        </p>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="uppercase tracking-wider text-paper/50 font-semibold">Navigate</p>
+        <ul class="space-y-1.5">
+          <li><a href="#" class="hover:text-paper">Home</a></li>
+          <li><a href="#kitchens" class="hover:text-paper">About</a></li>
+          <li><a href="#sequence" class="hover:text-paper">Ayurved</a></li>
+          <li><a href="#finder" class="hover:text-paper">Nutrition</a></li>
+          <li><a href="#shop" class="hover:text-paper">Herbal · Shop</a></li>
+          <li><a href="#consultation" class="hover:text-paper">Consultation</a></li>
+        </ul>
+      </div>
+      <div class="space-y-2 text-xs">
+        <p class="uppercase tracking-wider text-paper/50 font-semibold">Contact</p>
+        <p><a href="mailto:healingwithvedprabha@gmail.com" class="hover:text-paper underline">healingwithvedprabha@gmail.com</a></p>
+        <p><a href="tel:+919232665177" class="hover:text-paper underline">+91 9232665177</a></p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="https://youtube.com/@healingwithvedprabha?si=5cIUoDeGcCuAMfiV" target="_blank" rel="noopener" class="text-[#F4D59B] hover:underline">YouTube</a>
+          <a href="https://www.instagram.com/healingwithvedprabha?jplx=MWI1bGoxdjR1ZjA0cg==" target="_blank" rel="noopener" class="text-[#F4D59B] hover:underline">Instagram</a>
+          <a href="https://www.google.com/maps?ll=22.642643,75.837891&z=10&t=m&hl=en-GB&gl=US&mapclient=embed&q=374,silver+star+city+,sllicon++city+indore" target="_blank" rel="noopener" class="text-[#F4D59B] hover:underline">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Contact Modal -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden">
+    <div id="contactBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[1px]"></div>
+    <div class="relative z-10 max-w-lg mx-auto mt-16 sm:mt-24 px-4">
+      <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Vedprabha Ayurvedic</p>
+            <h3 class="font-editorial text-2xl font-medium text-ink mt-1">Contact &amp; Clinic</h3>
+          </div>
+          <button id="closeContactBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close contact modal">✕</button>
+        </div>
+
+        <div class="space-y-3 text-sm text-ink">
+          <div class="rounded-2xl bg-linen border border-sand p-4 space-y-1">
+            <p class="text-xs uppercase tracking-wider text-muted font-medium">Direct Contact</p>
+            <p>Email: <a href="mailto:healingwithvedprabha@gmail.com" class="text-forest underline">healingwithvedprabha@gmail.com</a></p>
+            <p>Phone / WhatsApp: <a href="tel:+919232665177" class="text-forest underline">+91 9232665177</a></p>
+            <p class="text-xs text-muted pt-1">374, Silver Star City, Silicon City, Indore, MP</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center text-xs font-medium">
+            <a href="https://youtube.com/@healingwithvedprabha?si=5cIUoDeGcCuAMfiV" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-3 text-ink transition">
+              YouTube
+            </a>
+            <a href="https://www.instagram.com/healingwithvedprabha?jplx=MWI1bGoxdjR1ZjA0cg==" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-3 text-ink transition">
+              Instagram
+            </a>
+            <a href="https://www.google.com/maps?ll=22.642643,75.837891&z=10&t=m&hl=en-GB&gl=US&mapclient=embed&q=374,silver+star+city+,sllicon++city+indore" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-3 text-ink transition">
+              Google Maps
             </a>
           </div>
         </div>
-        <div class="detail-2">
-          <p>
-            It is a long established fact that a reader will be distracted by the readable content of a page when
-            looking at its layout. The point of g it
-          </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[1px]"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-paper border-l border-sand shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-sand flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-xl font-medium">Your Bag</h3>
+          <p class="text-xs text-muted">Free shipping over ₹999 • Code VEDPRABHA5</p>
         </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close bag">✕</button>
       </div>
-    </div>
-  </section>
 
-
-  <!-- end about section -->
-
-  <!-- product section -->
-  <section class="product_section layout_padding">
-    <div class="d-flex justify-content-center">
-      <h2 class="custom_heading">
-        Our Products
-      </h2>
-    </div>
-    <div class="container layout_padding2">
-      <div class="img-box box-1">
-        <img src="images/p-1.jpg" alt="">
+      <div id="cartItemsWrap" class="flex-1 overflow-y-auto p-5 space-y-3">
+        <!-- Populated by JS -->
       </div>
-      <div class="img-box box-2">
-        <img src="images/p-2.jpg" alt="">
-      </div>
-      <div class="img-box box-3">
-        <img src="images/p-3.jpg" alt="">
-      </div>
-      <div class="img-box box-4">
-        <img src="images/p-4.jpg" alt="">
-      </div>
-    </div>
-    <div class="d-flex justify-content-center">
-      <a href="">
-        See More
-      </a>
-    </div>
-  </section>
 
-
-  <!-- end product section -->
-
-  <!-- why section -->
-
-  <section class="why_section layout_padding">
-    <div class="container">
-      <div class="d-flex flex-column align-items-center text-center">
-        <h2 class="custom_heading ">
-          Why choose Us
-        </h2>
-        <p class="">
-          It is a long established fact that a reader will be distracted by the readable content of a page when looking
-          at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as
-          opposed to using 'Content here, content here', making it
-        </p>
-      </div>
-    </div>
-    <div class="why_container my-4">
-      <div class="img_box">
-        <img src="images/why-img.jpg" alt="">
-      </div>
-    </div>
-    <div class="d-flex justify-content-center">
-      <a href="">
-        Read More
-      </a>
-    </div>
-  </section>
-
-  <!-- end why section -->
-
-
-
-  <!-- contact section -->
-
-  <section class="contact_section layout_padding">
-    <div class="container">
-      <div class="col-md-6">
-        <div class="d-flex mb-4 ml-4 ml-md-0">
-          <h2 class="custom_heading text-center">
-            CONTACT US
-          </h2>
+      <div class="p-5 border-t border-sand bg-linen space-y-3">
+        <div class="flex gap-2">
+          <input id="promoInput" type="text" placeholder="Promo code (e.g. VEDPRABHA5)" class="flex-1 bg-paper border border-sand rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-forest" />
+          <button id="applyPromoBtn" type="button" class="px-4 py-2 rounded-xl bg-paper border border-sand hover:border-forest text-xs font-medium">Apply</button>
         </div>
-        <form action="">
-          <div>
-            <input type="text" placeholder="Name" />
+        <p id="promoFeedback" class="text-xs text-forest hidden"></p>
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-muted">Estimated total</span>
+          <span id="cartTotalDisplay" class="font-editorial text-xl font-medium text-ink">₹0</span>
+        </div>
+        <button id="checkoutBtn" type="button" class="w-full bg-forest hover:bg-forestDark text-paper text-sm font-medium py-3.5 rounded-full transition">
+          Order on WhatsApp
+        </button>
+        <div id="checkoutStatusBox" class="hidden rounded-xl bg-paper border border-forest/40 p-3 text-xs text-forest"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Catalog data for Vedprabha Ayurvedic
+    const PRODUCTS = [
+      {
+        id: 'gond-giri',
+        name: 'Gond Giri Laddu',
+        hindi: 'गोंद गिरी',
+        category: 'jaapa',
+        phase: 'Days 8–21',
+        badge: 'Save 16%',
+        image: 'https://placehold.co/600x360/F3EFE6/244233?text=Gond+Giri+Laddu',
+        desc: 'Puffed edible gum, dry ginger, jaggery, and roasted nuts for back and joint recovery.',
+        prices: { '200g': 490, '500g': 880, '1kg': 1550 }
+      },
+      {
+        id: 'ajwain-laddu',
+        name: 'Ajwain Laddu',
+        hindi: 'अजवाइन लड्डू',
+        category: 'jaapa',
+        phase: 'Days 8–21',
+        badge: 'Save 17%',
+        image: 'https://placehold.co/600x360/F3EFE6/244233?text=Ajwain+Laddu',
+        desc: 'Carom-seed warming laddu traditionally paired in early-to-mid confinement for digestion.',
+        prices: { '200g': 475, '500g': 785, '1kg': 1300 }
+      },
+      {
+        id: 'dana-methi',
+        name: 'Dana Methi Laddu',
+        hindi: 'दाना मेथी',
+        category: 'jaapa',
+        phase: 'Days 8–21',
+        badge: 'Save 16%',
+        image: 'https://placehold.co/600x360/F3EFE6/244233?text=Dana+Methi+Laddu',
+        desc: 'Conditioned whole fenugreek seeds roasted in ghee for mid-jaapa warmth and support.',
+        prices: { '200g': 485, '500g': 795, '1kg': 1400 }
+      },
+      {
+        id: 'battisa-laddu',
+        name: 'Battisa Laddu',
+        hindi: 'बत्तीसा लड्डू',
+        category: 'jaapa',
+        phase: 'Days 22–40',
+        badge: 'Concentrated',
+        image: 'https://placehold.co/600x360/F3EFE6/244233?text=Battisa+Laddu',
+        desc: 'Thirty-two classical herbs and roots — deliberately bitter, kept for later weeks.',
+        prices: { '200g': 495, '500g': 900, '1kg': 1390 }
+      },
+      {
+        id: 'ragi-feeding',
+        name: 'Ragi & Multigrain Laddu',
+        hindi: 'रागी · मल्टीग्रेन',
+        category: 'feeding',
+        phase: 'Days 40+',
+        badge: 'Daily',
+        image: 'https://placehold.co/600x360/F3EFE6/244233?text=Ragi+Multigrain+Laddu',
+        desc: 'Sprouted ragi and five-grain nourishment for sustained nursing beyond the forty days.',
+        prices: { '200g': 490, '500g': 860, '1kg': 1480 }
+      },
+      {
+        id: 'dhaniya-pregnancy',
+        name: 'Dhaniya & Dry Fruit Laddu',
+        hindi: 'धनिया · ड्राई फ्रूट',
+        category: 'pregnancy',
+        phase: 'All trimesters',
+        badge: 'Gentle',
+        image: 'https://placehold.co/600x360/F3EFE6/244233?text=Dhaniya+Dry+Fruit+Laddu',
+        desc: 'Lighter, cooling coriander-seed and nut preparation crafted for carrying months.',
+        prices: { '200g': 460, '500g': 820, '1kg': 1390 }
+      },
+      {
+        id: 'vedprabha-special-laddu',
+        name: 'Vedprabha Special Laddu',
+        hindi: 'वेदप्रभा विशेष लड्डू',
+        category: 'gifting',
+        phase: 'Clinic & Monthly',
+        badge: 'vedprabha.in',
+        image: 'https://placehold.co/600x360/F3EFE6/244233?text=Vedprabha+Special+Laddu',
+        desc: 'Signature clinic-backed Ayurvedic laddu featured on vedprabha.in for daily vitality and gifting.',
+        prices: { '200g': 495, '500g': 890, '1kg': 1590 }
+      }
+    ];
+
+    const BUNDLES = {
+      'prasavitri-box': { id: 'prasavitri-box', name: 'Prasavitri 40-Day Box', weight: '40-Day Box', price: 11500 },
+      'jannani-box': { id: 'jannani-box', name: 'Jannani 30-Day Box', weight: '30-Day Box', price: 9550 }
+    };
+
+    const STAGE_INFO = {
+      '1-7': {
+        tag: 'Days 1–7 · First week',
+        title: 'Harira, Ajwain & Haldi',
+        hindi: 'हरीरा · अजवाइन · हल्दी',
+        copy: 'Warm, thin, and easy on a sore abdomen. Most households hold heavy gond until digestion settles.',
+        productId: 'ajwain-laddu',
+        weight: '200g',
+        next: 'Next shift: Day 8 — gond giri and dana methi begin.'
+      },
+      '8-21': {
+        tag: 'Days 8–21 · Middle weeks',
+        title: 'Gond Giri Laddu',
+        hindi: 'गोंद गिरी',
+        copy: 'The strength laddu every grandmother names. Paired with dana methi for back and joint recovery.',
+        productId: 'gond-giri',
+        weight: '200g',
+        next: 'Next shift: Day 22 — battisa and panjiri begin.'
+      },
+      '22-40': {
+        tag: 'Days 22–40 · Closing weeks',
+        title: 'Battisa Laddu',
+        hindi: 'बत्तीसा लड्डू',
+        copy: 'Thirty-two concentrated herbs in jaggery and ghee — bitter by design for deep restorative weeks.',
+        productId: 'battisa-laddu',
+        weight: '200g',
+        next: 'Next shift: Day 41+ — transition to ragi & multigrain.'
+      },
+      '40+': {
+        tag: 'Day 40+ · Feeding stage',
+        title: 'Ragi & Multigrain Laddu',
+        hindi: 'रागी · मल्टीग्रेन',
+        copy: 'Once confinement closes, nourishment shifts toward everyday stamina for months of feeding.',
+        productId: 'ragi-feeding',
+        weight: '500g',
+        next: 'Tip: Rotate with dry-fruit jars to avoid palate fatigue.'
+      },
+      pregnant: {
+        tag: 'Antenatal · Carrying months',
+        title: 'Dhaniya & Dry Fruit Laddu',
+        hindi: 'धनिया · ड्राई फ्रूट',
+        copy: 'Balanced, lighter formulations suited for pregnancy — always check individual spices with your OB-GYN.',
+        productId: 'dhaniya-pregnancy',
+        weight: '200g',
+        next: 'Note: Avoid battisa during pregnancy.'
+      },
+      gift: {
+        tag: 'Gifting · Pan-India dispatch',
+        title: 'Prasavitri 40-Day Box',
+        hindi: 'प्रसवित्री उपहार',
+        copy: 'Phase-labelled jars packed to order so distant family can support a new mother without guesswork.',
+        productId: 'prasavitri-box',
+        weight: '40-Day Box',
+        next: 'Includes complimentary handwritten note inside the bag.'
+      }
+    };
+
+    // Application state
+    let state = {
+      day: 12,
+      stage: '8-21',
+      category: 'all',
+      search: '',
+      cart: [],
+      promoApplied: false
+    };
+
+    function formatINR(amount) {
+      return '₹' + Number(amount).toLocaleString('en-IN');
+    }
+
+    function stageFromDay(day) {
+      if (day <= 7) return '1-7';
+      if (day <= 21) return '8-21';
+      if (day <= 40) return '22-40';
+      return '40+';
+    }
+
+    function renderFinder() {
+      const info = STAGE_INFO[state.stage] || STAGE_INFO['8-21'];
+      document.getElementById('dayValueDisplay').textContent = state.day;
+      const remaining = Math.max(0, 40 - state.day);
+      document.getElementById('dayRemainingText').textContent =
+        state.day <= 40
+          ? `${remaining} days of jaapa sequence remaining.`
+          : 'Past the initial 40-day confinement window.';
+
+      document.querySelectorAll('.stage-btn').forEach((btn) => {
+        const active = btn.dataset.stage === state.stage;
+        btn.className = active
+          ? 'stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-forest bg-forest text-paper transition'
+          : 'stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-sand bg-paper hover:border-forest transition';
+      });
+
+      const prod = PRODUCTS.find((p) => p.id === info.productId) || BUNDLES[info.productId];
+      const price = prod.prices ? prod.prices[info.weight] : prod.price;
+
+      document.getElementById('finderResultCard').innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-forest">${info.tag}</span>
+            <span class="font-hindi text-sm text-muted">${info.hindi}</span>
           </div>
+          <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">${info.title}</h3>
+          <p class="text-sm text-muted leading-relaxed">${info.copy}</p>
+          <p class="text-xs text-turmeric font-medium">${info.next}</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-sand">
           <div>
-            <input type="email" placeholder="Email" />
+            <span class="font-editorial text-2xl font-medium text-ink">${formatINR(price)}</span>
+            <span class="text-xs text-muted ml-1.5">${info.weight}</span>
           </div>
-          <div>
-            <input type="text" placeholder="Pone Number" />
-          </div>
-          <div>
-            <input type="text" class="message-box" placeholder="Message" />
-          </div>
-          <div class="d-flex justify-content-center mt-4 ">
-            <button>
-              SEND
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" data-add-id="${info.productId}" data-weight="${info.weight}" class="add-to-cart-btn bg-forest hover:bg-forestDark text-paper text-sm font-medium px-5 py-2.5 rounded-full transition">
+              Add to bag
             </button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- end contact section -->
-
-  <!-- client section -->
-  <section class="client_section layout_padding">
-    <div class="d-flex justify-content-center">
-      <h2 class="custom_heading">
-        Testimonial
-      </h2>
-    </div>
-    <div class="container">
-      <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-        <ol class="carousel-indicators">
-          <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-          <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-          <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-        </ol>
-        <div class="carousel-inner">
-          <div class="carousel-item active">
-            <div class="client_container layout_padding">
-              <div class="img_box">
-                <img src="images/client.png" alt="">
-              </div>
-
-              <div class="detail_box">
-                <h5>
-                  <span>
-                    M
-                  </span>
-                  <span>
-                    o
-                  </span>
-                  <span>
-                    r
-                  </span>
-                  <span>
-                    s
-                  </span>
-                  <span>
-                    w
-                  </span>
-                </h5>
-                <p>
-                  It is a long established fact that a reader will be distracted by the readable content of a page when
-                  looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal
-                  distribution of
-                  letters,
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="client_container layout_padding">
-              <div class="img_box">
-                <img src="images/client.png" alt="">
-              </div>
-
-              <div class="detail_box">
-                <h5>
-                  <span>
-                    M
-                  </span>
-                  <span>
-                    o
-                  </span>
-                  <span>
-                    r
-                  </span>
-                  <span>
-                    s
-                  </span>
-                  <span>
-                    w
-                  </span>
-                </h5>
-                <p>
-                  It is a long established fact that a reader will be distracted by the readable content of a page when
-                  looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal
-                  distribution of
-                  letters,
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item">
-            <div class="client_container layout_padding">
-              <div class="img_box">
-                <img src="images/client.png" alt="">
-              </div>
-
-              <div class="detail_box">
-                <h5>
-                  <span>
-                    M
-                  </span>
-                  <span>
-                    o
-                  </span>
-                  <span>
-                    r
-                  </span>
-                  <span>
-                    s
-                  </span>
-                  <span>
-                    w
-                  </span>
-                </h5>
-                <p>
-                  It is a long established fact that a reader will be distracted by the readable content of a page when
-                  looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal
-                  distribution of
-                  letters,
-                </p>
-              </div>
-            </div>
+            <a href="#box" class="px-4 py-2.5 rounded-full border border-sand hover:border-forest text-sm text-ink transition">
+              See full 40-day box
+            </a>
           </div>
         </div>
+      `;
+    }
 
-      </div>
+    function renderProducts() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = PRODUCTS.filter((p) => {
+        const matchCat = state.category === 'all' || p.category === state.category;
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.hindi.includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.phase.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
 
-    </div>
-  </section>
+      const grid = document.getElementById('productGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full rounded-2xl border border-sand bg-linen p-8 text-center text-sm text-muted">No formulations match “${state.search}”. Try clearing the search filter.</div>`;
+        return;
+      }
 
-  <!-- end client section -->
+      grid.innerHTML = filtered
+        .map((p) => {
+          const weights = Object.keys(p.prices);
+          const defaultW = '200g';
+          return `
+            <article class="rounded-2xl border border-sand bg-paper p-5 flex flex-col justify-between gap-4 hover:border-forest/60 transition" data-product-id="${p.id}">
+              <div class="space-y-3">
+                <div class="overflow-hidden rounded-xl border border-sand bg-linen">
+                  <img
+                    src="${p.image}"
+                    alt="${p.name}"
+                    onerror="this.onerror=null;this.src='https://placehold.co/600x360/F3EFE6/244233?text=Vedprabha+Formulation';"
+                    class="w-full h-36 object-cover"
+                  />
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="px-2.5 py-1 rounded-full bg-linen border border-sand text-forest font-medium">${p.phase}</span>
+                  <span class="text-turmeric font-medium">${p.badge}</span>
+                </div>
+                <div>
+                  <div class="flex items-baseline justify-between gap-2">
+                    <h3 class="font-editorial text-xl font-medium text-ink">${p.name}</h3>
+                    <span class="font-hindi text-xs text-muted">${p.hindi}</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-muted mt-1.5 leading-relaxed">${p.desc}</p>
+                </div>
+                <div class="flex gap-1.5 pt-1">
+                  ${weights
+                    .map(
+                      (w) => `
+                    <button type="button" data-card-id="${p.id}" data-w="${w}" class="weight-pill flex-1 py-1.5 rounded-lg text-xs border ${
+                        w === defaultW ? 'border-forest bg-forest text-paper font-medium' : 'border-sand bg-linen text-ink hover:border-forest'
+                      } transition">${w}</button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-3 border-t border-sand">
+                <span id="price-${p.id}" class="font-editorial text-xl font-medium text-ink">${formatINR(p.prices[defaultW])}</span>
+                <button type="button" data-add-id="${p.id}" data-selected-weight="${defaultW}" class="add-to-cart-btn bg-forest hover:bg-forestDark text-paper text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition">
+                  Add to bag
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
 
-  <!-- info section -->
-  <section class="info_section layout_padding">
-    <div class="container layout_padding-top  layout_padding2-bottom">
-      <div class="logo-box">
-        <a href="index.html">
-          <img src="images/info-logo.png" alt="">
-        </a>
-      </div>
-      <div class="info_items">
-        <a href="">
-          <div class="item ">
-            <div class="img-box box-1">
-              <img src="images/location-white.png" alt="" />
+    function addToCart(id, weight) {
+      let item;
+      if (BUNDLES[id]) {
+        const b = BUNDLES[id];
+        item = { key: `${b.id}-${b.weight}`, id: b.id, name: b.name, weight: b.weight, price: b.price, qty: 1 };
+      } else {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return;
+        const w = weight && p.prices[weight] ? weight : '200g';
+        item = { key: `${p.id}-${w}`, id: p.id, name: p.name, weight: w, price: p.prices[w], qty: 1 };
+      }
+
+      const existing = state.cart.find((c) => c.key === item.key);
+      if (existing) existing.qty += 1;
+      else state.cart.push(item);
+
+      renderCart();
+      openCart();
+    }
+
+    function renderCart() {
+      const count = state.cart.reduce((sum, c) => sum + c.qty, 0);
+      document.getElementById('cartCountBadge').textContent = count;
+
+      const wrap = document.getElementById('cartItemsWrap');
+      if (!state.cart.length) {
+        wrap.innerHTML = `<div class="rounded-2xl bg-linen border border-sand p-6 text-center text-sm text-muted">Your bag is empty. Pick a jar from the catalog or use the day finder.</div>`;
+      } else {
+        wrap.innerHTML = state.cart
+          .map(
+            (c) => `
+          <div class="rounded-2xl border border-sand bg-linen/70 p-4 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-medium text-sm text-ink">${c.name}</p>
+              <p class="text-xs text-muted">${c.weight} · ${formatINR(c.price)} each</p>
             </div>
-            <div class="detail-box">
-              <p>
-                It is a long established fact that a reader will be distracted by the readable content of a page when
-                looking at its layout. The point of using Lorem
-              </p>
+            <div class="flex items-center gap-2">
+              <button type="button" data-qty-key="${c.key}" data-delta="-1" class="qty-btn w-7 h-7 rounded-full border border-sand bg-paper text-xs font-semibold">−</button>
+              <span class="text-sm font-medium w-5 text-center">${c.qty}</span>
+              <button type="button" data-qty-key="${c.key}" data-delta="1" class="qty-btn w-7 h-7 rounded-full border border-sand bg-paper text-xs font-semibold">+</button>
             </div>
           </div>
-        </a>
-        <a href="">
-          <div class="item ">
-            <div class="img-box box-3">
-              <img src="images/envelope-white.png" alt="" />
-            </div>
-            <div class="detail-box">
-              <p>
-                vedprabhawellness@gmail.com
-              </p>
-            </div>
-          </div>
-        </a>
-        <a href="">
-          <div class="item ">
-            <div class="img-box box-2">
-              <img src="images/telephone-white.png" alt="" />
-            </div>
-            <div class="detail-box">
-              <p>
-                +91 75672 88788
-              </p>
-            </div>
-          </div>
-        </a>
+        `
+          )
+          .join('');
+      }
 
-      </div>
-    </div>
-  </section>
+      const subtotal = state.cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      const total = state.promoApplied ? Math.round(subtotal * 0.95) : subtotal;
+      document.getElementById('cartTotalDisplay').textContent = formatINR(total);
+    }
 
-  <!-- end info_section -->
+    function openCart() {
+      document.getElementById('cartDrawer').classList.remove('hidden');
+    }
 
-  <!-- footer section -->
-  <section class="container-fluid footer_section">
-    <p>
-      &copy; 2024 All Rights Reserved By vedprabha.in
-    </p>
-  </section>
-  <!-- footer section -->
+    function closeCart() {
+      document.getElementById('cartDrawer').classList.add('hidden');
+    }
 
-  <script type="text/javascript" src="js/jquery-3.4.1.min.js"></script>
-  <script type="text/javascript" src="js/bootstrap.js"></script>
+    // Event delegation
+    document.addEventListener('click', (e) => {
+      const weightPill = e.target.closest('.weight-pill');
+      if (weightPill) {
+        const pid = weightPill.dataset.cardId;
+        const w = weightPill.dataset.w;
+        const prod = PRODUCTS.find((p) => p.id === pid);
+        const card = e.target.closest('article');
+        card.querySelectorAll('.weight-pill').forEach((btn) => {
+          btn.className = 'weight-pill flex-1 py-1.5 rounded-lg text-xs border border-sand bg-linen text-ink hover:border-forest transition';
+        });
+        weightPill.className = 'weight-pill flex-1 py-1.5 rounded-lg text-xs border border-forest bg-forest text-paper font-medium transition';
+        document.getElementById(`price-${pid}`).textContent = formatINR(prod.prices[w]);
+        card.querySelector('.add-to-cart-btn').dataset.selectedWeight = w;
+        return;
+      }
+
+      const addBtn = e.target.closest('.add-to-cart-btn');
+      if (addBtn) {
+        const id = addBtn.dataset.addId;
+        const weight = addBtn.dataset.selectedWeight || addBtn.dataset.weight || '200g';
+        addToCart(id, weight);
+        return;
+      }
+
+      const stageBtn = e.target.closest('.stage-btn');
+      if (stageBtn) {
+        state.stage = stageBtn.dataset.stage;
+        renderFinder();
+        return;
+      }
+
+      const catBtn = e.target.closest('.cat-btn');
+      if (catBtn) {
+        state.category = catBtn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach((b) => {
+          b.className =
+            b.dataset.cat === state.category
+              ? 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-forest text-paper font-medium'
+              : 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest';
+        });
+        renderProducts();
+        return;
+      }
+
+      const quickSearch = e.target.closest('.quick-search');
+      if (quickSearch) {
+        state.search = quickSearch.dataset.quickSearch;
+        document.getElementById('searchInput').value = state.search;
+        renderProducts();
+        document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+
+      const qtyBtn = e.target.closest('.qty-btn');
+      if (qtyBtn) {
+        const key = qtyBtn.dataset.qtyKey;
+        const delta = Number(qtyBtn.dataset.delta);
+        const item = state.cart.find((c) => c.key === key);
+        if (item) {
+          item.qty += delta;
+          if (item.qty <= 0) state.cart = state.cart.filter((c) => c.key !== key);
+          renderCart();
+        }
+      }
+    });
+
+    document.getElementById('dayMinusBtn').addEventListener('click', () => {
+      state.day = Math.max(1, state.day - 1);
+      state.stage = stageFromDay(state.day);
+      renderFinder();
+    });
+
+    document.getElementById('dayPlusBtn').addEventListener('click', () => {
+      state.day = Math.min(60, state.day + 1);
+      state.stage = stageFromDay(state.day);
+      renderFinder();
+    });
+
+    document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+      const wrap = document.getElementById('searchBarWrap');
+      wrap.classList.toggle('hidden');
+      if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+    // Contact modal controls
+    const contactModal = document.getElementById('contactModal');
+    document.getElementById('openContactBtn').addEventListener('click', () => {
+      contactModal.classList.remove('hidden');
+    });
+    document.getElementById('closeContactBtn').addEventListener('click', () => {
+      contactModal.classList.add('hidden');
+    });
+    document.getElementById('contactBackdrop').addEventListener('click', () => {
+      contactModal.classList.add('hidden');
+    });
+
+    document.getElementById('applyPromoBtn').addEventListener('click', () => {
+      const code = document.getElementById('promoInput').value.trim().toUpperCase();
+      const fb = document.getElementById('promoFeedback');
+      fb.classList.remove('hidden');
+      if (code === 'VEDPRABHA5') {
+        state.promoApplied = true;
+        fb.textContent = 'Applied VEDPRABHA5 — 5% first-order discount active.';
+      } else {
+        state.promoApplied = false;
+        fb.textContent = 'Try code VEDPRABHA5 for 5% off.';
+      }
+      renderCart();
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      const statusBox = document.getElementById('checkoutStatusBox');
+      statusBox.classList.remove('hidden');
+      if (!state.cart.length) {
+        statusBox.textContent = 'Add at least one formulation before placing an order on WhatsApp.';
+        return;
+      }
+
+      // Build a clean WhatsApp order summary with line items, promo, and total
+      const lines = state.cart.map(
+        (c, idx) => `${idx + 1}. ${c.name} (${c.weight}) x${c.qty} — ${formatINR(c.price * c.qty)}`
+      );
+      const subtotal = state.cart.reduce((sum, c) => sum + c.price * c.qty, 0);
+      const discount = state.promoApplied ? Math.round(subtotal * 0.05) : 0;
+      const total = subtotal - discount;
+
+      const message = [
+        'Namaste Vedprabha Ayurvedic, I would like to place this order:',
+        ...lines,
+        `Subtotal: ${formatINR(subtotal)}`,
+        state.promoApplied ? `Promo (VEDPRABHA5): -${formatINR(discount)}` : null,
+        `Estimated Total: ${formatINR(total)}`
+      ]
+        .filter(Boolean)
+        .join('\n');
+
+      const waUrl = `https://wa.me/919232665177?text=${encodeURIComponent(message)}`;
+      statusBox.textContent = 'Opening WhatsApp with your order details...';
+
+      // Open WhatsApp (with same-window fallback if popups are blocked)
+      const popup = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!popup) {
+        window.location.href = waUrl;
+      }
+    });
+
+    // Initial render
+    renderFinder();
+    renderProducts();
+    renderCart();
+  </script>
 </body>
-
 </html>
