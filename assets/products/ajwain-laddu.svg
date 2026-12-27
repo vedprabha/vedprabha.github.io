@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+  <title id="title">Ajwain laddus on a warm terracotta plate</title>
+  <defs>
+    <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#f2e4cf"/><stop offset="1" stop-color="#d3a883"/></linearGradient>
+    <radialGradient id="ball"><stop stop-color="#d49a54"/><stop offset=".8" stop-color="#a75b32"/><stop offset="1" stop-color="#7c4029"/></radialGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <path d="M45 320c63-35 88-38 133-21M460 65c43 19 75 55 95 92" fill="none" stroke="#7d7854" stroke-width="4" opacity=".35"/>
+  <ellipse cx="306" cy="274" rx="204" ry="49" fill="#7b4536" opacity=".24"/><ellipse cx="306" cy="246" rx="202" ry="76" fill="#b66c45"/><ellipse cx="306" cy="234" rx="176" ry="58" fill="#e8c89c"/>
+  <g fill="url(#ball)" stroke="#80442c" stroke-width="2"><circle cx="232" cy="207" r="43"/><circle cx="314" cy="196" r="47"/><circle cx="385" cy="216" r="40"/><circle cx="275" cy="249" r="38"/><circle cx="357" cy="253" r="37"/></g>
+  <g fill="#e8c982"><ellipse cx="218" cy="194" rx="3" ry="6" transform="rotate(35 218 194)"/><ellipse cx="246" cy="216" rx="3" ry="6" transform="rotate(-25 246 216)"/><ellipse cx="303" cy="181" rx="3" ry="6" transform="rotate(30 303 181)"/><ellipse cx="330" cy="209" rx="3" ry="6" transform="rotate(-20 330 209)"/><ellipse cx="378" cy="205" rx="3" ry="6" transform="rotate(25 378 205)"/></g>
+  <g fill="#765a3c" opacity=".8"><ellipse cx="120" cy="231" rx="3" ry="7" transform="rotate(35 120 231)"/><ellipse cx="135" cy="247" rx="3" ry="7" transform="rotate(-30 135 247)"/><ellipse cx="455" cy="265" rx="3" ry="7" transform="rotate(38 455 265)"/><ellipse cx="469" cy="248" rx="3" ry="7" transform="rotate(-25 469 248)"/></g>
+  <path d="M80 119c19-20 41-29 65-27-12 25-30 38-58 40m387 66c16-16 34-21 52-17-8 20-22 29-44 32" fill="#65774f" opacity=".75"/>
+</svg>

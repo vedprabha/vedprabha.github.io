@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-labelledby="title">
+  <title id="title">A phase-labelled box of postpartum care jars</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#355743"/><stop offset="1" stop-color="#172c20"/></linearGradient>
+    <linearGradient id="box" x2="0" y2="1"><stop stop-color="#dfc99e"/><stop offset="1" stop-color="#b99b6d"/></linearGradient>
+    <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#fff5da" stop-opacity=".85"/><stop offset="1" stop-color="#d8c49b" stop-opacity=".92"/></linearGradient>
+  </defs>
+  <rect width="960" height="360" fill="url(#bg)"/>
+  <circle cx="780" cy="62" r="155" fill="#d6bd8b" opacity=".08"/><path d="M0 292c203-48 353-39 510-9 148 28 283 35 450-6v83H0z" fill="#101f17" opacity=".42"/>
+  <ellipse cx="492" cy="300" rx="330" ry="31" fill="#0c1711" opacity=".38"/>
+  <path d="m173 115 296-64 330 64-307 81z" fill="#ead9b4"/><path d="m173 115 319 81v122l-319-84z" fill="url(#box)"/><path d="m492 196 307-81v121l-307 82z" fill="#b39261"/>
+  <path d="m220 137 243 62v82l-243-63z" fill="#e9d8b5" opacity=".8"/>
+  <g>
+    <g transform="translate(255 91)"><rect x="0" y="46" width="72" height="118" rx="13" fill="url(#glass)" stroke="#f6e8c8" stroke-width="4"/><rect x="7" y="35" width="58" height="20" rx="4" fill="#8b633d"/><rect x="9" y="89" width="54" height="39" rx="3" fill="#f6efdb"/><path d="M16 105h40" stroke="#9c7b4e" stroke-width="4"/></g>
+    <g transform="translate(359 105)"><rect x="0" y="46" width="72" height="118" rx="13" fill="url(#glass)" stroke="#f6e8c8" stroke-width="4"/><rect x="7" y="35" width="58" height="20" rx="4" fill="#8b633d"/><rect x="9" y="89" width="54" height="39" rx="3" fill="#efe0b3"/><path d="M16 105h40" stroke="#9c7b4e" stroke-width="4"/></g>
+    <g transform="translate(463 119)"><rect x="0" y="46" width="72" height="118" rx="13" fill="url(#glass)" stroke="#f6e8c8" stroke-width="4"/><rect x="7" y="35" width="58" height="20" rx="4" fill="#8b633d"/><rect x="9" y="89" width="54" height="39" rx="3" fill="#d6c68f"/><path d="M16 105h40" stroke="#9c7b4e" stroke-width="4"/></g>
+    <g transform="translate(567 132)"><rect x="0" y="46" width="72" height="118" rx="13" fill="url(#glass)" stroke="#f6e8c8" stroke-width="4"/><rect x="7" y="35" width="58" height="20" rx="4" fill="#8b633d"/><rect x="9" y="89" width="54" height="39" rx="3" fill="#b6a879"/><path d="M16 105h40" stroke="#9c7b4e" stroke-width="4"/></g>
+  </g>
+  <g fill="#f4d59b"><circle cx="280" cy="114" r="4"/><circle cx="384" cy="127" r="4"/><circle cx="488" cy="141" r="4"/><circle cx="592" cy="155" r="4"/></g>
+  <path d="M122 273c24-30 46-42 76-43m568-98c25-25 51-34 83-31" fill="none" stroke="#92a17b" stroke-width="3" opacity=".55"/>
+</svg>

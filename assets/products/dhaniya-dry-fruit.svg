@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+  <title id="title">Coriander and dry-fruit laddus with coriander seeds</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e8edda"/><stop offset="1" stop-color="#c3b991"/></linearGradient>
+    <radialGradient id="ball"><stop stop-color="#d5aa68"/><stop offset=".78" stop-color="#a87443"/><stop offset="1" stop-color="#72503a"/></radialGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <g fill="none" stroke="#617750" stroke-width="3" opacity=".5"><path d="M44 290c35-57 71-91 121-109m-77 56-23-35m50 6-2-41m394 143c-34-56-70-91-121-108m76 56 24-35m-51 6 2-41"/></g>
+  <g fill="#6f8055"><ellipse cx="94" cy="194" rx="24" ry="10" transform="rotate(28 94 194)"/><ellipse cx="120" cy="172" rx="23" ry="9" transform="rotate(-24 120 172)"/><ellipse cx="506" cy="193" rx="24" ry="10" transform="rotate(-27 506 193)"/></g>
+  <ellipse cx="305" cy="272" rx="203" ry="48" fill="#625645" opacity=".21"/><ellipse cx="305" cy="245" rx="199" ry="75" fill="#a98c65"/><ellipse cx="305" cy="234" rx="175" ry="58" fill="#e9ddbd"/>
+  <g fill="url(#ball)" stroke="#765039" stroke-width="2"><circle cx="232" cy="207" r="43"/><circle cx="313" cy="195" r="47"/><circle cx="385" cy="216" r="40"/><circle cx="274" cy="249" r="38"/><circle cx="356" cy="252" r="37"/></g>
+  <g fill="#ece0bf"><ellipse cx="215" cy="195" rx="4" ry="8" transform="rotate(35 215 195)"/><ellipse cx="251" cy="214" rx="4" ry="8" transform="rotate(-28 251 214)"/><ellipse cx="300" cy="180" rx="4" ry="8" transform="rotate(32 300 180)"/><ellipse cx="335" cy="207" rx="4" ry="8" transform="rotate(-28 335 207)"/><ellipse cx="378" cy="204" rx="4" ry="8" transform="rotate(28 378 204)"/></g>
+  <g fill="#ad8656"><ellipse cx="146" cy="256" rx="10" ry="5" transform="rotate(28 146 256)"/><ellipse cx="459" cy="246" rx="10" ry="5" transform="rotate(-31 459 246)"/></g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+  <title id="title">Fenugreek laddus and scattered methi seeds</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f4edcf"/><stop offset="1" stop-color="#c7a86c"/></linearGradient>
+    <radialGradient id="ball"><stop stop-color="#d8ab56"/><stop offset=".78" stop-color="#a87532"/><stop offset="1" stop-color="#76502e"/></radialGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <path d="M20 284c58-41 91-50 132-33m321-177c50 20 85 51 115 94" fill="none" stroke="#718150" stroke-width="4" opacity=".32"/>
+  <ellipse cx="309" cy="272" rx="201" ry="47" fill="#695038" opacity=".2"/><ellipse cx="309" cy="245" rx="196" ry="73" fill="#a4824d"/><ellipse cx="309" cy="234" rx="172" ry="56" fill="#e8d6a8"/>
+  <g fill="url(#ball)" stroke="#79562e" stroke-width="2"><circle cx="234" cy="205" r="42"/><circle cx="315" cy="196" r="46"/><circle cx="385" cy="214" r="39"/><circle cx="275" cy="248" r="38"/><circle cx="356" cy="252" r="37"/></g>
+  <g fill="#d9bd75"><circle cx="220" cy="190" r="3"/><circle cx="246" cy="217" r="3"/><circle cx="302" cy="178" r="3"/><circle cx="329" cy="207" r="3"/><circle cx="379" cy="201" r="3"/><circle cx="267" cy="239" r="3"/><circle cx="365" cy="246" r="3"/></g>
+  <g fill="#9a782f"><path d="m105 238 8-5 5 8-8 5zM128 255l8-5 5 8-8 5zM461 238l8-5 5 8-8 5zM445 262l8-5 5 8-8 5zM470 274l8-5 5 8-8 5zM97 267l8-5 5 8-8 5z"/></g>
+  <g fill="#667a4d"><ellipse cx="90" cy="110" rx="35" ry="12" transform="rotate(-28 90 110)"/><ellipse cx="122" cy="93" rx="31" ry="11" transform="rotate(18 122 93)"/></g>
+</svg>

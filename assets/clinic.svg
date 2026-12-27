@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-labelledby="title">
+  <title id="title">Welcoming Ayurvedic clinic facade in a leafy neighborhood</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e7ecdc"/><stop offset="1" stop-color="#c6d0b4"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f5ead5"/><stop offset="1" stop-color="#ddc9a7"/></linearGradient>
+  </defs>
+  <rect width="720" height="320" fill="url(#sky)"/>
+  <circle cx="597" cy="66" r="35" fill="#f5d89b" opacity=".8"/>
+  <path d="M0 246c120-38 221-33 334-10 138 29 245 22 386-20v104H0z" fill="#8b9b70"/>
+  <path d="M139 119h441v172H139z" fill="url(#wall)" stroke="#bca781" stroke-width="4"/>
+  <path d="m112 121 244-78 251 78z" fill="#65744d"/><path d="m152 120 204-64 209 64z" fill="#7e8d61"/>
+  <rect x="188" y="151" width="112" height="140" rx="4" fill="#58735a"/>
+  <rect x="201" y="164" width="86" height="74" fill="#dce8d9"/><path d="M244 164v74m-43-37h86" stroke="#6b8063" stroke-width="4"/>
+  <rect x="344" y="155" width="196" height="47" rx="4" fill="#f8f2e5"/><path d="M363 178h156" stroke="#56704f" stroke-width="7" stroke-linecap="round"/>
+  <rect x="355" y="218" width="88" height="73" rx="4" fill="#82906c"/><rect x="461" y="218" width="70" height="73" rx="4" fill="#a9b08b"/>
+  <g fill="#58734f"><circle cx="83" cy="115" r="54"/><circle cx="49" cy="156" r="42"/><circle cx="665" cy="119" r="55"/><circle cx="695" cy="170" r="42"/></g>
+  <g fill="#8a9b6b"><circle cx="59" cy="111" r="31"/><circle cx="107" cy="145" r="34"/><circle cx="635" cy="103" r="36"/><circle cx="678" cy="137" r="34"/></g>
+  <path d="M0 291h720" stroke="#d7c6a4" stroke-width="8"/><path d="M25 295h124m431 0h115" stroke="#71845b" stroke-width="5"/>
+</svg>

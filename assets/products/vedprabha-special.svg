@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+  <title id="title">Vedprabha signature laddus with nuts and spices</title>
+  <defs>
+    <linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#f0e2c6"/><stop offset="1" stop-color="#c6a579"/></linearGradient>
+    <radialGradient id="ball"><stop stop-color="#c98e4c"/><stop offset=".78" stop-color="#8f512f"/><stop offset="1" stop-color="#603827"/></radialGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <path d="M35 88c49 1 83 21 112 57M451 303c35-35 70-53 117-53" fill="none" stroke="#68764c" stroke-width="4" opacity=".4"/>
+  <ellipse cx="303" cy="274" rx="205" ry="50" fill="#654633" opacity=".22"/><ellipse cx="303" cy="246" rx="201" ry="77" fill="#a77c51"/><ellipse cx="303" cy="234" rx="177" ry="59" fill="#e5d1aa"/>
+  <g fill="url(#ball)" stroke="#673e2a" stroke-width="2"><circle cx="229" cy="207" r="43"/><circle cx="311" cy="195" r="47"/><circle cx="384" cy="216" r="40"/><circle cx="272" cy="249" r="38"/><circle cx="355" cy="253" r="37"/></g>
+  <g fill="#f1d49a"><path d="m217 191 12-5 9 10-11 7zM299 174l12 5 2 12-13 3zM370 199l11-3 8 10-10 7zM262 239l12-5 8 10-11 7zM348 242l12-4 8 10-11 7z"/></g>
+  <g fill="#6f7a4e"><ellipse cx="121" cy="223" rx="23" ry="8" transform="rotate(-22 121 223)"/><ellipse cx="474" cy="195" rx="22" ry="8" transform="rotate(26 474 195)"/></g>
+</svg>

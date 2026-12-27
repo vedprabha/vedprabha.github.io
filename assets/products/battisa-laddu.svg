@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-labelledby="title">
+  <title id="title">Battisa herbal laddus with an assortment of dried herbs</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e7e5d1"/><stop offset="1" stop-color="#b5a782"/></linearGradient>
+    <radialGradient id="ball"><stop stop-color="#b9844a"/><stop offset=".78" stop-color="#765336"/><stop offset="1" stop-color="#4c3b2b"/></radialGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <g fill="none" stroke="#52684a" stroke-width="3" opacity=".45"><path d="M75 310c18-81 17-120 6-171m-3 113 31-29m-36-16-26-26M502 313c-17-72-13-126 11-184m-2 137-30-28m35-30 27-27"/></g>
+  <ellipse cx="305" cy="272" rx="203" ry="48" fill="#403d30" opacity=".22"/><ellipse cx="305" cy="245" rx="199" ry="75" fill="#776447"/><ellipse cx="305" cy="234" rx="175" ry="58" fill="#d3c4a0"/>
+  <g fill="url(#ball)" stroke="#503c2c" stroke-width="2"><circle cx="232" cy="207" r="43"/><circle cx="313" cy="195" r="47"/><circle cx="385" cy="216" r="40"/><circle cx="274" cy="249" r="38"/><circle cx="356" cy="252" r="37"/></g>
+  <g fill="#6d7851"><ellipse cx="149" cy="239" rx="18" ry="7" transform="rotate(25 149 239)"/><ellipse cx="458" cy="262" rx="21" ry="7" transform="rotate(-22 458 262)"/><ellipse cx="130" cy="266" rx="14" ry="6" transform="rotate(-35 130 266)"/></g>
+  <g fill="#d6b87e"><circle cx="302" cy="179" r="3"/><circle cx="338" cy="211" r="3"/><circle cx="216" cy="194" r="3"/><circle cx="392" cy="207" r="3"/></g>
+</svg>
