@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Vedprabha Ayurveda — Traditional Formulations &amp; Phase-Based Care</title>
   <!-- Inline SVG Favicon matching Ved Prabha™ lotus & mortar emblem -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='26' fill='%23FBF9F5' stroke='%23D4AF37' stroke-width='4'/%3E%3Cpath d='M60 16 C68 32 76 44 60 62 C44 44 52 32 60 16Z' fill='none' stroke='%23E5A823' stroke-width='3.5'/%3E%3Cpath d='M36 28 C48 34 55 44 56 62 C40 54 34 42 36 28Z' fill='none' stroke='%23E5A823' stroke-width='3'/%3E%3Cpath d='M84 28 C72 34 65 44 64 62 C80 54 86 42 84 28Z' fill='none' stroke='%23E5A823' stroke-width='3'/%3E%3Cpath d='M34 64 Q60 72 86 64 L80 86 Q60 96 40 86 Z' fill='%23D98218' stroke='%23623700' stroke-width='2.5'/%3E%3Cellipse cx='60' cy='64' rx='26' ry='6' fill='%23F5B942' stroke='%23623700' stroke-width='2'/%3E%3Cpath d='M42 40 L56 62 L64 60 L50 36 Z' fill='%23F7C96B' stroke='%23623700' stroke-width='2'/%3E%3Cpath d='M22 76 Q36 68 46 84 Q30 88 22 76Z' fill='%232D6A24'/%3E%3Cpath d='M98 76 Q84 68 74 84 Q90 88 98 76Z' fill='%232D6A24'/%3E%3Ccircle cx='54' cy='90' r='7' fill='%23F59E0B' stroke='%23623700' stroke-width='1.5'/%3E%3Ccircle cx='67' cy='91' r='6.5' fill='%23EA580C' stroke='%23623700' stroke-width='1.5'/%3E%3C/svg%3E" />
@@ -20,15 +20,16 @@
       theme: {
         extend: {
           colors: {
-            paper: '#FBF9F5',
-            linen: '#F3EFE6',
+            paper: '#FBF8F1',
+            linen: '#F3ECE0',
             ink: '#1E241E',
             muted: '#5A6258',
             forest: '#8C4D00',
             forestDark: '#623700',
-            turmeric: '#A35F00',
+            turmeric: '#C88A1E',
             sand: '#DDD5C5',
             herb: '#2D6A24',
+            herbDark: '#234E20',
             herbLight: '#EAF3E8'
           },
           fontFamily: {
@@ -44,6 +45,236 @@
 
   <style>
     /* =====================================================================
+       FRESH LUMINOUS GREEN (HARIT PRABHA) BIO-AYURVEDIC THEME
+    ===================================================================== */
+    :root {
+      --vp-paper: #C8EED8;
+      --vp-paper-mid: #E6F9EE;
+      --vp-paper-deep: #B0E4C6;
+      --vp-linen: rgba(242, 252, 246, 0.84);
+      --vp-surface-solid: #F4FDF8;
+      --vp-ink: #0C2D1E;
+      --vp-muted: #2B5943;
+      --vp-sand: rgba(15, 118, 86, 0.22);
+      --vp-forest: #0F7656;
+      --vp-forest-dark: #0A543D;
+      --vp-gold: #A36800;
+      --vp-gold-deep: #D4AF37;
+      --vp-herb: #15803D;
+      --vp-header-bg: rgba(232, 249, 239, 0.9);
+      --vp-orb-1: rgba(16, 185, 129, 0.28);
+      --vp-orb-2: rgba(52, 211, 153, 0.24);
+      --vp-orb-3: rgba(132, 204, 22, 0.16);
+      --vp-mandala-stroke: rgba(15, 118, 86, 0.18);
+      --vp-glow-shadow: 0 18px 42px rgba(15, 118, 86, 0.16), 0 0 0 1px rgba(16, 185, 129, 0.38);
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 12%, var(--vp-paper-mid) 0%, var(--vp-paper) 52%, var(--vp-paper-deep) 100%) !important;
+      color: var(--vp-ink) !important;
+    }
+    .bg-paper, .bg-paper\/95 { background-color: var(--vp-surface-solid) !important; }
+    .bg-linen, .bg-linen\/70, .bg-linen\/60, .bg-linen\/50 {
+      background-color: var(--vp-linen) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .text-ink, .text-ink\/85 { color: var(--vp-ink) !important; }
+    .text-muted { color: var(--vp-muted) !important; }
+    .border-sand { border-color: var(--vp-sand) !important; }
+    .text-forest { color: #0F7656 !important; }
+    .text-herb { color: #15803D !important; }
+    .bg-herbLight { background-color: rgba(16, 185, 129, 0.16) !important; }
+    .bg-forest { background-color: #0F7656 !important; color: #F4FDF8 !important; }
+    .hover\:bg-forestDark:hover { background-color: #0A543D !important; }
+    .bg-forestDark { background-color: #0B4F38 !important; }
+
+    #siteHeader, #siteHeader.is-scrolled {
+      background-color: var(--vp-header-bg) !important;
+      box-shadow: 0 10px 28px rgba(11, 79, 56, 0.1);
+    }
+    .vp-card, #hero3dCard {
+      background-color: rgba(246, 253, 249, 0.86) !important;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: rgba(15, 118, 86, 0.22) !important;
+    }
+    .vp-card:hover {
+      border-color: rgba(16, 185, 129, 0.55) !important;
+      box-shadow: var(--vp-glow-shadow) !important;
+    }
+    .dosha-card-surface {
+      background: linear-gradient(180deg, rgba(248, 254, 250, 0.94) 0%, rgba(226, 246, 235, 0.92) 100%) !important;
+    }
+    input, select, textarea {
+      color: var(--vp-ink) !important;
+      background-color: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    /* Futuristic HUD Micro-Accents & Telemetry Pulse */
+    @keyframes vpHudPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.7); }
+      50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0); }
+    }
+    .hud-dot {
+      animation: vpHudPulse 2s ease-in-out infinite;
+    }
+
+    /* Phosphorescent Hero Tagline Shimmer */
+    @keyframes vpPhosphorShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .tagline-phosphor {
+      display: inline-block;
+      position: relative;
+      font-style: italic;
+      background: linear-gradient(120deg, #0A5C40 0%, #10B981 48%, #A36800 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: vpWordReveal .85s cubic-bezier(.2,.75,.25,1) .2s both, vpPhosphorShimmer 5.5s ease-in-out infinite;
+    }
+    .tagline-phosphor::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -.06em;
+      height: 3px; border-radius: 999px;
+      background: linear-gradient(90deg, #0F7656, #10B981, #D4AF37);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+      transform: scaleX(0);
+      animation: vpUnderlineSweep .85s ease-out 0.85s forwards;
+    }
+
+    .btn-phosphor-cta {
+      background: linear-gradient(135deg, #0F7656 0%, #10B981 52%, #C8962E 100%);
+      color: #F2FAF5;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 8px 24px rgba(16, 185, 129, 0.32);
+    }
+    .btn-phosphor-cta:hover {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 12px 30px rgba(52, 211, 153, 0.42);
+    }
+
+    /* Custom Emerald-Gold Range Slider */
+    input[type="range"].vp-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #10B981, #F4D59B) !important;
+      outline: none;
+    }
+    input[type="range"].vp-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background: #F4D59B;
+      border: 2px solid #040F0B;
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.65);
+      cursor: pointer;
+    }
+
+    /* Mobile Safe-Area Sync */
+    .safe-bottom-bar {
+      padding-bottom: calc(0.4rem + env(safe-area-inset-bottom));
+    }
+
+    /* =====================================================================
+       3D AYURVEDIC PARALLAX BACKGROUND STAGE (CANVAS + 3D MANDALA RINGS)
+    ===================================================================== */
+    #vp3dBgStage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      perspective: 1400px;
+    }
+    #vp3dBgStage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(15, 118, 86, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 118, 86, 0.06) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 82%);
+      -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 82%);
+    }
+    #vpAyurvedic3dCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .vp-bg-aura {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(75px);
+      will-change: transform;
+      transition: background 0.5s ease;
+    }
+    .vp-bg-aura-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 560px;
+      max-height: 560px;
+      top: -12%;
+      right: -8%;
+      background: radial-gradient(circle, var(--vp-orb-1) 0%, transparent 72%);
+    }
+    .vp-bg-aura-2 {
+      width: 40vw;
+      height: 40vw;
+      max-width: 500px;
+      max-height: 500px;
+      bottom: -10%;
+      left: -8%;
+      background: radial-gradient(circle, var(--vp-orb-2) 0%, transparent 72%);
+    }
+    .vp-bg-aura-3 {
+      width: 34vw;
+      height: 34vw;
+      max-width: 420px;
+      max-height: 420px;
+      top: 38%;
+      left: 34%;
+      background: radial-gradient(circle, var(--vp-orb-3) 0%, transparent 72%);
+    }
+    .vp-3d-mandala-plane {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(88vw, 760px);
+      height: min(88vw, 760px);
+      margin-left: calc(min(88vw, 760px) / -2);
+      margin-top: calc(min(88vw, 760px) / -2);
+      transform-style: preserve-3d;
+      transform: rotateX(62deg) rotateZ(0deg);
+      transition: transform 0.25s ease-out;
+      opacity: 0.7;
+    }
+    .vp-3d-mandala-ring {
+      width: 100%;
+      height: 100%;
+      color: var(--vp-mandala-stroke);
+      animation: vpMandalaSpin 72s linear infinite;
+    }
+    /* Ensure main content sits cleanly above the 3D ambient backdrop */
+    body > header,
+    body > section,
+    body > footer,
+    body > div:not(#vp3dBgStage):not(#vpPreloader):not(#scrollProgressBar) {
+      position: relative;
+      z-index: 10;
+    }
+
+    /* =====================================================================
        BASE & FLUID RESPONSIVE RATIO SYNC
     ===================================================================== */
     html {
@@ -51,17 +282,15 @@
       overflow-x: clip;
     }
     body {
-      background-color: #FBF9F5;
-      color: #1E241E;
       font-family: 'Inter', system-ui, sans-serif;
       overflow-x: clip;
     }
     .font-editorial { font-family: 'Fraunces', Georgia, serif; }
     .font-hindi { font-family: 'Noto Sans Devanagari', sans-serif; }
-    .fluid-hero-title { font-size: clamp(2.15rem, 4.8vw, 3.85rem); line-height: 1.08; }
-    .fluid-section-title { font-size: clamp(1.65rem, 3.1vw, 2.35rem); line-height: 1.15; }
+    .fluid-hero-title { font-size: clamp(2.1rem, 4.6vw, 3.85rem); line-height: 1.08; }
+    .fluid-section-title { font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15; }
 
-    @media (max-width: 639px) {
+    @media (pointer: coarse) {
       button, a.touch-target { min-height: 44px; }
     }
 
@@ -72,7 +301,7 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: radial-gradient(circle at center, #FFFDF9 0%, #F3EFE6 100%);
+      background: radial-gradient(circle at center, #ECFBF2 0%, #BCE9CE 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -247,6 +476,143 @@
       transform: translateY(-4px);
       box-shadow: 0 16px 36px rgba(140, 77, 0, 0.11);
       border-color: rgba(140, 77, 0, 0.45);
+    }
+
+    /* =====================================================================
+       ENHANCED 3D DEPTH, TACTILE BUTTONS, SPECULAR GLARE & PEDESTALS
+    ===================================================================== */
+    .btn-3d {
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.32),
+        0 4px 0 rgba(62, 34, 0, 0.45),
+        0 10px 22px rgba(140, 77, 0, 0.22);
+      transition: transform 0.2s cubic-bezier(.2,.75,.25,1), box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .btn-3d:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 6px 0 rgba(62, 34, 0, 0.48),
+        0 16px 28px rgba(140, 77, 0, 0.28);
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.22),
+        0 1px 0 rgba(62, 34, 0, 0.45);
+    }
+
+    .logo-3d-medallion {
+      position: relative;
+      background: linear-gradient(145deg, #FFFFFF 0%, #FDF7EA 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 5px rgba(140, 77, 0, 0.14),
+        0 6px 16px rgba(140, 77, 0, 0.16);
+      transform-style: preserve-3d;
+      transition: transform 0.32s cubic-bezier(.2,.75,.25,1), box-shadow 0.32s ease, border-color 0.32s ease;
+    }
+    .logo-3d-medallion:hover {
+      transform: perspective(600px) rotateY(-8deg) rotateX(6deg) scale(1.07);
+      box-shadow:
+        0 0 0 4px rgba(212, 175, 55, 0.24),
+        0 14px 26px rgba(140, 77, 0, 0.24);
+      border-color: #D4AF37;
+    }
+
+    .vp-3d-surface {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.24s cubic-bezier(.2,.75,.25,1), box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .vp-3d-surface::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 248, 224, 0.38) 0%, rgba(255, 255, 255, 0) 62%);
+    }
+    .vp-3d-surface:hover::after {
+      opacity: 1;
+    }
+    .vp-3d-pop {
+      transform: translateZ(26px);
+      transition: transform 0.3s cubic-bezier(.2,.75,.25,1);
+    }
+    .vp-3d-surface:hover .vp-3d-pop {
+      transform: translateZ(38px) translateY(-3px);
+    }
+    .vp-jar-shadow {
+      width: 66%;
+      height: 12px;
+      margin: 0 auto;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(98, 55, 0, 0.34) 0%, rgba(98, 55, 0, 0) 72%);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .vp-3d-surface:hover .vp-jar-shadow {
+      transform: scale(0.86);
+      opacity: 0.7;
+    }
+
+    /* =====================================================================
+       AYURVEDIC 3D DEPTH, MANDALA SPIN & ORNATE DIVIDERS
+    ===================================================================== */
+    @keyframes vpMandalaSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes vpAmbientFloat3D {
+      0%, 100% { transform: perspective(1200px) rotateX(1.5deg) rotateY(-1.5deg) translateY(0px); }
+      50% { transform: perspective(1200px) rotateX(-1.5deg) rotateY(1.5deg) translateY(-6px); }
+    }
+    .mandala-spin { animation: vpMandalaSpin 48s linear infinite; }
+
+    .hero-3d-stage {
+      perspective: 1200px;
+    }
+    .hero-3d-card {
+      transform-style: preserve-3d;
+      transition: transform 0.22s ease-out, box-shadow 0.3s ease;
+      position: relative;
+    }
+    @media (pointer: coarse) {
+      .hero-3d-card { animation: vpAmbientFloat3D 6.5s ease-in-out infinite; }
+    }
+    .layer-z-back { transform: translateZ(10px); }
+    .layer-z-mid { transform: translateZ(32px); }
+    .layer-z-front { transform: translateZ(56px); }
+
+    .hero-3d-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 248, 220, 0.42) 0%, rgba(255, 255, 255, 0) 60%);
+    }
+    .hero-3d-card:hover .hero-3d-sheen { opacity: 1; }
+
+    .vp-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      max-width: 28rem;
+      margin: 0 auto;
+      opacity: 0.75;
+    }
+    .vp-divider::before,
+    .vp-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #D4AF37, transparent);
     }
 
     /* Staggered Scroll-Reveal */
@@ -473,14 +839,43 @@
        0.8s GOLDEN-SHIMMER ENTRANCE SPLASH
   ===================================================================== -->
   <div id="vpPreloader" class="no-print" aria-label="Loading Vedprabha Ayurveda">
-    <svg class="w-40 h-36 preloader-emblem" aria-hidden="true">
-      <use href="#vp-svg-lockup" />
-    </svg>
+    <div class="logo-3d-medallion w-28 h-28 rounded-3xl border-2 border-[#D4AF37]/70 p-2.5 flex items-center justify-center preloader-emblem">
+      <img src="android-chrome-192x192_6.png" alt="Ved Prabha™ Logo" class="vp-brand-logo w-full h-full object-contain rounded-2xl" />
+    </div>
+    <p class="font-editorial text-xl font-semibold mt-4">
+      <span class="text-herb">Ved</span><span class="text-forest">Prabha</span> <span class="text-ink font-medium">Ayurveda</span><sup class="text-[10px] text-muted ml-0.5">TM</sup>
+    </p>
     <p class="font-hindi text-xs text-muted tracking-widest mt-1">वेदप्रभा आयुर्वेदिक · क्रमबद्ध पोषण</p>
   </div>
 
   <!-- Fixed Golden Top Scroll-Progress Bar -->
   <div id="scrollProgressBar" class="no-print" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       3D AYURVEDIC PARALLAX BACKGROUND STAGE
+  ===================================================================== -->
+  <div id="vp3dBgStage" class="no-print" aria-hidden="true">
+    <div class="vp-bg-aura vp-bg-aura-1"></div>
+    <div class="vp-bg-aura vp-bg-aura-2"></div>
+    <div class="vp-bg-aura vp-bg-aura-3"></div>
+    <div id="vp3dMandalaPlane" class="vp-3d-mandala-plane">
+      <svg class="vp-3d-mandala-ring" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="1.2">
+        <circle cx="200" cy="200" r="186" stroke-dasharray="6 6" />
+        <circle cx="200" cy="200" r="144" />
+        <circle cx="200" cy="200" r="96" stroke-dasharray="3 5" />
+        <circle cx="200" cy="200" r="48" />
+        <path d="M200 14 C232 82 232 132 200 200 C168 132 168 82 200 14Z" />
+        <path d="M200 386 C232 318 232 268 200 200 C168 268 168 318 200 386Z" />
+        <path d="M14 200 C82 232 132 232 200 200 C132 168 82 168 14 200Z" />
+        <path d="M386 200 C318 232 268 232 200 200 C268 168 318 168 386 200Z" />
+        <path d="M68 68 C134 102 162 134 200 200 C134 162 102 134 68 68Z" />
+        <path d="M332 68 C266 102 238 134 200 200 C266 162 298 134 332 68Z" />
+        <path d="M68 332 C134 298 162 266 200 200 C134 238 102 266 68 332Z" />
+        <path d="M332 332 C266 298 238 266 200 200 C266 238 298 266 332 332Z" />
+      </svg>
+    </div>
+    <canvas id="vpAyurvedic3dCanvas"></canvas>
+  </div>
 
   <!-- =====================================================================
        TOP ANNOUNCEMENT BAR (CLICK-TO-COPY VEDPRABHA5)
@@ -503,13 +898,11 @@
        STICKY EDITORIAL HEADER (SHRINK-ON-SCROLL + SCROLL-SPY)
   ===================================================================== -->
   <header id="siteHeader" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-sand no-print">
-    <div class="header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+    <div class="header-inner max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
       <!-- Brand Logo Badge + Wordmark -->
       <a href="#top" class="flex items-center gap-2.5 sm:gap-3 leading-none group">
-        <span class="logo-halo h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-2xl bg-white border-2 border-[#D4AF37]/60 shadow-sm flex items-center justify-center p-1">
-          <svg class="w-full h-full" aria-label="Ved Prabha™ Logo">
-            <use href="#vp-svg-logo" />
-          </svg>
+        <span class="logo-3d-medallion h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-2xl border-2 border-[#D4AF37]/65 flex items-center justify-center p-1">
+          <img src="android-chrome-192x192_6.png" alt="Ved Prabha™ Logo" class="vp-brand-logo w-full h-full object-contain rounded-xl" />
         </span>
         <span class="flex flex-col">
           <span class="whitespace-nowrap font-editorial text-lg sm:text-xl font-semibold tracking-tight">
@@ -523,23 +916,25 @@
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-6 text-sm text-ink/85" aria-label="Primary Navigation">
         <a href="#top" class="nav-link is-active hover:text-forest transition">Home</a>
-        <a href="#kitchens" class="nav-link hover:text-forest transition">About</a>
-        <a href="#sequence" class="nav-link hover:text-forest transition">Ayurved</a>
-        <a href="#finder" class="nav-link hover:text-forest transition">Nutrition</a>
+        <a href="#ayurveda" class="nav-link hover:text-forest transition">Tridosha</a>
         <a href="#shop" class="nav-link hover:text-forest transition">Shop</a>
+        <a href="#finder" class="nav-link hover:text-forest transition">40-Day Finder</a>
+        <a href="#sequence" class="nav-link hover:text-forest transition">Sequence</a>
         <a href="#consultation" class="nav-link hover:text-forest transition">Consultation</a>
         <button id="openContactBtn" type="button" class="nav-link hover:text-forest transition">Contact</button>
       </nav>
 
       <!-- Header Actions -->
       <div class="flex items-center gap-1.5 sm:gap-2.5">
-        <button id="toggleSearchBtn" type="button" class="p-2.5 rounded-full border border-sand hover:border-forest text-ink transition" aria-label="Toggle search">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="openCmdSearchBtn" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-sand bg-linen/70 hover:border-[#F4D59B] text-ink text-xs font-medium transition" aria-label="Open Command Search (Ctrl+K)">
+          <svg class="w-4 h-4 text-herb" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
           </svg>
+          <span class="hidden sm:inline text-muted">Search</span>
+          <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] rounded bg-paper border border-sand text-forest font-mono">⌘K</kbd>
         </button>
 
-        <button id="languageToggle" type="button" aria-label="Switch website language" class="inline-flex items-center gap-1 border border-forest/30 text-forest bg-paper hover:bg-linen px-3 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap">
+        <button id="languageToggle" type="button" aria-label="Switch website language" class="inline-flex items-center gap-1 border border-sand text-forest bg-paper hover:bg-linen px-3 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap">
           <span>हिंदी</span><span class="opacity-40">/</span><span class="font-bold">EN</span>
         </button>
 
@@ -549,11 +944,11 @@
         </button>
 
         <button id="openOrdersBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 border border-sand bg-paper hover:border-forest text-ink text-xs font-medium px-3.5 py-2 rounded-full transition">
-          <span>My Orders</span>
+          <span>Track / Orders</span>
           <span id="ordersCountBadge" class="bg-herbLight text-herb text-[11px] font-semibold px-1.5 py-0.5 rounded-full">0</span>
         </button>
 
-        <button id="openCartBtn" type="button" class="btn-shine inline-flex items-center gap-2 bg-forest hover:bg-forestDark text-paper text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm transition">
+        <button id="openCartBtn" type="button" class="btn-shine btn-3d inline-flex items-center gap-2 bg-forest hover:bg-forestDark text-paper text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2.5 rounded-full transition">
           <span>Bag</span>
           <span id="cartCountBadge" class="bg-paper text-forest text-xs font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
@@ -565,114 +960,124 @@
         </button>
       </div>
     </div>
-
-    <!-- Expandable Live Search Bar -->
-    <div id="searchBarWrap" class="hidden border-t border-sand bg-linen px-4 sm:px-6 lg:px-8 py-3">
-      <div class="max-w-4xl mx-auto flex flex-col sm:flex-row gap-2 sm:items-center">
-        <input id="searchInput" type="text" placeholder="Search gond, battisa, dana methi, saunth, panjiri, ragi..." class="flex-1 bg-paper border border-sand rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-forest" />
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <button type="button" data-quick-search="Gond" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest transition">Gond</button>
-          <button type="button" data-quick-search="Battisa" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest transition">Battisa</button>
-          <button type="button" data-quick-search="Methi" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest transition">Dana Methi</button>
-          <button type="button" data-quick-search="Saunth" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest transition">Saunth</button>
-          <button type="button" data-quick-search="Panjiri" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest transition">Panjiri</button>
-          <button type="button" data-quick-search="Ragi" class="quick-search px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest transition">Ragi</button>
-          <button type="button" data-quick-search="" class="quick-search px-3 py-1.5 rounded-full text-muted hover:text-ink transition">Clear</button>
-        </div>
-      </div>
-    </div>
   </header>
 
   <!-- =====================================================================
-       SECTION 1: HERO (AMBIENT MOTES + INTERACTIVE FEATURE CARD)
+       SECTION 1: HERO (SACRED MANDALA + 3D LAYERED SHOWCASE CARD)
   ===================================================================== -->
   <section class="relative overflow-hidden">
+    <!-- Sacred Lotus Mandala Watermark -->
+    <svg class="w-[520px] h-[520px] absolute -top-24 -right-24 opacity-[0.06] pointer-events-none mandala-spin text-forest" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+      <circle cx="100" cy="100" r="92" stroke-dasharray="4 4" />
+      <circle cx="100" cy="100" r="68" />
+      <circle cx="100" cy="100" r="36" />
+      <path d="M100 8 C118 45 118 65 100 100 C82 65 82 45 100 8Z" />
+      <path d="M100 192 C118 155 118 135 100 100 C82 135 82 155 100 192Z" />
+      <path d="M8 100 C45 118 65 118 100 100 C65 82 45 82 8 100Z" />
+      <path d="M192 100 C155 118 135 118 100 100 C135 82 155 82 192 100Z" />
+      <path d="M35 35 C72 52 84 68 100 100 C68 84 52 72 35 35Z" />
+      <path d="M165 35 C128 52 116 68 100 100 C132 84 148 72 165 35Z" />
+      <path d="M35 165 C72 148 84 132 100 100 C68 116 52 128 35 165Z" />
+      <path d="M165 165 C128 148 116 132 100 100 C132 116 148 128 165 165Z" />
+    </svg>
+
     <!-- Ambient Floating Golden Motes -->
     <span class="vp-mote w-28 h-28 top-8 left-[6%]" aria-hidden="true"></span>
     <span class="vp-mote w-20 h-20 bottom-12 left-[42%]" style="animation-delay: 1.8s;" aria-hidden="true"></span>
     <span class="vp-mote w-32 h-32 top-14 right-[8%]" style="animation-delay: 3.1s;" aria-hidden="true"></span>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div class="relative z-10 max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <!-- Left Editorial Copy -->
       <div class="lg:col-span-7 space-y-6">
-        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-linen border border-sand text-xs text-forest font-medium shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-herb"></span>
-          <span class="font-hindi font-semibold">वेद प्रभा सेवा संकल्प</span>
-          <span>•</span>
-          <span>Indore clinic &amp; monthly care subscription · vedprabha.in</span>
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-linen border border-sand text-[11px] sm:text-xs text-forest font-semibold tracking-wider uppercase shadow-sm">
+          <span class="hud-dot w-2 h-2 rounded-full bg-herb"></span>
+          <span>VEDPRABHA RASASHALA · INDORE CLINIC &amp; PAN-INDIA CARE</span>
         </div>
 
-        <h1 class="font-editorial fluid-hero-title font-medium tracking-tight text-ink">
-          Ancient wisdom, <span class="italic text-forest tagline-word">counted</span> properly.
+        <h1 id="heroMainTagline" class="font-editorial fluid-hero-title font-medium tracking-tight text-ink">
+          Sacred Ayurveda, <span class="tagline-phosphor">Perfected</span> for Every Phase of Life.
         </h1>
 
-        <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
-          Classical Ayurvedic formulations, Vedprabha Special Laddu, and personalized in-person or online consultations from our Indore clinic — paired with phase-based postpartum care and monthly subscription care.
+        <p class="text-sm sm:text-base lg:text-lg text-muted max-w-2xl leading-relaxed">
+          Classical Ayurvedic formulations, Vedprabha Special Laddu, and personalized BAMS consultations from our Indore clinic — paired with structured 40-day postpartum Sutika care and monthly fresh-compounded subscriptions.
         </p>
 
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#finder" class="touch-target btn-shine inline-flex items-center justify-center bg-forest hover:bg-forestDark text-paper font-medium px-6 py-3.5 rounded-full text-sm shadow-sm transition">
-            Find your day
+          <a href="#finder" class="btn-shine btn-phosphor-cta font-semibold px-6 py-3.5 rounded-full text-sm transition inline-flex items-center gap-2">
+            <span>Find your day</span>
+            <span>→</span>
           </a>
-          <a href="#consultation" class="touch-target inline-flex items-center justify-center bg-linen hover:bg-sand/70 text-ink border border-sand font-medium px-6 py-3.5 rounded-full text-sm transition">
+          <a href="#consultation" class="bg-linen hover:bg-paper text-ink border border-sand hover:border-forest font-medium px-6 py-3.5 rounded-full text-sm transition">
             Book a consultation
           </a>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-sand text-xs text-muted">
-          <div><strong class="block text-ink font-semibold">Indore clinic</strong>Silver Star City, Silicon City</div>
-          <div><strong class="block text-ink font-semibold">Mon–Sat hours</strong>10 AM–1 PM &amp; 5–8 PM</div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-sand text-xs text-muted">
+          <div><strong class="block text-ink font-semibold">Indore Clinic</strong>Silver Star City, Silicon City</div>
+          <div><strong class="block text-ink font-semibold">Mon–Sat Hours</strong>10 AM–1 PM &amp; 5–8 PM</div>
           <div><strong class="block text-ink font-semibold">Call / WhatsApp</strong>+91 9232665177</div>
           <div><strong class="block text-ink font-semibold">Subscriptions</strong>Monthly Ayurvedic care</div>
         </div>
       </div>
 
-      <!-- Right Interactive Hero Feature Card (3D Tilt) -->
-      <div class="lg:col-span-5">
-        <div class="tilt-card vp-card rounded-3xl bg-linen border border-sand p-6 sm:p-8 space-y-5 shadow-md">
-          <div class="flex items-center justify-between text-xs text-muted">
-            <span class="uppercase tracking-wider font-semibold text-forest">Phase 2 · Days 8–21</span>
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-paper border border-sand text-herb font-semibold">
-              <svg class="w-4 h-4" aria-hidden="true"><use href="#vp-svg-logo" /></svg>
-              Authentic Batch
+      <!-- Right True 3D Multi-Layer Hero Feature Card -->
+      <div class="lg:col-span-5 hero-3d-stage">
+        <div id="hero3dCard" class="hero-3d-card rounded-3xl bg-linen border-2 border-[#D4AF37]/45 p-6 sm:p-8 space-y-5 shadow-xl">
+          <div class="hero-3d-sheen" aria-hidden="true"></div>
+
+          <!-- Back Depth Layer: Rotating Golden Mandala Ring -->
+          <svg class="layer-z-back w-44 h-44 absolute -top-6 -right-6 opacity-15 text-forest pointer-events-none mandala-spin" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <circle cx="60" cy="60" r="54" stroke-dasharray="3 3" />
+            <circle cx="60" cy="60" r="38" />
+            <path d="M60 6 L68 30 L60 54 L52 30 Z M60 114 L68 90 L60 66 L52 90 Z M6 60 L30 68 L54 60 L30 52 Z M114 60 L90 68 L66 60 L90 52 Z" />
+          </svg>
+
+          <!-- Front Depth Layer: Glassmorphic Badges -->
+          <div class="layer-z-front flex items-center justify-between gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-paper/90 backdrop-blur border border-[#D4AF37]/50 text-forest font-semibold shadow-sm">
+              Vata-Pacifying · Days 8–21
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-herbLight/95 border border-herb/30 text-herb font-semibold shadow-sm">
+              <img src="android-chrome-192x192_6.png" alt="" class="vp-brand-logo w-4 h-4 object-contain rounded-full" />
+              A2 Bilona Ghee
             </span>
           </div>
 
-          <div class="aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#F4E7CE] via-[#E5CFA6] to-[#C8A165] p-6 flex flex-col justify-between text-ink relative overflow-hidden border border-sand/60">
-            <svg class="w-40 h-40 absolute -right-6 -bottom-6 opacity-20 pointer-events-none" aria-hidden="true">
-              <use href="#vp-svg-logo" />
-            </svg>
+          <!-- Mid Depth Layer: Gond Giri Editorial Visual -->
+          <div class="layer-z-mid aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#F4E7CE] via-[#E5CFA6] to-[#C8A165] p-6 flex flex-col justify-between text-ink relative overflow-hidden border border-sand/60 shadow-inner">
+            <img src="android-chrome-192x192_6.png" alt="" class="vp-brand-logo w-24 h-24 absolute right-3 bottom-3 opacity-90 rounded-2xl bg-white/85 p-1.5 shadow-lg border border-[#D4AF37]/50 pointer-events-none" />
             <div class="relative z-10 flex justify-between items-start gap-2">
               <span class="px-3 py-1 rounded-full bg-paper/90 text-xs font-semibold text-ink shadow-sm">200 g · 500 g · 1 kg</span>
-              <span class="text-xs bg-forest text-paper px-2.5 py-1 rounded-full font-medium shadow-sm">A2 Bilona Ghee</span>
+              <span class="text-[11px] bg-forestDark text-[#F4D59B] px-2.5 py-1 rounded-full font-semibold shadow-sm">Rasashala Fresh</span>
             </div>
-            <div class="relative z-10">
+            <div class="relative z-10 max-w-[70%]">
               <span class="font-hindi text-sm text-forestDark font-semibold">गोंद गिरी लड्डू</span>
-              <p class="font-editorial text-2xl sm:text-3xl font-medium mt-0.5">Gond Giri Laddu</p>
-              <p class="text-xs sm:text-sm text-ink/85 mt-1">Puffed edible gum, dry ginger, jaggery, and roasted nuts for back &amp; joint recovery.</p>
+              <p class="font-editorial text-2xl sm:text-3xl font-medium mt-0.5 text-[#1E241E]">Gond Giri Laddu</p>
+              <p class="text-xs sm:text-sm text-[#1E241E]/85 mt-1">Puffed edible gum, dry ginger, jaggery, and roasted nuts for back &amp; joint recovery.</p>
             </div>
           </div>
 
-          <!-- Live Weight Selector -->
-          <div class="flex gap-2" id="heroWeightGroup">
-            <button type="button" data-hero-w="200g" data-hero-price="490" class="hero-weight-btn flex-1 py-2 rounded-xl text-xs font-semibold border border-forest bg-forest text-paper transition">200g · ₹490</button>
-            <button type="button" data-hero-w="500g" data-hero-price="880" class="hero-weight-btn flex-1 py-2 rounded-xl text-xs font-medium border border-sand bg-paper text-ink hover:border-forest transition">500g · ₹880</button>
-            <button type="button" data-hero-w="1kg" data-hero-price="1550" class="hero-weight-btn flex-1 py-2 rounded-xl text-xs font-medium border border-sand bg-paper text-ink hover:border-forest transition">1kg · ₹1,550</button>
+          <!-- Interactive Weight & Subscription Controls in 3D Space -->
+          <div class="layer-z-mid space-y-2.5">
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-hero-w="200g" data-hero-price="490" class="hero-weight-btn flex-1 py-2 rounded-xl text-xs font-semibold border border-forest bg-forest text-paper transition">200g</button>
+              <button type="button" data-hero-w="500g" data-hero-price="880" class="hero-weight-btn flex-1 py-2 rounded-xl text-xs font-medium border border-sand bg-paper text-ink hover:border-forest transition">500g</button>
+              <button type="button" data-hero-w="1kg" data-hero-price="1550" class="hero-weight-btn flex-1 py-2 rounded-xl text-xs font-medium border border-sand bg-paper text-ink hover:border-forest transition">1kg</button>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-paper border border-sand text-[11px]">
+              <button type="button" data-hero-plan="onetime" class="hero-plan-btn py-2 rounded-lg font-semibold bg-forest text-paper transition">One-Time Jar</button>
+              <button type="button" data-hero-plan="subscribe" class="hero-plan-btn py-2 rounded-lg font-medium text-ink hover:text-forest transition">Subscribe (-10%)</button>
+            </div>
           </div>
 
-          <!-- One-Time vs. Monthly Subscribe Toggle -->
-          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-paper border border-sand text-xs">
-            <button type="button" data-hero-plan="onetime" class="hero-plan-btn py-2 rounded-lg font-semibold bg-forest text-paper transition">One-Time</button>
-            <button type="button" data-hero-plan="subscribe" class="hero-plan-btn py-2 rounded-lg font-medium text-ink hover:text-forest transition">Monthly · Save 10%</button>
-          </div>
-
-          <div class="flex items-center justify-between gap-4 pt-1">
+          <!-- Front Depth Layer: Price & 3D Add CTA -->
+          <div class="layer-z-front flex items-center justify-between gap-4 pt-2 border-t border-sand/80">
             <div>
-              <span id="heroPlanLabel" class="text-xs text-muted block">Selected jar</span>
-              <span id="heroPriceDisplay" class="font-editorial text-2xl font-medium text-ink">₹490</span>
+              <span id="heroPlanLabel" class="text-[11px] text-muted block">Selected jar</span>
+              <span id="heroPriceDisplay" class="font-editorial text-2xl font-semibold text-ink">₹490</span>
               <span id="heroWeightDisplay" class="text-xs text-muted ml-1">200g</span>
             </div>
-            <button id="heroAddBtn" type="button" data-add-id="gond-giri" data-selected-weight="200g" data-subscribe="false" class="add-to-cart-btn btn-shine bg-forest hover:bg-forestDark text-paper text-sm font-medium px-5 py-3 rounded-full shadow-sm transition">
+            <button id="heroAddBtn" type="button" data-add-id="gond-giri" data-selected-weight="200g" data-subscribe="false" class="add-to-cart-btn btn-shine btn-3d bg-forest hover:bg-forestDark text-paper text-sm font-medium px-5 py-3 rounded-full transition">
               Add to bag
             </button>
           </div>
@@ -682,52 +1087,232 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 2: AS DISCUSSED IN MARQUEE
+       SECTION 2: 3D HERITAGE & TRUST STATS STRIP (COUNT-UP)
   ===================================================================== -->
-  <section class="border-y border-sand bg-linen/70 py-4 overflow-hidden">
-    <div class="animate-marquee text-xs sm:text-sm text-muted tracking-wide">
-      <div class="flex items-center gap-10 px-5 whitespace-nowrap">
-        <span class="uppercase tracking-[0.2em] text-ink/60 font-semibold">As discussed in</span>
-        <span class="font-editorial text-base text-ink">Ayurveda Digest</span>
-        <span class="font-medium text-ink">Pune Maternal Collective</span>
-        <span class="font-editorial text-base text-ink">Deccan Wellness</span>
-        <span class="font-medium text-ink">Jaipur Kitchen Notes</span>
-        <span class="font-editorial text-base text-ink">Indian Pediatrics Forum</span>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4" data-reveal>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="vp-3d-surface tilt-card rounded-2xl bg-paper border border-sand p-5 text-center shadow-sm">
+        <p class="vp-3d-pop font-editorial text-2xl sm:text-3xl font-semibold text-forest count-up" data-target="1200" data-suffix="+">1,200+</p>
+        <p class="text-xs text-muted mt-1 font-medium">Families Nourished</p>
       </div>
-      <div class="flex items-center gap-10 px-5 whitespace-nowrap" aria-hidden="true">
-        <span class="uppercase tracking-[0.2em] text-ink/60 font-semibold">As discussed in</span>
-        <span class="font-editorial text-base text-ink">Ayurveda Digest</span>
-        <span class="font-medium text-ink">Pune Maternal Collective</span>
-        <span class="font-editorial text-base text-ink">Deccan Wellness</span>
-        <span class="font-medium text-ink">Jaipur Kitchen Notes</span>
-        <span class="font-editorial text-base text-ink">Indian Pediatrics Forum</span>
+      <div class="vp-3d-surface tilt-card rounded-2xl bg-paper border border-sand p-5 text-center shadow-sm">
+        <p class="vp-3d-pop font-editorial text-2xl sm:text-3xl font-semibold text-herb count-up" data-target="40" data-suffix=" Days">40 Days</p>
+        <p class="text-xs text-muted mt-1 font-medium">Classical Jaapa Sequence</p>
+      </div>
+      <div class="vp-3d-surface tilt-card rounded-2xl bg-paper border border-sand p-5 text-center shadow-sm">
+        <p class="vp-3d-pop font-editorial text-2xl sm:text-3xl font-semibold text-forest count-up" data-target="32" data-suffix=" Herbs">32 Herbs</p>
+        <p class="text-xs text-muted mt-1 font-medium">Authentic Battisa Blend</p>
+      </div>
+      <div class="vp-3d-surface tilt-card rounded-2xl bg-paper border border-sand p-5 text-center shadow-sm">
+        <p class="vp-3d-pop font-editorial text-2xl sm:text-3xl font-semibold text-turmeric">4.8 ★</p>
+        <p class="text-xs text-muted mt-1 font-medium">Indore &amp; Pan-India Notes</p>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       SECTION 3: ANIMATED TRUST & HERITAGE STATS STRIP
+       SECTION 3B: 3D INTERACTIVE AYURVEDIC RASASHALA BANNER
   ===================================================================== -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-4" data-reveal>
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="vp-card rounded-2xl bg-paper border border-sand p-5 text-center">
-        <p class="font-editorial text-3xl sm:text-4xl font-semibold text-forest"><span class="count-up" data-target="1200" data-suffix="+">1,200+</span></p>
-        <p class="text-xs text-muted mt-1">Families nourished across India</p>
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6" data-reveal>
+    <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-herbDark via-[#2B431E] to-forestDark text-paper p-7 sm:p-10 lg:p-12 shadow-xl border border-[#D4AF37]/40">
+      <svg class="w-80 h-80 absolute -left-16 -bottom-16 opacity-10 text-[#F4D59B] pointer-events-none mandala-spin" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+        <circle cx="100" cy="100" r="90" stroke-dasharray="4 4" />
+        <circle cx="100" cy="100" r="55" />
+        <path d="M100 10 L115 55 L100 100 L85 55 Z M100 190 L115 145 L100 100 L85 145 Z M10 100 L55 115 L100 100 L55 85 Z M190 100 L145 115 L100 100 L145 85 Z" />
+      </svg>
+      <span class="vp-mote w-28 h-28 top-6 right-12" aria-hidden="true"></span>
+      <span class="vp-mote w-20 h-20 bottom-10 left-1/3" style="animation-delay: 2s;" aria-hidden="true"></span>
+
+      <div class="relative z-10 max-w-3xl space-y-2.5 mb-8">
+        <p class="font-hindi text-xs sm:text-sm text-[#F4D59B] tracking-wide font-semibold">स्वस्थस्य स्वास्थ्य रक्षणम् · आतुरस्य विकार प्रशमनम्</p>
+        <h2 class="font-editorial fluid-section-title font-medium text-paper">
+          Preserving Health, Restoring Balance
+        </h2>
+        <p class="text-sm sm:text-base text-paper/85 leading-relaxed">
+          Every Vedprabha formulation is compounded in our Indore Rasashala following classical Ayurvedic texts — balancing your Agni, Ojas, and Tridosha rhythm without shortcuts or preservatives.
+        </p>
       </div>
-      <div class="vp-card rounded-2xl bg-paper border border-sand p-5 text-center">
-        <p class="font-editorial text-3xl sm:text-4xl font-semibold text-herb"><span class="count-up" data-target="40" data-suffix="">40</span></p>
-        <p class="text-xs text-muted mt-1">Days of structured jaapa sequence</p>
-      </div>
-      <div class="vp-card rounded-2xl bg-paper border border-sand p-5 text-center">
-        <p class="font-editorial text-3xl sm:text-4xl font-semibold text-forest"><span class="count-up" data-target="32" data-suffix="">32</span></p>
-        <p class="text-xs text-muted mt-1">Classical herbs &amp; roots in Battisa</p>
-      </div>
-      <div class="vp-card rounded-2xl bg-paper border border-sand p-5 text-center">
-        <p class="font-editorial text-3xl sm:text-4xl font-semibold text-turmeric">4.8★</p>
-        <p class="text-xs text-muted mt-1">Verified family care rating</p>
+
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="vp-3d-surface tilt-card btn-shine rounded-2xl bg-paper/10 backdrop-blur-md border border-[#F4D59B]/35 p-5 space-y-2 shadow-lg transition hover:bg-paper/15">
+          <span class="vp-3d-pop inline-flex w-10 h-10 rounded-xl bg-[#F4D59B]/20 text-[#F4D59B] items-center justify-center font-editorial text-lg">✦</span>
+          <h3 class="font-editorial text-xl font-medium text-paper">Pure Rasashala Craft</h3>
+          <p class="text-xs text-paper/80 leading-relaxed">Slow-roasted whole spices, A2 Bilona cow ghee, and organic jaggery prepared in copper-bottomed vessels.</p>
+        </div>
+        <div class="vp-3d-surface tilt-card btn-shine rounded-2xl bg-paper/10 backdrop-blur-md border border-[#F4D59B]/35 p-5 space-y-2 shadow-lg transition hover:bg-paper/15">
+          <span class="vp-3d-pop inline-flex w-10 h-10 rounded-xl bg-[#F4D59B]/20 text-[#F4D59B] items-center justify-center font-editorial text-lg">🌿</span>
+          <h3 class="font-editorial text-xl font-medium text-paper">BAMS Clinical Guidance</h3>
+          <p class="text-xs text-paper/80 leading-relaxed">Formulated and overseen by Dr. Pragya Patne (BAMS) with honest clinical boundaries for maternal &amp; family care.</p>
+        </div>
+        <div class="vp-3d-surface tilt-card btn-shine rounded-2xl bg-paper/10 backdrop-blur-md border border-[#F4D59B]/35 p-5 space-y-2 shadow-lg transition hover:bg-paper/15">
+          <span class="vp-3d-pop inline-flex w-10 h-10 rounded-xl bg-[#F4D59B]/20 text-[#F4D59B] items-center justify-center font-editorial text-lg">🔥</span>
+          <h3 class="font-editorial text-xl font-medium text-paper">Small-Batch Freshness</h3>
+          <p class="text-xs text-paper/80 leading-relaxed">Made to order in Indore and dispatched across India so every jar retains its living aroma and potency.</p>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Ornate Golden Botanical Divider -->
+  <div class="vp-divider py-6 text-turmeric text-sm" aria-hidden="true">❀</div>
+
+  <!-- =====================================================================
+       SECTION 3C: INTERACTIVE TRIDOSHA SCIENCE (VATA, PITTA, KAPHA) & PILLARS
+  ===================================================================== -->
+  <section id="ayurveda" class="relative overflow-hidden py-10 sm:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div class="max-w-3xl space-y-2" data-reveal>
+        <p class="font-hindi text-xs sm:text-sm font-semibold text-herb tracking-wide">त्रिदोष विज्ञान · वात · पित्त · कफ</p>
+        <h2 class="font-editorial fluid-section-title font-medium text-ink">Tridosha Science — Vata, Pitta &amp; Kapha</h2>
+        <p class="text-sm sm:text-base text-muted leading-relaxed">
+          Ayurveda views the body through three governing bio-energies. Understanding which dosha is elevated helps you choose the right warmth, spices, and nourishment for your stage of life.
+        </p>
+      </div>
+
+      <!-- 3 Interactive 3D Dosha Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- VATA -->
+        <article class="dosha-card-surface vp-3d-surface tilt-card vp-card rounded-3xl bg-gradient-to-b from-[#F5F7FA] to-paper border border-[#C7D2E2] p-6 sm:p-7 flex flex-col justify-between gap-5" data-reveal data-reveal-delay="1">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-[#E8EEF6] text-[#2B4C7E] text-xs font-semibold">Air &amp; Ether · वायु + आकाश</span>
+              <span class="font-hindi text-2xl font-semibold text-[#2B4C7E]">वात</span>
+            </div>
+            <h3 class="font-editorial text-2xl font-medium text-ink">Vata Dosha</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Governs movement, the nervous system, circulation, and the postpartum space left after delivery.</p>
+            <div class="space-y-2 pt-2 border-t border-sand/80 text-xs">
+              <p><strong class="text-ink">Key Qualities:</strong> <span class="text-muted">Dry, Light, Cold, Mobile</span></p>
+              <p><strong class="text-ink">Signs of Imbalance:</strong> <span class="text-muted">Joint stiffness, dryness, bloating, restless sleep, postpartum fatigue.</span></p>
+              <p><strong class="text-herb">How to Balance:</strong> <span class="text-muted">Warm A2 Bilona ghee, cooked spiced foods, Gond Giri Laddu, Abhyanga oil massage.</span></p>
+            </div>
+          </div>
+          <button type="button" data-add-id="gond-giri" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-[#2B4C7E] hover:bg-[#1F3A63] text-paper text-xs font-semibold transition">
+            Balance Vata · Add Gond Giri (₹490)
+          </button>
+        </article>
+
+        <!-- PITTA -->
+        <article class="dosha-card-surface vp-3d-surface tilt-card vp-card rounded-3xl bg-gradient-to-b from-[#FDF5EE] to-paper border border-[#EBCBB0] p-6 sm:p-7 flex flex-col justify-between gap-5" data-reveal data-reveal-delay="2">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-[#FCE9D8] text-[#9A3412] text-xs font-semibold">Fire &amp; Water · अग्नि + जल</span>
+              <span class="font-hindi text-2xl font-semibold text-[#9A3412]">पित्त</span>
+            </div>
+            <h3 class="font-editorial text-2xl font-medium text-ink">Pitta Dosha</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Governs digestion (<em>Agni</em>), metabolism, cellular transformation, and sharp mental focus.</p>
+            <div class="space-y-2 pt-2 border-t border-sand/80 text-xs">
+              <p><strong class="text-ink">Key Qualities:</strong> <span class="text-muted">Hot, Sharp, Light, Intense</span></p>
+              <p><strong class="text-ink">Signs of Imbalance:</strong> <span class="text-muted">Acidity, body heat, irritability, inflammation, skin flare-ups.</span></p>
+              <p><strong class="text-herb">How to Balance:</strong> <span class="text-muted">Cooling fennel &amp; cardamom, avoiding overly sour/spicy foods, Nari Kalyan Panjiri with warm milk.</span></p>
+            </div>
+          </div>
+          <button type="button" data-add-id="nari-kalyan-panjiri" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-[#9A3412] hover:bg-[#7C2D12] text-paper text-xs font-semibold transition">
+            Soothe Pitta · Add Panjiri (₹450)
+          </button>
+        </article>
+
+        <!-- KAPHA -->
+        <article class="dosha-card-surface vp-3d-surface tilt-card vp-card rounded-3xl bg-gradient-to-b from-[#F1F7EF] to-paper border border-[#C3DBC0] p-6 sm:p-7 flex flex-col justify-between gap-5" data-reveal data-reveal-delay="3">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-herbLight text-herb text-xs font-semibold">Earth &amp; Water · पृथ्वी + जल</span>
+              <span class="font-hindi text-2xl font-semibold text-herb">कफ</span>
+            </div>
+            <h3 class="font-editorial text-2xl font-medium text-ink">Kapha Dosha</h3>
+            <p class="text-xs sm:text-sm text-muted leading-relaxed">Governs immunity (<em>Ojas</em>), physical structure, strength, stability, and joint lubrication.</p>
+            <div class="space-y-2 pt-2 border-t border-sand/80 text-xs">
+              <p><strong class="text-ink">Key Qualities:</strong> <span class="text-muted">Heavy, Slow, Cool, Steady</span></p>
+              <p><strong class="text-ink">Signs of Imbalance:</strong> <span class="text-muted">Heaviness, sluggish digestion, mucus/congestion, morning lethargy.</span></p>
+              <p><strong class="text-herb">How to Balance:</strong> <span class="text-muted">Warming dry ginger &amp; spices, light warm meals, Battisa 32-Herb &amp; Dana Methi Laddu.</span></p>
+            </div>
+          </div>
+          <button type="button" data-add-id="battisa-laddu" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-herb hover:bg-herbDark text-paper text-xs font-semibold transition">
+            Energize Kapha · Add Battisa (₹495)
+          </button>
+        </article>
+      </div>
+
+      <!-- Interactive 3-Question Tridosha Bio-Scanner Quiz -->
+      <div class="rounded-3xl bg-linen border border-sand p-6 sm:p-8 space-y-6 shadow-sm" data-reveal>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-herb font-semibold flex items-center gap-2">
+              <span class="hud-dot w-2 h-2 rounded-full bg-herb"></span>
+              <span>Interactive Bio-Diagnostic</span>
+            </p>
+            <h3 class="font-editorial text-2xl font-medium text-ink mt-1">3-Question Tridosha Bio-Scanner</h3>
+          </div>
+          <p class="text-xs text-muted">Select one option per parameter to compute your live Dosha telemetry:</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs">
+          <!-- Q1: Digestion -->
+          <div class="rounded-2xl bg-paper/80 border border-sand p-4 space-y-2.5">
+            <p class="font-semibold text-forest uppercase tracking-wider text-[11px]">01 · Digestion (Agni)</p>
+            <button type="button" data-bio-q="q1" data-bio-val="vata" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-forest bg-forest/20 text-ink font-medium transition">Irregular, gas or bloating</button>
+            <button type="button" data-bio-q="q1" data-bio-val="pitta" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-sand bg-linen/50 text-muted hover:text-ink transition">Sharp hunger, warmth or acidity</button>
+            <button type="button" data-bio-q="q1" data-bio-val="kapha" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-sand bg-linen/50 text-muted hover:text-ink transition">Slow, heavy after meals</button>
+          </div>
+          <!-- Q2: Sleep & Energy -->
+          <div class="rounded-2xl bg-paper/80 border border-sand p-4 space-y-2.5">
+            <p class="font-semibold text-forest uppercase tracking-wider text-[11px]">02 · Sleep &amp; Energy</p>
+            <button type="button" data-bio-q="q2" data-bio-val="vata" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-forest bg-forest/20 text-ink font-medium transition">Light sleep, racing thoughts, fatigue</button>
+            <button type="button" data-bio-q="q2" data-bio-val="pitta" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-sand bg-linen/50 text-muted hover:text-ink transition">Moderate sleep, intense drive</button>
+            <button type="button" data-bio-q="q2" data-bio-val="kapha" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-sand bg-linen/50 text-muted hover:text-ink transition">Deep sleep, morning lethargy</button>
+          </div>
+          <!-- Q3: Body Temp & Joints -->
+          <div class="rounded-2xl bg-paper/80 border border-sand p-4 space-y-2.5">
+            <p class="font-semibold text-forest uppercase tracking-wider text-[11px]">03 · Body Temp &amp; Joints</p>
+            <button type="button" data-bio-q="q3" data-bio-val="vata" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-forest bg-forest/20 text-ink font-medium transition">Cold hands/feet, dry skin or stiff joints</button>
+            <button type="button" data-bio-q="q3" data-bio-val="pitta" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-sand bg-linen/50 text-muted hover:text-ink transition">Warm body, flushed skin, inflammation</button>
+            <button type="button" data-bio-q="q3" data-bio-val="kapha" class="bio-opt-btn w-full text-left px-3.5 py-2.5 rounded-xl border border-sand bg-linen/50 text-muted hover:text-ink transition">Cool, steady, mucus or congestion</button>
+          </div>
+        </div>
+
+        <!-- Animated Percentage Bars + Recommendation -->
+        <div class="rounded-2xl bg-paper border border-sand p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 space-y-3 text-xs">
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold text-ink">Vata (वात)</span><span id="bioVataPct" class="font-mono text-herb">67%</span></div>
+              <div class="h-2 rounded-full bg-linen overflow-hidden"><div id="bioVataBar" class="h-full rounded-full bg-gradient-to-r from-[#38BDF8] to-[#34D399] transition-all duration-500" style="width: 67%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold text-ink">Pitta (पित्त)</span><span id="bioPittaPct" class="font-mono text-forest">17%</span></div>
+              <div class="h-2 rounded-full bg-linen overflow-hidden"><div id="bioPittaBar" class="h-full rounded-full bg-gradient-to-r from-[#F59E0B] to-[#F4D59B] transition-all duration-500" style="width: 17%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1"><span class="font-semibold text-ink">Kapha (कफ)</span><span id="bioKaphaPct" class="font-mono text-herb">16%</span></div>
+              <div class="h-2 rounded-full bg-linen overflow-hidden"><div id="bioKaphaBar" class="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#34D399] transition-all duration-500" style="width: 16%;"></div></div>
+            </div>
+          </div>
+          <div id="doshaExplorerResult" class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 lg:border-l lg:border-sand lg:pl-6"></div>
+        </div>
+      </div>
+
+      <!-- Core Ayurvedic Pillars -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-reveal>
+        <div class="vp-card rounded-2xl bg-paper border border-sand p-5 space-y-1.5">
+          <div class="flex items-center justify-between"><h4 class="font-editorial text-lg font-medium text-ink">Agni</h4><span class="font-hindi text-sm text-forest font-semibold">अग्नि</span></div>
+          <p class="text-xs text-muted leading-relaxed">Digestive fire — the root of vitality. When Agni is strong, food turns into nourishment rather than sluggishness.</p>
+        </div>
+        <div class="vp-card rounded-2xl bg-paper border border-sand p-5 space-y-1.5">
+          <div class="flex items-center justify-between"><h4 class="font-editorial text-lg font-medium text-ink">Ojas</h4><span class="font-hindi text-sm text-herb font-semibold">ओजस्</span></div>
+          <p class="text-xs text-muted leading-relaxed">Vital immunity and deep resilience — rebuilt through A2 ghee, soaked nuts, warm milk, and restful sleep.</p>
+        </div>
+        <div class="vp-card rounded-2xl bg-paper border border-sand p-5 space-y-1.5">
+          <div class="flex items-center justify-between"><h4 class="font-editorial text-lg font-medium text-ink">Sutika Paricharya</h4><span class="font-hindi text-sm text-forest font-semibold">सूतिका परिचर्या</span></div>
+          <p class="text-xs text-muted leading-relaxed">Structured 40-day postpartum care that pacifies elevated Vata and gently restores maternal strength.</p>
+        </div>
+        <div class="vp-card rounded-2xl bg-paper border border-sand p-5 space-y-1.5">
+          <div class="flex items-center justify-between"><h4 class="font-editorial text-lg font-medium text-ink">Dinacharya</h4><span class="font-hindi text-sm text-herb font-semibold">दिनचर्या</span></div>
+          <p class="text-xs text-muted leading-relaxed">Daily rhythm — aligning warm meals, herbal laddus, and rest with natural sunrise-to-sunset cycles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ornate Golden Botanical Divider -->
+  <div class="vp-divider py-4 text-turmeric text-sm" aria-hidden="true">❀</div>
 
   <!-- =====================================================================
        SECTION 4: INTERACTIVE 40-DAY FINDER
@@ -765,12 +1350,13 @@
               </div>
               <button id="dayPlusBtn" type="button" class="w-12 h-12 rounded-full border border-sand hover:border-forest hover:bg-linen text-xl font-medium flex items-center justify-center transition" aria-label="Increase day">+</button>
             </div>
-            <!-- Live 40-Day Progress Bar -->
-            <div class="mt-5">
-              <div class="flex justify-between text-[11px] text-muted mb-1">
+            <!-- Live 40-Day Slider & Progress Bar -->
+            <div class="mt-5 space-y-2.5">
+              <input id="dayRangeSlider" type="range" min="1" max="45" value="12" aria-label="Select postpartum day" class="vp-slider w-full" />
+              <div class="flex justify-between text-[11px] text-muted">
                 <span>Day 1</span>
                 <span id="dayPercentLabel" class="font-semibold text-forest">30%</span>
-                <span>Day 40</span>
+                <span>Day 40+</span>
               </div>
               <div class="w-full h-2 rounded-full bg-linen overflow-hidden">
                 <div id="dayProgressFill" class="h-full rounded-full bg-gradient-to-r from-herb via-forest to-turmeric transition-all duration-300" style="width: 30%;"></div>
@@ -789,15 +1375,15 @@
   </section>
 
   <!-- =====================================================================
-       SECTION 5: SMALL-BATCH SHOP (9 AUTHENTIC PRODUCTS)
+       SECTION 5: CURATED AYURVEDIC SHOP (6 CLASSICAL FORMULATIONS)
   ===================================================================== -->
   <section id="shop" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6" data-reveal>
       <div class="space-y-1.5">
-        <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Small-Batch Shop</p>
-        <h2 class="font-editorial fluid-section-title font-medium text-ink">What families actually buy</h2>
+        <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Classical Rasashala Shop</p>
+        <h2 class="font-editorial fluid-section-title font-medium text-ink">Six Authentic Ayurvedic Formulations</h2>
         <p class="text-sm text-muted max-w-2xl">
-          Sold in 200 g, 500 g, and 1 kg jars. Most households pair two or three preparations across the forty days rather than relying on a single jar.
+          No generic snacks — only our 6 classical, clinic-backed Vedprabha formulations compounded in small batches with A2 Bilona ghee and organic jaggery.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2.5">
@@ -814,11 +1400,10 @@
     </div>
 
     <div id="categoryTabs" class="flex flex-wrap gap-2 mb-8">
-      <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-forest text-paper font-medium transition">Everything</button>
-      <button type="button" data-cat="jaapa" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Jaapa</button>
-      <button type="button" data-cat="feeding" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Feeding</button>
-      <button type="button" data-cat="pregnancy" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Pregnancy</button>
-      <button type="button" data-cat="gifting" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Gifting</button>
+      <button type="button" data-cat="all" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-forest text-paper font-medium transition">All Formulations</button>
+      <button type="button" data-cat="jaapa" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Jaapa (40 Days)</button>
+      <button type="button" data-cat="rasayana" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Rasayana &amp; Daily</button>
+      <button type="button" data-cat="boxes" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Complete Boxes</button>
       <button type="button" data-cat="saved" class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition">Saved ♥</button>
     </div>
 
@@ -928,10 +1513,10 @@
     <!-- Mobile Stacked Phase Cards -->
     <div class="md:hidden space-y-3">
       <div class="rounded-2xl border border-sand bg-paper p-4 space-y-2">
-        <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-forest">Days 1–7</span><span class="font-semibold text-sm">₹475</span></div>
-        <p class="font-medium text-ink">Harira, ajwain &amp; haldi <span class="font-hindi text-xs text-muted">हरीरा · अजवाइन</span></p>
+        <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-forest">Days 1–7</span><span class="font-semibold text-sm">₹485</span></div>
+        <p class="font-medium text-ink">Harira, ajwain &amp; dana methi <span class="font-hindi text-xs text-muted">हरीरा · दाना मेथी</span></p>
         <p class="text-xs text-muted">Thin, warm, and digestible while tissues settle.</p>
-        <button type="button" data-add-id="ajwain-laddu" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-linen border border-sand text-xs font-semibold text-forest">+ Add Phase Jar (200g)</button>
+        <button type="button" data-add-id="dana-methi" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-linen border border-sand text-xs font-semibold text-forest">+ Add Phase Jar (200g)</button>
       </div>
       <div class="rounded-2xl border border-sand bg-paper p-4 space-y-2">
         <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-forest">Days 8–21</span><span class="font-semibold text-sm">₹490</span></div>
@@ -946,10 +1531,10 @@
         <button type="button" data-add-id="battisa-laddu" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-linen border border-sand text-xs font-semibold text-forest">+ Add Phase Jar (200g)</button>
       </div>
       <div class="rounded-2xl border border-sand bg-paper p-4 space-y-2">
-        <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-herb">Days 40+</span><span class="font-semibold text-sm">₹490</span></div>
-        <p class="font-medium text-ink">Ragi &amp; multigrain laddu <span class="font-hindi text-xs text-muted">रागी · मल्टीग्रेन</span></p>
-        <p class="text-xs text-muted">Everyday sustaining nourishment during months of nursing.</p>
-        <button type="button" data-add-id="ragi-feeding" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-linen border border-sand text-xs font-semibold text-herb">+ Add Phase Jar (200g)</button>
+        <div class="flex items-center justify-between"><span class="text-xs font-bold uppercase text-herb">Days 40+</span><span class="font-semibold text-sm">₹520</span></div>
+        <p class="font-medium text-ink">Vedprabha Special Laddu <span class="font-hindi text-xs text-muted">वेदप्रभा विशेष लड्डू</span></p>
+        <p class="text-xs text-muted">Everyday sustaining Ojas nourishment during months of nursing.</p>
+        <button type="button" data-add-id="vedprabha-special-laddu" data-selected-weight="200g" class="add-to-cart-btn w-full py-2.5 rounded-full bg-linen border border-sand text-xs font-semibold text-herb">+ Add Phase Jar (200g)</button>
       </div>
     </div>
 
@@ -968,10 +1553,10 @@
         <tbody class="divide-y divide-sand">
           <tr class="hover:bg-linen/50 transition">
             <td class="py-4 px-5 font-semibold text-forest whitespace-nowrap">1–7</td>
-            <td class="py-4 px-5"><span class="font-medium text-ink">Harira, ajwain &amp; haldi</span> <span class="font-hindi text-xs text-muted ml-1">हरीरा · अजवाइन</span></td>
+            <td class="py-4 px-5"><span class="font-medium text-ink">Harira, ajwain &amp; dana methi</span> <span class="font-hindi text-xs text-muted ml-1">हरीरा · दाना मेथी</span></td>
             <td class="py-4 px-5 text-muted">Thin, warm, and digestible. The first week asks for nothing heavy while tissues settle.</td>
-            <td class="py-4 px-5 text-right font-medium whitespace-nowrap">₹475</td>
-            <td class="py-4 px-5 text-right"><button type="button" data-add-id="ajwain-laddu" data-selected-weight="200g" class="add-to-cart-btn px-3 py-1.5 rounded-full bg-linen border border-sand hover:border-forest text-xs font-semibold text-forest transition">+ Add</button></td>
+            <td class="py-4 px-5 text-right font-medium whitespace-nowrap">₹485</td>
+            <td class="py-4 px-5 text-right"><button type="button" data-add-id="dana-methi" data-selected-weight="200g" class="add-to-cart-btn px-3 py-1.5 rounded-full bg-linen border border-sand hover:border-forest text-xs font-semibold text-forest transition">+ Add</button></td>
           </tr>
           <tr class="hover:bg-linen/50 transition">
             <td class="py-4 px-5 font-semibold text-forest whitespace-nowrap">8–21</td>
@@ -1003,10 +1588,10 @@
           </tr>
           <tr class="hover:bg-linen/50 transition">
             <td class="py-4 px-5 font-semibold text-herb whitespace-nowrap">40+</td>
-            <td class="py-4 px-5"><span class="font-medium text-ink">Ragi &amp; multigrain laddu</span> <span class="font-hindi text-xs text-muted ml-1">रागी · मल्टीग्रेन</span></td>
-            <td class="py-4 px-5 text-muted">Shifts from intensive confinement to everyday sustaining nourishment during feeding.</td>
-            <td class="py-4 px-5 text-right font-medium whitespace-nowrap">₹490</td>
-            <td class="py-4 px-5 text-right"><button type="button" data-add-id="ragi-feeding" data-selected-weight="200g" class="add-to-cart-btn px-3 py-1.5 rounded-full bg-linen border border-sand hover:border-herb text-xs font-semibold text-herb transition">+ Add</button></td>
+            <td class="py-4 px-5"><span class="font-medium text-ink">Vedprabha Special Laddu</span> <span class="font-hindi text-xs text-muted ml-1">वेदप्रभा विशेष लड्डू</span></td>
+            <td class="py-4 px-5 text-muted">Shifts from intensive confinement to everyday sustaining Ojas nourishment during feeding.</td>
+            <td class="py-4 px-5 text-right font-medium whitespace-nowrap">₹520</td>
+            <td class="py-4 px-5 text-right"><button type="button" data-add-id="vedprabha-special-laddu" data-selected-weight="200g" class="add-to-cart-btn px-3 py-1.5 rounded-full bg-linen border border-sand hover:border-herb text-xs font-semibold text-herb transition">+ Add</button></td>
           </tr>
         </tbody>
       </table>
@@ -1164,8 +1749,8 @@
       <div class="lg:col-span-6 rounded-3xl bg-paper border border-sand p-6 sm:p-8 space-y-5 shadow-sm" data-reveal>
         <div class="flex items-center justify-between gap-3">
           <div class="flex items-center gap-3">
-            <span class="w-12 h-12 rounded-2xl bg-linen border border-[#D4AF37]/50 flex items-center justify-center p-1 shrink-0">
-              <svg class="w-full h-full" aria-hidden="true"><use href="#vp-svg-logo" /></svg>
+            <span class="logo-3d-medallion w-12 h-12 rounded-2xl border-2 border-[#D4AF37]/60 flex items-center justify-center p-1 shrink-0">
+              <img src="android-chrome-192x192_6.png" alt="Ved Prabha™ Logo" class="vp-brand-logo w-full h-full object-contain rounded-xl" />
             </span>
             <div>
               <p class="text-xs uppercase tracking-[0.16em] text-forest font-semibold">Indore Clinic · vedprabha.in</p>
@@ -1284,8 +1869,8 @@
     <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 text-sm">
       <div class="md:col-span-2 space-y-3">
         <div class="flex items-center gap-3">
-          <span class="w-12 h-12 rounded-2xl bg-paper border border-[#D4AF37]/70 p-1 flex items-center justify-center shrink-0">
-            <svg class="w-full h-full" aria-hidden="true"><use href="#vp-svg-logo" /></svg>
+          <span class="logo-3d-medallion w-12 h-12 rounded-2xl border-2 border-[#D4AF37]/75 p-1 flex items-center justify-center shrink-0">
+            <img src="android-chrome-192x192_6.png" alt="Ved Prabha™ Logo" class="vp-brand-logo w-full h-full object-contain rounded-xl" />
           </span>
           <div>
             <p class="font-editorial text-2xl text-paper">Vedprabha Ayurveda</p>
@@ -1329,8 +1914,8 @@
       <div class="space-y-6">
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <span class="w-10 h-10 rounded-xl bg-white border border-[#D4AF37]/60 p-1 flex items-center justify-center">
-              <svg class="w-full h-full" aria-hidden="true"><use href="#vp-svg-logo" /></svg>
+            <span class="logo-3d-medallion w-10 h-10 rounded-xl border border-[#D4AF37]/60 p-1 flex items-center justify-center">
+              <img src="android-chrome-192x192_6.png" alt="Ved Prabha™ Logo" class="vp-brand-logo w-full h-full object-contain rounded-lg" />
             </span>
             <span class="font-editorial font-semibold text-base text-forest">Vedprabha</span>
           </div>
@@ -1338,12 +1923,12 @@
         </div>
         <nav class="flex flex-col gap-3 text-sm font-medium text-ink">
           <a href="#top" class="mobile-nav-link py-1.5 hover:text-forest">Home</a>
-          <a href="#kitchens" class="mobile-nav-link py-1.5 hover:text-forest">About · Four Kitchens</a>
+          <a href="#ayurveda" class="mobile-nav-link py-1.5 hover:text-forest">Tridosha · Vata, Pitta &amp; Kapha</a>
+          <a href="#shop" class="mobile-nav-link py-1.5 hover:text-forest">Classical Formulations</a>
+          <a href="#finder" class="mobile-nav-link py-1.5 hover:text-forest">40-Day Finder</a>
           <a href="#sequence" class="mobile-nav-link py-1.5 hover:text-forest">40-Day Sequence</a>
-          <a href="#finder" class="mobile-nav-link py-1.5 hover:text-forest">Day Finder</a>
-          <a href="#shop" class="mobile-nav-link py-1.5 hover:text-forest">Small-Batch Shop</a>
           <a href="#consultation" class="mobile-nav-link py-1.5 hover:text-forest">Indore Consultation</a>
-          <button id="mobileOrdersBtn" type="button" class="text-left py-1.5 text-herb font-semibold">My Orders</button>
+          <button id="mobileOrdersBtn" type="button" class="text-left py-1.5 text-herb font-semibold">Track / My Orders</button>
           <button id="mobileContactBtn" type="button" class="text-left py-1.5 hover:text-forest">Contact &amp; Clinic</button>
         </nav>
       </div>
@@ -1355,231 +1940,265 @@
   </div>
 
   <!-- =====================================================================
-       CONTACT MODAL
+       FUTURISTIC COMMAND SEARCH MODAL (Ctrl+K / /)
   ===================================================================== -->
-  <div id="contactModal" class="fixed inset-0 z-50 hidden no-print">
-    <div id="contactBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
-    <div class="relative z-10 max-w-lg mx-auto mt-16 sm:mt-24 px-4">
+  <div id="cmdSearchModal" class="fixed inset-0 z-50 hidden no-print">
+    <div id="cmdSearchBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm"></div>
+    <div class="relative z-10 max-w-2xl mx-auto mt-12 sm:mt-20 px-4">
+      <div class="rounded-3xl bg-paper border border-sand shadow-2xl overflow-hidden">
+        <div class="flex items-center gap-3 px-5 py-4 border-b border-sand bg-linen/80">
+          <svg class="w-5 h-5 text-herb shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+          </svg>
+          <input id="cmdSearchInput" type="text" placeholder="Search formulations, Vata/Pitta/Kapha, 40-day sequence, consultation..." class="flex-1 !bg-transparent border-none text-sm text-ink focus:outline-none" style="background:transparent!important;" />
+          <button id="closeCmdSearchBtn" type="button" class="px-2.5 py-1 rounded-lg border border-sand text-[11px] text-muted hover:text-ink">ESC</button>
+        </div>
+        <div id="cmdSearchResults" class="max-h-[60vh] overflow-y-auto p-4 space-y-2 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MY ORDERS & LIVE 4-STAGE ORDER TRACKER MODAL
+  ===================================================================== -->
+  <div id="ordersModal" class="fixed inset-0 z-50 hidden no-print">
+    <div id="ordersBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 max-w-xl mx-auto mt-10 sm:mt-16 px-4 max-h-[88vh] overflow-y-auto">
       <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-8 space-y-5">
-        <div class="flex items-start justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="w-12 h-12 rounded-2xl bg-white border border-[#D4AF37]/60 p-1 flex items-center justify-center">
-              <svg class="w-full h-full" aria-hidden="true"><use href="#vp-svg-logo" /></svg>
-            </span>
-            <div>
-              <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Vedprabha Ayurveda</p>
-              <h3 class="font-editorial text-2xl font-medium text-ink">Contact &amp; Clinic</h3>
-            </div>
+        <div class="flex items-center justify-between gap-4 border-b border-sand pb-4">
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-herb font-semibold">Live Telemetry &amp; History</p>
+            <h3 class="font-editorial text-2xl font-medium text-ink">Track Order &amp; My Orders</h3>
           </div>
-          <button id="closeContactBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close contact modal">✕</button>
+          <button id="closeOrdersBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close orders">✕</button>
         </div>
 
-        <div class="space-y-3 text-sm text-ink">
-          <div class="rounded-2xl bg-linen border border-sand p-4 space-y-1">
-            <p class="text-xs uppercase tracking-wider text-muted font-semibold">Direct Contact</p>
-            <p>Email: <a href="mailto:healingwithvedprabha@gmail.com" class="text-forest underline">healingwithvedprabha@gmail.com</a></p>
-            <p>Phone / WhatsApp: <a href="tel:+919232665177" class="text-forest underline">+91 9232665177</a></p>
-            <p class="text-xs text-muted pt-1">374, Silver Star City, Silicon City, Indore, MP</p>
+        <!-- Live Order ID Tracker Input -->
+        <div class="rounded-2xl bg-linen border border-sand p-4 space-y-3">
+          <label for="trackOrderIdInput" class="text-xs font-semibold text-forest block">Track by Order ID (e.g. VP-2027-XXXX)</label>
+          <div class="flex gap-2">
+            <input id="trackOrderIdInput" type="text" placeholder="Enter Order ID..." class="flex-1 bg-paper border border-sand rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-forest" />
+            <button id="trackOrderBtn" type="button" class="px-4 py-2 rounded-xl bg-forest hover:bg-forestDark text-paper text-xs font-semibold transition">Track</button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-center text-xs font-semibold">
-            <a href="https://youtube.com/@healingwithvedprabha?si=5cIUoDeGcCuAMfiV" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-3 text-ink transition">YouTube</a>
-            <a href="https://www.instagram.com/healingwithvedprabha?jplx=MWI1bGoxdjR1ZjA0cg==" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-3 text-ink transition">Instagram</a>
-            <a href="https://www.google.com/maps?ll=22.642643,75.837891&z=10&t=m&hl=en-GB&gl=US&mapclient=embed&q=374,silver+star+city+,sllicon++city+indore" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-3 text-ink transition">Google Maps</a>
-          </div>
+          <div id="liveTrackerTimeline" class="hidden pt-3 border-t border-sand space-y-2.5"></div>
         </div>
+
+        <div id="ordersListWrap" class="space-y-3"></div>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       PRODUCT QUICK-VIEW MODAL (WITH LIVE PINCODE ESTIMATOR)
-  ===================================================================== -->
-  <div id="quickViewModal" class="fixed inset-0 z-50 hidden no-print">
-    <div id="quickViewBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
-    <div class="relative z-10 max-w-xl mx-auto mt-10 sm:mt-16 px-4 max-h-[90vh] overflow-y-auto">
-      <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-7 space-y-5 relative">
-        <button id="closeQuickViewBtn" type="button" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-paper/90 border border-sand hover:border-forest text-sm" aria-label="Close quick view">✕</button>
-        <div id="quickViewBody" class="space-y-4"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       SLIDE-OVER BAG DRAWER (SHIPPING BAR, GIFT NOTE, PROMO)
+       SLIDE-OVER BAG DRAWER
   ===================================================================== -->
   <div id="cartDrawer" class="fixed inset-0 z-50 hidden no-print">
-    <div id="cartBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
     <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-paper border-l border-sand shadow-2xl flex flex-col">
       <div class="p-5 border-b border-sand flex items-center justify-between">
         <div>
-          <h3 class="font-editorial text-xl font-medium">Your Bag</h3>
-          <p class="text-xs text-muted">Free shipping over ₹999 • Code VEDPRABHA5</p>
+          <h3 class="font-editorial text-xl font-medium text-ink">Your Bag</h3>
+          <p id="shippingProgressText" class="text-xs text-herb font-medium mt-0.5">Add ₹999 more for free pan-India shipping.</p>
+          <div class="w-full h-1.5 rounded-full bg-linen mt-2 overflow-hidden">
+            <div id="shippingProgressFill" class="h-full rounded-full bg-gradient-to-r from-herb to-forest transition-all duration-300" style="width: 0%;"></div>
+          </div>
         </div>
-        <button id="closeCartBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close bag">✕</button>
-      </div>
-
-      <!-- Free Shipping Progress Bar -->
-      <div class="px-5 py-3 bg-linen/70 border-b border-sand space-y-1.5">
-        <p id="shippingProgressText" class="text-xs font-medium text-herb">Add ₹999 more for free pan-India shipping.</p>
-        <div class="w-full h-2 rounded-full bg-sand/70 overflow-hidden">
-          <div id="shippingProgressFill" class="h-full rounded-full bg-herb transition-all duration-300" style="width: 0%;"></div>
-        </div>
+        <button id="closeCartBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm text-ink" aria-label="Close bag">✕</button>
       </div>
 
       <div id="cartItemsWrap" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
       <div class="p-5 border-t border-sand bg-linen space-y-3">
-        <!-- Optional Gift / Postpartum Delivery Note -->
-        <input id="bagNoteInput" type="text" placeholder="Optional note (e.g. Delivery date / Gift message)" class="w-full bg-paper border border-sand rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-forest" />
-
-        <!-- Promo Code -->
+        <input id="bagNoteInput" type="text" placeholder="Optional postpartum day / gift note..." class="w-full bg-paper border border-sand rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-forest" />
         <div class="flex gap-2">
           <input id="promoInput" type="text" placeholder="Promo code (VEDPRABHA5)" class="flex-1 bg-paper border border-sand rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-forest" />
-          <button id="applyPromoBtn" type="button" class="px-4 py-2 rounded-xl bg-paper border border-sand hover:border-forest text-xs font-semibold">Apply</button>
+          <button id="applyPromoBtn" type="button" class="px-4 py-2 rounded-xl bg-paper border border-sand hover:border-forest text-xs font-semibold text-forest transition">Apply</button>
         </div>
         <p id="promoFeedback" class="text-xs text-herb font-medium hidden"></p>
-
-        <div class="space-y-1 text-xs text-muted pt-1">
-          <div class="flex justify-between"><span>Subtotal</span><span id="cartSubtotalDisplay" class="text-ink font-medium">₹0</span></div>
-          <div class="flex justify-between"><span>Shipping</span><span id="cartShippingDisplay" class="text-ink font-medium">₹0</span></div>
-          <div id="cartDiscountRow" class="hidden justify-between text-herb"><span>Promo (VEDPRABHA5 -5%)</span><span id="cartDiscountDisplay">-₹0</span></div>
+        <div class="space-y-1 text-xs pt-1">
+          <div class="flex justify-between text-muted"><span>Subtotal</span><span id="cartSubtotalDisplay">₹0</span></div>
+          <div id="cartDiscountRow" class="hidden justify-between text-herb font-medium"><span>Promo (VEDPRABHA5)</span><span id="cartDiscountDisplay">-₹0</span></div>
+          <div class="flex justify-between text-muted"><span>Shipping</span><span id="cartShippingDisplay">Free</span></div>
+          <div class="flex justify-between text-sm font-semibold text-ink pt-1.5 border-t border-sand">
+            <span>Estimated Total</span>
+            <span id="cartTotalDisplay" class="font-editorial text-xl text-forest">₹0</span>
+          </div>
         </div>
-        <div class="flex items-center justify-between text-sm pt-2 border-t border-sand">
-          <span class="font-medium text-ink">Total</span>
-          <span id="cartTotalDisplay" class="font-editorial text-xl font-semibold text-ink">₹0</span>
-        </div>
-        <button id="proceedCheckoutBtn" type="button" class="btn-shine w-full bg-forest hover:bg-forestDark text-paper text-sm font-medium py-3.5 rounded-full shadow-sm transition">
-          Proceed to Checkout
+        <button id="proceedCheckoutBtn" type="button" class="btn-shine btn-phosphor-cta w-full text-sm font-semibold py-3.5 rounded-full transition">
+          Proceed to Checkout →
         </button>
       </div>
     </aside>
   </div>
 
   <!-- =====================================================================
-       3-STEP CHECKOUT MODAL (DELIVERY -> PAYMENT -> CONFIRMED & RECEIPT)
+       PRODUCT QUICK-VIEW MODAL
   ===================================================================== -->
-  <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
-    <div id="checkoutBackdrop" class="absolute inset-0 bg-ink/55 backdrop-blur-[2px] no-print"></div>
-    <div class="relative z-10 max-w-2xl mx-auto mt-6 sm:mt-12 px-4 pb-10 max-h-[94vh] overflow-y-auto">
-      <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
-        <div id="confettiContainer" class="absolute inset-0 pointer-events-none overflow-hidden no-print"></div>
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden no-print">
+    <div id="quickViewBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <div class="relative z-10 max-w-lg mx-auto mt-10 sm:mt-16 px-4 max-h-[88vh] overflow-y-auto">
+      <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-7 space-y-4 relative">
+        <button id="closeQuickViewBtn" type="button" class="absolute top-4 right-4 z-20 p-2 rounded-full bg-paper/90 border border-sand hover:border-forest text-xs text-ink" aria-label="Close quick view">✕</button>
+        <div id="quickViewBody" class="space-y-4"></div>
+      </div>
+    </div>
+  </div>
 
-        <!-- Header + Stepper -->
-        <div class="flex items-center justify-between gap-4 border-b border-sand pb-4 no-print">
-          <div>
-            <p class="text-xs uppercase tracking-[0.16em] text-forest font-semibold">Vedprabha Checkout</p>
-            <h3 id="checkoutStepHeading" class="font-editorial text-2xl font-medium text-ink">Step 1: Delivery Details</h3>
+  <!-- =====================================================================
+       CONTACT & CLINIC MODAL
+  ===================================================================== -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden no-print">
+    <div id="contactBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+    <div class="relative z-10 max-w-lg mx-auto mt-16 sm:mt-24 px-4">
+      <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-8 space-y-5">
+        <div class="flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="logo-3d-medallion w-12 h-12 rounded-2xl border-2 border-[#D4AF37]/65 p-1 flex items-center justify-center shrink-0">
+              <img src="android-chrome-192x192_6.png" alt="Ved Prabha™ Logo" class="vp-brand-logo w-full h-full object-contain rounded-xl" />
+            </span>
+            <div>
+              <p class="text-xs uppercase tracking-[0.18em] text-forest font-semibold">Vedprabha Ayurveda</p>
+              <h3 class="font-editorial text-2xl font-medium text-ink">Contact &amp; Clinic</h3>
+            </div>
           </div>
-          <button id="closeCheckoutBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close checkout">✕</button>
+          <button id="closeContactBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm text-ink" aria-label="Close contact modal">✕</button>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 text-center text-xs font-semibold no-print">
+        <div class="rounded-2xl bg-linen border border-sand p-4 space-y-1.5 text-sm text-ink">
+          <p class="text-xs uppercase tracking-wider text-muted font-semibold">Direct Contact</p>
+          <p>Email: <a href="mailto:healingwithvedprabha@gmail.com" class="text-forest underline">healingwithvedprabha@gmail.com</a></p>
+          <p>Phone / WhatsApp: <a href="tel:+919232665177" class="text-forest underline">+91 9232665177</a></p>
+          <p class="text-xs text-muted pt-1">374, Silver Star City, Silicon City, Indore, MP</p>
+          <p class="text-xs text-muted">Mon–Sat · 10:00 AM – 1:00 PM &amp; 5:00 PM – 8:00 PM</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 text-center text-xs font-medium">
+          <a href="https://youtube.com/@healingwithvedprabha?si=5cIUoDeGcCuAMfiV" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-2 text-ink transition">YouTube</a>
+          <a href="https://www.instagram.com/healingwithvedprabha?jplx=MWI1bGoxdjR1ZjA0cg==" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-2 text-ink transition">Instagram</a>
+          <a href="https://www.google.com/maps?ll=22.642643,75.837891&z=10&t=m&hl=en-GB&gl=US&mapclient=embed&q=374,silver+star+city+,sllicon++city+indore" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-2 text-ink transition">Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       3-STEP CHECKOUT MODAL (DELIVERY -> PAYMENT -> CONFIRMED RECEIPT)
+  ===================================================================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
+    <div id="checkoutBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm no-print"></div>
+    <div class="relative z-10 max-w-xl mx-auto mt-6 sm:mt-12 px-4 max-h-[90vh] overflow-y-auto">
+      <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-8 space-y-5 relative overflow-hidden">
+        <div id="confettiContainer" class="absolute inset-0 pointer-events-none overflow-hidden no-print" aria-hidden="true"></div>
+
+        <div class="flex items-center justify-between gap-4 border-b border-sand pb-4 no-print">
+          <div>
+            <p class="text-xs uppercase tracking-[0.16em] text-herb font-semibold">Vedprabha Direct Checkout</p>
+            <h3 id="checkoutStepHeading" class="font-editorial text-2xl font-medium text-ink">Step 1: Delivery Details</h3>
+          </div>
+          <button id="closeCheckoutBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm text-ink" aria-label="Close checkout">✕</button>
+        </div>
+
+        <!-- Step Indicators -->
+        <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold no-print">
           <div id="stepPill1" class="py-2 rounded-xl bg-forest text-paper">1. Delivery</div>
           <div id="stepPill2" class="py-2 rounded-xl bg-linen text-muted border border-sand">2. Payment</div>
           <div id="stepPill3" class="py-2 rounded-xl bg-linen text-muted border border-sand">3. Confirmed</div>
         </div>
 
-        <!-- STEP 1: DELIVERY DETAILS -->
-        <form id="checkoutStep1" class="space-y-4 no-print">
+        <!-- STEP 1: Delivery Details Form -->
+        <form id="checkoutStep1" class="space-y-3.5 text-xs no-print">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="coName" class="text-xs font-medium text-muted block mb-1">Full Name *</label>
-              <input id="coName" type="text" required placeholder="e.g. Priya Joshi" class="w-full bg-linen/50 border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+              <label for="coName" class="block text-muted mb-1">Full Name *</label>
+              <input id="coName" type="text" required placeholder="e.g. Priya Deshmukh" class="w-full border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
             </div>
             <div>
-              <label for="coPhone" class="text-xs font-medium text-muted block mb-1">10-Digit Mobile / WhatsApp *</label>
-              <input id="coPhone" type="tel" required maxlength="10" placeholder="e.g. 9876543210" class="w-full bg-linen/50 border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+              <label for="coPhone" class="block text-muted mb-1">10-Digit Mobile / WhatsApp *</label>
+              <input id="coPhone" type="tel" maxlength="10" required placeholder="e.g. 9876543210" class="w-full border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
             </div>
           </div>
           <div>
-            <label for="coAddress" class="text-xs font-medium text-muted block mb-1">Complete Address *</label>
-            <input id="coAddress" type="text" required placeholder="House/Flat No., Street, Landmark" class="w-full bg-linen/50 border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+            <label for="coAddress" class="block text-muted mb-1">Full Delivery Address *</label>
+            <input id="coAddress" type="text" required placeholder="House/Flat No., Street, Landmark" class="w-full border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="coCity" class="text-xs font-medium text-muted block mb-1">City &amp; State *</label>
-              <input id="coCity" type="text" required placeholder="e.g. Indore, Madhya Pradesh" class="w-full bg-linen/50 border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+              <label for="coCity" class="block text-muted mb-1">City &amp; State *</label>
+              <input id="coCity" type="text" required placeholder="e.g. Indore, MP" class="w-full border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
             </div>
             <div>
-              <label for="coPin" class="text-xs font-medium text-muted block mb-1">6-Digit Pincode *</label>
-              <input id="coPin" type="text" required maxlength="6" placeholder="e.g. 452012" class="w-full bg-linen/50 border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
-              <p id="coPinEta" class="text-[11px] text-herb font-medium mt-1 hidden"></p>
+              <label for="coPin" class="block text-muted mb-1">6-Digit Pincode *</label>
+              <input id="coPin" type="text" maxlength="6" required placeholder="e.g. 452012" class="w-full border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
             </div>
           </div>
+          <p id="coPinEta" class="text-xs text-herb font-semibold hidden"></p>
           <div>
-            <label for="coNote" class="text-xs font-medium text-muted block mb-1">Delivery / Postpartum Day / Gift Note (Optional)</label>
-            <input id="coNote" type="text" placeholder="e.g. Postpartum Day 10 — please label jars by week" class="w-full bg-linen/50 border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
+            <label for="coNote" class="block text-muted mb-1">Postpartum Day / Gift Note (Optional)</label>
+            <input id="coNote" type="text" placeholder="e.g. Day 10 delivery, gift for sister" class="w-full border border-sand rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-forest" />
           </div>
-          <p id="coStep1Error" class="text-xs text-red-600 font-medium hidden"></p>
-          <div class="flex justify-end pt-2">
-            <button type="submit" class="btn-shine bg-forest hover:bg-forestDark text-paper text-sm font-medium px-6 py-3 rounded-full transition">
-              Continue to Payment →
-            </button>
-          </div>
+          <p id="coStep1Error" class="text-xs text-red-400 font-medium hidden"></p>
+          <button type="submit" class="btn-shine btn-phosphor-cta w-full py-3.5 rounded-full text-sm font-semibold transition">
+            Continue to Payment →
+          </button>
         </form>
 
-        <!-- STEP 2: PAYMENT & REVIEW -->
-        <div id="checkoutStep2" class="hidden space-y-5 no-print">
+        <!-- STEP 2: Payment & Review -->
+        <div id="checkoutStep2" class="hidden space-y-4 text-xs no-print">
+          <div id="checkoutReviewSummary" class="rounded-2xl bg-linen border border-sand p-4 space-y-1"></div>
+
           <div class="space-y-2.5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-muted">Choose Payment Method</p>
-            <label class="flex items-start gap-3 p-4 rounded-2xl border border-sand bg-linen/60 cursor-pointer hover:border-forest transition">
-              <input type="radio" name="paymentMethod" value="UPI / QR Payment" checked class="mt-1 accent-forest" />
-              <div class="flex-1 text-xs">
-                <span class="font-semibold text-sm text-ink block">UPI / QR Payment</span>
-                <span class="text-muted">Pay via GPay, PhonePe, or Paytm to <strong class="text-forest">vedprabha@upi</strong></span>
-                <button id="copyUpiBtn" type="button" class="ml-2 px-2.5 py-0.5 rounded-full bg-paper border border-sand hover:border-forest text-[11px] font-semibold text-forest transition">Copy UPI ID</button>
+            <p class="font-semibold text-ink uppercase tracking-wider text-[11px]">Choose Payment Method</p>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-sand bg-linen/60 cursor-pointer hover:border-forest transition">
+              <input type="radio" name="paymentMethod" value="UPI / QR Payment" checked class="mt-1 accent-[#10B981]" />
+              <div class="flex-1">
+                <p class="font-semibold text-ink">UPI / QR Payment (Recommended)</p>
+                <p class="text-muted mt-0.5">Instant payment via GPay, PhonePe, or Paytm to <strong class="text-forest">vedprabha@upi</strong></p>
+                <button id="copyUpiBtn" type="button" class="mt-2 px-3 py-1 rounded-full bg-paper border border-sand hover:border-forest text-[11px] font-semibold text-forest transition">Copy UPI ID ⧉</button>
               </div>
             </label>
-            <label class="flex items-start gap-3 p-4 rounded-2xl border border-sand bg-linen/60 cursor-pointer hover:border-forest transition">
-              <input type="radio" name="paymentMethod" value="Cash on Delivery" class="mt-1 accent-forest" />
-              <div class="text-xs">
-                <span class="font-semibold text-sm text-ink block">Cash on Delivery (COD)</span>
-                <span class="text-muted">Pay in cash when your freshly compounded parcel arrives.</span>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-sand bg-linen/60 cursor-pointer hover:border-forest transition">
+              <input type="radio" name="paymentMethod" value="Cash on Delivery" class="mt-1 accent-[#10B981]" />
+              <div>
+                <p class="font-semibold text-ink">Cash on Delivery (COD)</p>
+                <p class="text-muted mt-0.5">Pay in cash when your freshly compounded batch arrives.</p>
               </div>
             </label>
-            <label class="flex items-start gap-3 p-4 rounded-2xl border border-sand bg-linen/60 cursor-pointer hover:border-forest transition">
-              <input type="radio" name="paymentMethod" value="Card on Delivery" class="mt-1 accent-forest" />
-              <div class="text-xs">
-                <span class="font-semibold text-sm text-ink block">Card on Delivery</span>
-                <span class="text-muted">Swipe or tap your debit/credit card at doorstep delivery.</span>
+            <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-sand bg-linen/60 cursor-pointer hover:border-forest transition">
+              <input type="radio" name="paymentMethod" value="Card on Delivery" class="mt-1 accent-[#10B981]" />
+              <div>
+                <p class="font-semibold text-ink">Card on Delivery / WhatsApp Assisted</p>
+                <p class="text-muted mt-0.5">Confirm payment link or card-on-delivery with our Indore desk.</p>
               </div>
             </label>
           </div>
 
-          <div id="checkoutReviewSummary" class="rounded-2xl bg-linen border border-sand p-4 space-y-2 text-xs"></div>
-
-          <div class="flex items-center justify-between gap-3 pt-2">
-            <button id="backToStep1Btn" type="button" class="px-5 py-3 rounded-full border border-sand hover:border-forest text-sm font-medium text-ink transition">← Back</button>
-            <button id="placeOrderBtn" type="button" class="btn-shine bg-herb hover:bg-[#23541C] text-paper text-sm font-semibold px-7 py-3 rounded-full shadow-sm transition">
-              Confirm &amp; Place Order
-            </button>
+          <div class="flex gap-3 pt-1">
+            <button id="backToStep1Btn" type="button" class="px-5 py-3 rounded-full border border-sand bg-linen text-ink font-medium hover:border-forest transition">← Back</button>
+            <button id="placeOrderBtn" type="button" class="btn-shine btn-phosphor-cta flex-1 py-3 rounded-full text-sm font-semibold transition">Confirm &amp; Place Order ✓</button>
           </div>
         </div>
 
-        <!-- STEP 3: ORDER CONFIRMED & PRINTABLE RECEIPT -->
-        <div id="checkoutStep3" class="hidden space-y-5">
-          <div id="printableReceiptArea" class="rounded-2xl border border-sand bg-linen/50 p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-4 border-b border-sand pb-4">
-              <div class="flex items-center gap-3">
-                <span class="w-12 h-12 rounded-2xl bg-white border border-[#D4AF37]/60 p-1 flex items-center justify-center">
-                  <svg class="w-full h-full" aria-hidden="true"><use href="#vp-svg-logo" /></svg>
-                </span>
+        <!-- STEP 3: Order Confirmed & Printable Receipt -->
+        <div id="checkoutStep3" class="hidden space-y-4">
+          <div id="printableReceiptArea" class="rounded-2xl bg-linen border border-sand p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-sand pb-3">
+              <div class="flex items-center gap-2.5">
+                <img src="android-chrome-192x192_6.png" alt="Ved Prabha™ Logo" class="vp-brand-logo w-10 h-10 object-contain rounded-xl bg-white p-1 border border-[#D4AF37]/60" />
                 <div>
-                  <p class="font-editorial text-xl font-semibold text-forest">Vedprabha Ayurveda</p>
-                  <p class="text-[11px] text-muted">374, Silver Star City, Silicon City, Indore · +91 9232665177</p>
+                  <p class="font-editorial text-lg font-semibold text-ink">Vedprabha Ayurveda</p>
+                  <p class="text-[11px] text-herb font-semibold">Order Confirmed · Small-Batch Rasashala Receipt</p>
                 </div>
               </div>
-              <span class="px-3 py-1 rounded-full bg-herbLight text-herb text-xs font-semibold">Order Confirmed ✓</span>
+              <span class="px-2.5 py-1 rounded-full bg-herbLight text-herb text-xs font-bold">✓ Confirmed</span>
             </div>
-            <div id="confirmedReceiptDetails" class="space-y-3 text-xs sm:text-sm"></div>
+            <div id="confirmedReceiptDetails" class="space-y-3"></div>
           </div>
 
-          <div class="flex flex-wrap gap-2.5 justify-end no-print">
-            <button id="printReceiptBtn" type="button" class="px-5 py-3 rounded-full border border-sand hover:border-forest text-xs sm:text-sm font-medium text-ink transition">
-              Print Receipt
+          <div class="flex flex-col sm:flex-row gap-2.5 no-print">
+            <button id="printReceiptBtn" type="button" class="flex-1 py-3 rounded-full border border-sand bg-linen hover:border-forest text-xs sm:text-sm font-semibold text-ink transition">
+              Print / Save Receipt
             </button>
-            <a id="dispatchWaOrderBtn" href="#" target="_blank" rel="noopener" class="btn-shine bg-herb hover:bg-[#23541C] text-paper text-xs sm:text-sm font-semibold px-6 py-3 rounded-full transition">
-              Send Order on WhatsApp
+            <a id="dispatchWaOrderBtn" href="#" target="_blank" rel="noopener" class="btn-shine flex-1 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-center text-xs sm:text-sm font-semibold transition">
+              Send Order on WhatsApp →
             </a>
           </div>
         </div>
@@ -1588,39 +2207,20 @@
   </div>
 
   <!-- =====================================================================
-       MY ORDERS HISTORY MODAL
-  ===================================================================== -->
-  <div id="ordersModal" class="fixed inset-0 z-50 hidden no-print">
-    <div id="ordersBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
-    <div class="relative z-10 max-w-xl mx-auto mt-12 sm:mt-20 px-4 max-h-[85vh] overflow-y-auto">
-      <div class="rounded-3xl bg-paper border border-sand shadow-2xl p-6 sm:p-8 space-y-5">
-        <div class="flex items-center justify-between gap-4 border-b border-sand pb-4">
-          <div>
-            <p class="text-xs uppercase tracking-[0.16em] text-forest font-semibold">Order History</p>
-            <h3 class="font-editorial text-2xl font-medium text-ink">My Orders</h3>
-          </div>
-          <button id="closeOrdersBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close orders">✕</button>
-        </div>
-        <div id="ordersListWrap" class="space-y-3"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
        MOBILE STICKY BOTTOM APP BAR (< 768px)
   ===================================================================== -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paper/95 backdrop-blur-md border-t border-sand px-2 py-1.5 flex items-center justify-around shadow-[0_-8px_24px_rgba(30,36,30,0.08)] no-print" aria-label="Mobile Quick Navigation">
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-paper/95 backdrop-blur-md border-t border-sand px-2 pt-1.5 safe-bottom-bar flex items-center justify-around shadow-[0_-8px_24px_rgba(0,0,0,0.22)] no-print" aria-label="Mobile Quick Navigation">
     <a href="#top" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-ink hover:text-forest px-2 py-1">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10" /></svg>
       <span>Home</span>
     </a>
+    <a href="#ayurveda" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-ink hover:text-forest px-2 py-1">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M5.5 8.5C8 10 10 12 12 15c2-3 4-5 6.5-6.5" /></svg>
+      <span>Ayurveda</span>
+    </a>
     <a href="#shop" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-ink hover:text-forest px-2 py-1">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
       <span>Shop</span>
-    </a>
-    <a href="#finder" class="flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-ink hover:text-forest px-2 py-1">
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-      <span>40 Days</span>
     </a>
     <button id="mobileBarBagBtn" type="button" class="relative flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium text-forest px-2 py-1">
       <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 5h12" /></svg>
@@ -1657,7 +2257,7 @@
   </div>
 
   <!-- Animated Toast Notification -->
-  <div id="vpToast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-ink text-paper text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl border border-paper/10 no-print"></div>
+  <div id="vpToast" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300 bg-[#0B4F38] text-[#F4FDF8] text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-xl border border-[#34D399]/35 no-print"></div>
 
   <!-- =====================================================================
        APPLICATION JAVASCRIPT
@@ -1665,1174 +2265,112 @@
   <script>
     (() => {
       // =====================================================================
-      // 1. CATALOG DATA (9 AUTHENTIC FORMULATIONS + BUNDLES + STAGES)
+      // 8B. FRESH LUMINOUS GREEN 3D PARALLAX BACKGROUND ENGINE
       // =====================================================================
-      const PRODUCTS = [
-        {
-          id: 'gond-giri',
-          name: 'Gond Giri Laddu',
-          hindi: 'गोंद गिरी लड्डू',
-          category: 'jaapa',
-          phase: 'Days 8–21',
-          badge: 'Save 16%',
-          gradient: 'from-[#F5E6CA] via-[#E8CFA1] to-[#CCA465]',
-          desc: 'Puffed edible gum, dry ginger, jaggery, and roasted nuts for back and joint recovery.',
-          descHindi: 'फूला हुआ खाद्य गोंद, सोंठ, गुड़ और भुने मेवों से तैयार पारंपरिक लड्डू।',
-          ingredients: 'Babool Gond, A2 Bilona Ghee, Organic Jaggery, Dry Ginger (Saunth), Almonds, Cashews, Poppy Seeds.',
-          usage: '1 laddu in the morning with warm milk from Day 8 onwards.',
-          prices: { '200g': 490, '500g': 880, '1kg': 1550 }
-        },
-        {
-          id: 'ajwain-laddu',
-          name: 'Ajwain Laddu',
-          hindi: 'अजवाइन लड्डू',
-          category: 'jaapa',
-          phase: 'Days 1–7',
-          badge: 'Save 17%',
-          gradient: 'from-[#EFE6D5] via-[#DFC9A6] to-[#C09E6B]',
-          desc: 'Carom-seed warming laddu traditionally paired in early-to-mid confinement for digestion.',
-          descHindi: 'अजवाइन से बना पारंपरिक लड्डू, जिसे पाचन के लिए घरेलू परंपराओं में शामिल किया जाता है।',
-          ingredients: 'Roasted Ajwain (Carom Seeds), Whole Wheat Flour, A2 Ghee, Jaggery, Edible Gum, Dry Coconut.',
-          usage: '1 small laddu post-meal or with warm water in Week 1–2.',
-          prices: { '200g': 475, '500g': 785, '1kg': 1300 }
-        },
-        {
-          id: 'dana-methi',
-          name: 'Dana Methi Laddu',
-          hindi: 'दाना मेथी लड्डू',
-          category: 'jaapa',
-          phase: 'Days 8–21',
-          badge: 'Save 16%',
-          gradient: 'from-[#F2E5C6] via-[#E3C58A] to-[#C19248]',
-          desc: 'Conditioned whole fenugreek seeds roasted in ghee for mid-jaapa warmth and lactation support.',
-          descHindi: 'घी में भुने साबुत मेथी दानों से बना पारंपरिक लड्डू।',
-          ingredients: 'Conditioned Dana Methi, A2 Bilona Ghee, Jaggery, Dry Ginger, Fennel, Almonds.',
-          usage: '1 laddu daily with warm milk during Days 8–21.',
-          prices: { '200g': 485, '500g': 795, '1kg': 1400 }
-        },
-        {
-          id: 'battisa-laddu',
-          name: 'Battisa Laddu',
-          hindi: 'बत्तीसा लड्डू',
-          category: 'jaapa',
-          phase: 'Days 22–40',
-          badge: '32 Herbs',
-          gradient: 'from-[#EADAC2] via-[#D3B082] to-[#A6743D]',
-          desc: 'Thirty-two classical herbs and roots — deliberately bitter, kept for later weeks of recovery.',
-          descHindi: '32 पारंपरिक जड़ी-बूटियों और जड़ों का गाढ़ा, स्वाद में कड़वा मिश्रण।',
-          ingredients: '32-Herb Classical Battisa Blend, A2 Bilona Ghee, Organic Jaggery, Gond, Dry Fruits.',
-          usage: '1 laddu in the evening with warm milk from Day 22 to 40. (Avoid during pregnancy.)',
-          prices: { '200g': 495, '500g': 900, '1kg': 1390 }
-        },
-        {
-          id: 'nari-kalyan-panjiri',
-          name: 'Nari Kalyan Panjiri',
-          hindi: 'नारी कल्याण पंजीरी',
-          category: 'jaapa',
-          phase: 'Days 22–40',
-          badge: 'Loose Blend',
-          gradient: 'from-[#F4EBDC] via-[#E3D1B2] to-[#C4A574]',
-          desc: 'Loose roasted coconut, lotus seed, and warming spice blend to stir into warm milk on tired nights.',
-          descHindi: 'नारियल, मखाना और मसालों से बनी पौष्टिक पंजीरी।',
-          ingredients: 'Dry Coconut, Makhana, Roasted Whole Wheat, Gond, Kamar Kas, A2 Ghee, Raw Sugar.',
-          usage: '2–3 tablespoons with warm milk at bedtime or mid-afternoon.',
-          prices: { '200g': 450, '500g': 810, '1kg': 1420 }
-        },
-        {
-          id: 'saunth-dry-fruit',
-          name: 'Saunth & Dry Fruit Laddu',
-          hindi: 'सौंठ · ड्राई फ्रूट लड्डू',
-          category: 'jaapa',
-          phase: 'Days 8–21',
-          badge: 'Warming',
-          gradient: 'from-[#F2E0C4] via-[#DFB77E] to-[#B77E3B]',
-          desc: 'Sun-dried ginger root slow-roasted with almonds, pistachios, and dates for digestive fire.',
-          descHindi: 'सौंठ और भुने मेवों से तैयार पारंपरिक पौष्टिक लड्डू।',
-          ingredients: 'Sun-Dried Ginger (Saunth), Almonds, Pistachios, Dates, A2 Ghee, Cardamom.',
-          usage: '1 laddu with warm milk in the morning.',
-          prices: { '200g': 480, '500g': 840, '1kg': 1490 }
-        },
-        {
-          id: 'ragi-feeding',
-          name: 'Ragi & Multigrain Laddu',
-          hindi: 'रागी · मल्टीग्रेन लड्डू',
-          category: 'feeding',
-          phase: 'Days 40+',
-          badge: 'Daily',
-          gradient: 'from-[#EAE2D3] via-[#D4C3A3] to-[#A68E68]',
-          desc: 'Sprouted ragi and five-grain nourishment for sustained nursing beyond the forty days.',
-          descHindi: 'अंकुरित रागी और पाँच अनाजों से तैयार पौष्टिक मिश्रण।',
-          ingredients: 'Sprouted Ragi, Oats, Jowar, Bajra, A2 Ghee, Organic Jaggery, Sesame & Pumpkin Seeds.',
-          usage: '1–2 laddus daily for sustained nursing stamina.',
-          prices: { '200g': 490, '500g': 860, '1kg': 1480 }
-        },
-        {
-          id: 'dhaniya-pregnancy',
-          name: 'Dhaniya & Dry Fruit Laddu',
-          hindi: 'धनिया · ड्राई फ्रूट',
-          category: 'pregnancy',
-          phase: 'All trimesters',
-          badge: 'Gentle',
-          gradient: 'from-[#EDF2E6] via-[#D6E3C6] to-[#A9C28E]',
-          desc: 'Lighter, cooling coriander-seed and nut preparation crafted for carrying months.',
-          descHindi: 'धनिया और मेवों से बना हल्का पारंपरिक मिश्रण।',
-          ingredients: 'Roasted Coriander Seeds, Dry Coconut, Almonds, Raisins, A2 Ghee, Raw Cane Sugar.',
-          usage: '1 laddu in the morning; gentle and non-heating.',
-          prices: { '200g': 460, '500g': 820, '1kg': 1390 }
-        },
-        {
-          id: 'vedprabha-special-laddu',
-          name: 'Vedprabha Special Laddu',
-          hindi: 'वेदप्रभा विशेष लड्डू',
-          category: 'gifting',
-          phase: 'Clinic & Monthly',
-          badge: 'vedprabha.in',
-          gradient: 'from-[#F7E9CA] via-[#E8C57B] to-[#C28624]',
-          desc: 'Signature clinic-backed Ayurvedic laddu featured on vedprabha.in for daily vitality and gifting.',
-          descHindi: 'वेदप्रभा का विशेष लड्डू, उपहार और दैनिक आहार के लिए प्रस्तुत।',
-          ingredients: 'Ashwagandha, Shatavari, Safed Musli, Almonds, Walnuts, A2 Bilona Ghee, Organic Jaggery.',
-          usage: '1 laddu daily for vitality, postpartum recovery, or family gifting.',
-          prices: { '200g': 495, '500g': 890, '1kg': 1590 }
-        }
-      ];
+      const PHOSPHOR_PARTICLES = ['rgba(15,118,86,0.48)', 'rgba(16,185,129,0.52)', 'rgba(180,130,20,0.42)'];
 
-      const BUNDLES = {
-        'prasavitri-box': { id: 'prasavitri-box', name: 'Prasavitri 40-Day Box', weight: '40-Day Box', price: 11500 },
-        'jannani-box': { id: 'jannani-box', name: 'Jannani 30-Day Box', weight: '30-Day Box', price: 9550 }
-      };
+      // 3D Projected Ayurvedic Botanical & Golden Light Particles Canvas + 3D Mandala Tilt
+      const bgCanvas = document.getElementById('vpAyurvedic3dCanvas');
+      const mandalaPlane = document.getElementById('vp3dMandalaPlane');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const STAGE_INFO = {
-        '1-7': {
-          tag: 'Days 1–7 · First week',
-          title: 'Harira, Ajwain & Haldi',
-          hindi: 'हरीरा · अजवाइन · हल्दी',
-          copy: 'Warm, thin, and easy on a sore abdomen. Most households hold heavy gond until digestion settles.',
-          productId: 'ajwain-laddu',
-          weight: '200g',
-          next: 'Next shift: Day 8 — gond giri and dana methi begin.'
-        },
-        '8-21': {
-          tag: 'Days 8–21 · Middle weeks',
-          title: 'Gond Giri Laddu',
-          hindi: 'गोंद गिरी',
-          copy: 'The strength laddu every grandmother names. Paired with dana methi for back and joint recovery.',
-          productId: 'gond-giri',
-          weight: '200g',
-          next: 'Next shift: Day 22 — battisa and panjiri begin.'
-        },
-        '22-40': {
-          tag: 'Days 22–40 · Closing weeks',
-          title: 'Battisa Laddu',
-          hindi: 'बत्तीसा लड्डू',
-          copy: 'Thirty-two concentrated herbs in jaggery and ghee — bitter by design for deep restorative weeks.',
-          productId: 'battisa-laddu',
-          weight: '200g',
-          next: 'Next shift: Day 41+ — transition to ragi & multigrain.'
-        },
-        '40+': {
-          tag: 'Day 40+ · Feeding stage',
-          title: 'Ragi & Multigrain Laddu',
-          hindi: 'रागी · मल्टीग्रेन',
-          copy: 'Once confinement closes, nourishment shifts toward everyday stamina for months of feeding.',
-          productId: 'ragi-feeding',
-          weight: '500g',
-          next: 'Tip: Rotate with dry-fruit jars to avoid palate fatigue.'
-        },
-        pregnant: {
-          tag: 'Antenatal · Carrying months',
-          title: 'Dhaniya & Dry Fruit Laddu',
-          hindi: 'धनिया · ड्राई फ्रूट',
-          copy: 'Balanced, lighter formulations suited for pregnancy — always check individual spices with your OB-GYN.',
-          productId: 'dhaniya-pregnancy',
-          weight: '200g',
-          next: 'Note: Avoid battisa during pregnancy.'
-        },
-        gift: {
-          tag: 'Gifting · Pan-India dispatch',
-          title: 'Prasavitri 40-Day Box',
-          hindi: 'प्रसवित्री उपहार',
-          copy: 'Phase-labelled jars packed to order so distant family can support a new mother without guesswork.',
-          productId: 'prasavitri-box',
-          weight: '40-Day Box',
-          next: 'Includes complimentary handwritten note inside the bag.'
-        }
-      };
+      if (bgCanvas && !prefersReduced) {
+        const ctx = bgCanvas.getContext('2d');
+        let cw = 0, ch = 0;
+        let mouseNX = 0, mouseNY = 0;
+        let targetNX = 0, targetNY = 0;
+        const PARTICLE_COUNT = window.innerWidth < 768 ? 26 : 48;
+        const particles = [];
 
-      const PHASE_HI = {
-        'Days 1–7': 'दिन 1–7',
-        'Days 8–21': 'दिन 8–21',
-        'Days 22–40': 'दिन 22–40',
-        'Days 40+': 'दिन 40+',
-        'All trimesters': 'गर्भावस्था के सभी चरण',
-        'Clinic & Monthly': 'क्लिनिक और मासिक सेवा'
-      };
-
-      const DEFAULT_REVIEWS = [
-        { author: 'Farida N.', stars: 5, text: '“Gond giri smelled freshly roasted and wasn’t overly sweet. Easy on the stomach after week one.”', tag: '5' },
-        { author: 'Payal J.', stars: 5, text: '“Having jars labelled by week saved our family so much guesswork during night feeds.”', tag: '5' },
-        { author: 'Kirti S.', stars: 3, text: '“Battisa is very bitter — my mother loved it, though I needed warm milk right after.”', tag: 'bitter' }
-      ];
-
-      // =====================================================================
-      // 2. PERSISTENT STATE
-      // =====================================================================
-      let savedOrders = [];
-      let wishlist = [];
-      let customReviews = [];
-      try {
-        savedOrders = JSON.parse(localStorage.getItem('vp_orders_v1') || '[]');
-        wishlist = JSON.parse(localStorage.getItem('vp_wishlist_v1') || '[]');
-        customReviews = JSON.parse(localStorage.getItem('vp_reviews_v1') || '[]');
-      } catch (_) {}
-
-      const state = {
-        day: 12,
-        stage: '8-21',
-        category: 'all',
-        sort: 'featured',
-        subscribeMode: false,
-        heroPlan: 'onetime',
-        heroPrice: 490,
-        reviewFilter: 'all',
-        search: '',
-        cart: [],
-        promoApplied: false,
-        lang: 'en',
-        consultMode: 'In-Person (Indore Clinic)',
-        consultSlot: '10:00 AM',
-        delivery: null
-      };
-
-      // =====================================================================
-      // 3. HELPERS
-      // =====================================================================
-      function formatINR(amount) {
-        return '₹' + Number(amount).toLocaleString('en-IN');
-      }
-
-      function stageFromDay(day) {
-        if (day <= 7) return '1-7';
-        if (day <= 21) return '8-21';
-        if (day <= 40) return '22-40';
-        return '40+';
-      }
-
-      function getPincodeETA(pin) {
-        if (!/^\d{6}$/.test(pin)) return '';
-        if (pin.startsWith('452')) return 'Indore Express: Same / Next-Day Dispatch (1–2 days)';
-        if (/^(45|46)/.test(pin)) return 'Madhya Pradesh Regional: 2–3 working days';
-        if (/^(11|40|41|56|60|70|50|38)/.test(pin)) return 'Metro Express: 3–4 working days';
-        return 'Pan-India Tracked Delivery: 4–6 working days';
-      }
-
-      let toastTimer;
-      function showToast(msg) {
-        const t = document.getElementById('vpToast');
-        if (!t) return;
-        t.textContent = msg;
-        t.classList.remove('opacity-0', 'translate-y-4');
-        t.classList.add('opacity-100', 'translate-y-0');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          t.classList.add('opacity-0', 'translate-y-4');
-          t.classList.remove('opacity-100', 'translate-y-0');
-        }, 2600);
-      }
-
-      function copyText(text, successMsg) {
-        const temp = document.createElement('input');
-        temp.value = text;
-        document.body.appendChild(temp);
-        temp.select();
-        try { document.execCommand('copy'); } catch (_) {}
-        temp.remove();
-        showToast(successMsg);
-      }
-
-      function getCartTotals() {
-        const subtotal = state.cart.reduce((sum, c) => sum + c.price * c.qty, 0);
-        const discount = state.promoApplied ? Math.round(subtotal * 0.05) : 0;
-        const afterDiscount = subtotal - discount;
-        const shipping = afterDiscount === 0 || afterDiscount >= 999 ? 0 : 79;
-        return { subtotal, discount, shipping, total: afterDiscount + shipping };
-      }
-
-      function launchConfetti() {
-        const container = document.getElementById('confettiContainer');
-        if (!container) return;
-        container.innerHTML = '';
-        const colors = ['#D4AF37', '#8C4D00', '#2D6A24', '#F59E0B', '#FDE047'];
-        for (let i = 0; i < 36; i++) {
-          const piece = document.createElement('span');
-          piece.className = 'confetti-piece';
-          piece.style.left = Math.random() * 100 + '%';
-          piece.style.top = '-10px';
-          piece.style.backgroundColor = colors[i % colors.length];
-          piece.style.animationDelay = (Math.random() * 0.45) + 's';
-          container.appendChild(piece);
-        }
-        setTimeout(() => { container.innerHTML = ''; }, 2400);
-      }
-
-      // =====================================================================
-      // 4. RENDER: DAY FINDER
-      // =====================================================================
-      function renderFinder() {
-        const info = STAGE_INFO[state.stage] || STAGE_INFO['8-21'];
-        document.getElementById('dayValueDisplay').textContent = state.day;
-        const pct = Math.min(100, Math.round((state.day / 40) * 100));
-        document.getElementById('dayPercentLabel').textContent = pct + '%';
-        document.getElementById('dayProgressFill').style.width = pct + '%';
-
-        const remaining = Math.max(0, 40 - state.day);
-        document.getElementById('dayRemainingText').textContent =
-          state.day <= 40
-            ? `${remaining} days of jaapa sequence remaining.`
-            : 'Past the initial 40-day confinement window.';
-
-        document.querySelectorAll('.stage-btn').forEach((btn) => {
-          const active = btn.dataset.stage === state.stage;
-          btn.className = active
-            ? 'stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-forest bg-forest text-paper font-medium transition'
-            : 'stage-btn px-4 py-2 rounded-full text-xs sm:text-sm border border-sand bg-paper hover:border-forest transition';
-        });
-
-        const prod = PRODUCTS.find((p) => p.id === info.productId) || BUNDLES[info.productId];
-        const price = prod.prices ? prod.prices[info.weight] : prod.price;
-
-        document.getElementById('finderResultCard').innerHTML = `
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-forest">${info.tag}</span>
-              <span class="font-hindi text-sm text-muted">${info.hindi}</span>
-            </div>
-            <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">${info.title}</h3>
-            <p class="text-sm text-muted leading-relaxed">${info.copy}</p>
-            <p class="text-xs text-herb font-medium">${info.next}</p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-sand">
-            <div>
-              <span class="font-editorial text-2xl font-medium text-ink">${formatINR(price)}</span>
-              <span class="text-xs text-muted ml-1.5">${info.weight}</span>
-            </div>
-            <div class="flex flex-wrap gap-2.5">
-              <button type="button" data-add-id="${info.productId}" data-selected-weight="${info.weight}" class="add-to-cart-btn btn-shine bg-forest hover:bg-forestDark text-paper text-sm font-medium px-5 py-2.5 rounded-full transition">
-                Add to bag
-              </button>
-              <button type="button" id="addRecommendedPairBtn" class="px-4 py-2.5 rounded-full border border-herb/40 bg-herbLight hover:bg-herb hover:text-paper text-xs sm:text-sm font-semibold text-herb transition">
-                + Add Recommended Pair
-              </button>
-            </div>
-          </div>
-        `;
-      }
-
-      // =====================================================================
-      // 5. RENDER: SMALL-BATCH SHOP
-      // =====================================================================
-      function renderProducts() {
-        const q = state.search.trim().toLowerCase();
-        let filtered = PRODUCTS.filter((p) => {
-          const matchCat =
-            state.category === 'all' ||
-            (state.category === 'saved' ? wishlist.includes(p.id) : p.category === state.category);
-          const matchQuery =
-            !q ||
-            p.name.toLowerCase().includes(q) ||
-            p.hindi.includes(q) ||
-            p.desc.toLowerCase().includes(q) ||
-            p.phase.toLowerCase().includes(q);
-          return matchCat && matchQuery;
-        });
-
-        if (state.sort === 'price-asc') {
-          filtered = [...filtered].sort((a, b) => Object.values(a.prices)[0] - Object.values(b.prices)[0]);
-        } else if (state.sort === 'price-desc') {
-          filtered = [...filtered].sort((a, b) => Object.values(b.prices)[0] - Object.values(a.prices)[0]);
+        function resizeBgCanvas() {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          cw = window.innerWidth;
+          ch = window.innerHeight;
+          bgCanvas.width = Math.floor(cw * dpr);
+          bgCanvas.height = Math.floor(ch * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
 
-        const wlBadge = document.getElementById('wishlistCountBadge');
-        if (wlBadge) wlBadge.textContent = wishlist.length;
-
-        const grid = document.getElementById('productGrid');
-        if (!filtered.length) {
-          grid.innerHTML = `<div class="col-span-full rounded-2xl border border-sand bg-linen p-8 text-center text-sm text-muted">${
-            state.category === 'saved'
-              ? 'Your wishlist is empty. Tap the ♥ icon on any formulation to save it.'
-              : `No formulations match “${state.search}”. Try clearing the search filter.`
-          }</div>`;
-          return;
+        function spawnParticle(randomY = true) {
+          return {
+            x: (Math.random() - 0.5) * 1.6,
+            y: randomY ? (Math.random() - 0.5) * 1.6 : 0.9,
+            z: 0.35 + Math.random() * 1.35, // depth layer
+            size: 2.2 + Math.random() * 5.2,
+            speedY: 0.00025 + Math.random() * 0.00055,
+            driftX: (Math.random() - 0.5) * 0.00035,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.012,
+            shape: Math.random() > 0.45 ? 'petal' : 'orb',
+            colorIdx: Math.floor(Math.random() * 3)
+          };
         }
 
-        grid.innerHTML = filtered
-          .map((p) => {
-            const weights = Object.keys(p.prices);
-            const defaultW = weights[0];
-            const basePrice = p.prices[defaultW];
-            const displayPrice = state.subscribeMode ? Math.round(basePrice * 0.9) : basePrice;
-            const isSaved = wishlist.includes(p.id);
-            const productName = state.lang === 'hi' ? p.hindi : p.name;
-            const productDesc = state.lang === 'hi' ? p.descHindi : p.desc;
-            const productPhase = state.lang === 'hi' ? (PHASE_HI[p.phase] || p.phase) : p.phase;
+        for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(spawnParticle(true));
+        resizeBgCanvas();
+        window.addEventListener('resize', resizeBgCanvas, { passive: true });
 
-            return `
-              <article class="tilt-card vp-card rounded-2xl border border-sand bg-paper p-5 flex flex-col justify-between gap-4" data-product-id="${p.id}">
-                <div class="space-y-3">
-                  <div class="relative overflow-hidden rounded-xl border border-sand/80 h-40 bg-gradient-to-br ${p.gradient} p-4 flex flex-col justify-between">
-                    <svg class="w-28 h-28 absolute -right-4 -bottom-4 opacity-20 pointer-events-none" aria-hidden="true">
-                      <use href="#vp-svg-logo" />
-                    </svg>
-                    <div class="relative z-10 flex items-center justify-between gap-2">
-                      <span class="px-2.5 py-1 rounded-full bg-paper/90 text-[11px] font-semibold text-forest shadow-sm">${productPhase}</span>
-                      <div class="flex items-center gap-1.5">
-                        <span class="px-2.5 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-herb shadow-sm">${p.badge}</span>
-                        <button type="button" data-wishlist-id="${p.id}" aria-label="Save to wishlist" class="wishlist-btn w-8 h-8 rounded-full bg-paper/95 flex items-center justify-center text-sm shadow-sm transition ${isSaved ? 'text-red-600' : 'text-muted hover:text-red-500'}">
-                          ${isSaved ? '♥' : '♡'}
-                        </button>
-                      </div>
-                    </div>
-                    <div class="relative z-10 flex items-end justify-between gap-2">
-                      <span class="font-hindi text-lg font-semibold text-ink/90">${p.hindi}</span>
-                      <button type="button" data-quick-view="${p.id}" class="quick-view-btn px-3 py-1 rounded-full bg-paper/95 hover:bg-forest hover:text-paper text-[11px] font-semibold text-ink shadow-sm transition">
-                        Quick View
-                      </button>
-                    </div>
-                  </div>
+        window.addEventListener('mousemove', (e) => {
+          targetNX = (e.clientX / Math.max(1, cw) - 0.5) * 2;
+          targetNY = (e.clientY / Math.max(1, ch) - 0.5) * 2;
+        }, { passive: true });
 
-                  <div>
-                    <h3 class="font-editorial text-xl font-medium text-ink">${productName}</h3>
-                    <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">${productDesc}</p>
-                  </div>
+        function render3dBackdrop() {
+          ctx.clearRect(0, 0, cw, ch);
+          mouseNX += (targetNX - mouseNX) * 0.05;
+          mouseNY += (targetNY - mouseNY) * 0.05;
 
-                  <div class="flex gap-1.5 pt-1">
-                    ${weights
-                      .map(
-                        (w) => `
-                      <button type="button" data-card-id="${p.id}" data-w="${w}" class="weight-pill flex-1 py-1.5 rounded-lg text-xs border ${
-                          w === defaultW
-                            ? 'border-forest bg-forest text-paper font-semibold'
-                            : 'border-sand bg-linen text-ink hover:border-forest'
-                        } transition">${w}</button>
-                    `
-                      )
-                      .join('')}
-                  </div>
-                </div>
-
-                <div class="flex items-center justify-between pt-3 border-t border-sand">
-                  <div>
-                    <span id="price-${p.id}" class="font-editorial text-xl font-medium text-ink">${formatINR(displayPrice)}</span>
-                    ${state.subscribeMode ? `<span class="block text-[10px] font-semibold text-herb">Monthly -10%</span>` : ''}
-                  </div>
-                  <button type="button" data-add-id="${p.id}" data-selected-weight="${defaultW}" data-subscribe="${state.subscribeMode}" class="add-to-cart-btn btn-shine bg-forest hover:bg-forestDark text-paper text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition">
-                    ${state.lang === 'hi' ? 'बैग में जोड़ें' : 'Add to bag'}
-                  </button>
-                </div>
-              </article>
-            `;
-          })
-          .join('');
-      }
-
-      // =====================================================================
-      // 6. RENDER: REVIEWS & QUICK VIEW
-      // =====================================================================
-      function renderReviews() {
-        const all = [...customReviews, ...DEFAULT_REVIEWS];
-        const list = state.reviewFilter === 'all' ? all : all.filter((r) => r.tag === state.reviewFilter);
-        const grid = document.getElementById('reviewsGrid');
-        if (!grid) return;
-        grid.innerHTML = list
-          .map(
-            (r) => `
-          <div class="vp-card rounded-2xl bg-paper border border-sand p-5 space-y-2.5">
-            <div class="text-turmeric text-sm">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
-            <p class="text-xs text-ink leading-relaxed">${r.text}</p>
-            <p class="text-[11px] text-herb font-medium">${r.author} · Verified buyer</p>
-          </div>
-        `
-          )
-          .join('');
-      }
-
-      function openQuickView(pid) {
-        const p = PRODUCTS.find((x) => x.id === pid);
-        if (!p) return;
-        const weights = Object.keys(p.prices);
-        const defaultW = weights[0];
-        const basePrice = p.prices[defaultW];
-        const finalPrice = state.subscribeMode ? Math.round(basePrice * 0.9) : basePrice;
-
-        document.getElementById('quickViewBody').innerHTML = `
-          <div class="rounded-2xl bg-gradient-to-br ${p.gradient} p-5 border border-sand relative overflow-hidden">
-            <svg class="w-28 h-28 absolute -right-3 -bottom-3 opacity-20" aria-hidden="true"><use href="#vp-svg-logo" /></svg>
-            <div class="relative z-10 flex items-center gap-2 text-xs">
-              <span class="px-2.5 py-1 rounded-full bg-paper/90 text-forest font-semibold">${p.phase}</span>
-              <span class="px-2.5 py-1 rounded-full bg-white/90 text-herb font-semibold">${p.badge}</span>
-            </div>
-            <h3 class="relative z-10 font-editorial text-2xl sm:text-3xl font-medium text-ink mt-3">${p.name}</h3>
-            <p class="relative z-10 font-hindi text-sm text-ink/80">${p.hindi}</p>
-          </div>
-          <p class="text-sm text-muted leading-relaxed">${p.desc}</p>
-          <div class="rounded-2xl bg-linen border border-sand p-4 space-y-2 text-xs">
-            <p><strong class="text-ink">Key Ingredients:</strong> <span class="text-muted">${p.ingredients}</span></p>
-            <p><strong class="text-ink">Phase &amp; Usage:</strong> <span class="text-muted">${p.usage}</span></p>
-          </div>
-          <div class="rounded-2xl bg-paper border border-sand p-4 space-y-2">
-            <label for="qvPinInput" class="text-xs font-semibold text-ink block">Check Pan-India Delivery ETA</label>
-            <div class="flex gap-2">
-              <input id="qvPinInput" type="text" maxlength="6" placeholder="Enter 6-digit pincode (e.g. 452012)" class="flex-1 bg-linen/60 border border-sand rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-forest" />
-              <button id="qvPinCheckBtn" type="button" class="px-4 py-2 rounded-xl bg-linen border border-sand hover:border-forest text-xs font-semibold text-forest transition">Check</button>
-            </div>
-            <p id="qvPinResult" class="text-xs text-herb font-medium hidden"></p>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-sand">
-            <div>
-              <span class="text-xs text-muted block">${state.subscribeMode ? 'Monthly Subscribe -10%' : 'Starting jar'} (${defaultW})</span>
-              <span class="font-editorial text-2xl font-medium text-ink">${formatINR(finalPrice)}</span>
-            </div>
-            <button type="button" data-add-id="${p.id}" data-selected-weight="${defaultW}" data-subscribe="${state.subscribeMode}" class="add-to-cart-btn btn-shine bg-forest hover:bg-forestDark text-paper text-sm font-medium px-6 py-3 rounded-full transition">
-              Add to bag
-            </button>
-          </div>
-        `;
-        document.getElementById('quickViewModal').classList.remove('hidden');
-      }
-
-      function closeQuickView() {
-        document.getElementById('quickViewModal').classList.add('hidden');
-      }
-
-      // =====================================================================
-      // 7. CART & 3-STEP CHECKOUT SYSTEM
-      // =====================================================================
-      function addToCart(id, weight, isSub = false) {
-        let item;
-        if (BUNDLES[id]) {
-          const b = BUNDLES[id];
-          item = { key: `${b.id}-${b.weight}`, id: b.id, name: b.name, weight: b.weight, price: b.price, sub: false, qty: 1 };
-        } else {
-          const p = PRODUCTS.find((x) => x.id === id);
-          if (!p) return;
-          const w = weight && p.prices[weight] ? weight : Object.keys(p.prices)[0];
-          const unitPrice = isSub ? Math.round(p.prices[w] * 0.9) : p.prices[w];
-          item = { key: `${p.id}-${w}-${isSub ? 'sub' : 'one'}`, id: p.id, name: p.name, weight: w, price: unitPrice, sub: Boolean(isSub), qty: 1 };
-        }
-
-        const existing = state.cart.find((c) => c.key === item.key);
-        if (existing) existing.qty += 1;
-        else state.cart.push(item);
-
-        renderCart();
-        const badge = document.getElementById('cartCountBadge');
-        badge.classList.remove('animate-pop');
-        void badge.offsetWidth;
-        badge.classList.add('animate-pop');
-        showToast(`Added ${item.name} (${item.weight}${item.sub ? ' · Monthly -10%' : ''}) to bag`);
-      }
-
-      function renderCart() {
-        const count = state.cart.reduce((sum, c) => sum + c.qty, 0);
-        document.getElementById('cartCountBadge').textContent = count;
-        const mBadge = document.getElementById('mobileBagBadge');
-        if (mBadge) mBadge.textContent = count;
-
-        const { subtotal, discount, shipping, total } = getCartTotals();
-        const afterDiscount = subtotal - discount;
-
-        const pct = Math.min(100, Math.round((afterDiscount / 999) * 100));
-        document.getElementById('shippingProgressFill').style.width = pct + '%';
-        document.getElementById('shippingProgressText').textContent =
-          afterDiscount >= 999
-            ? 'Free pan-India shipping unlocked!'
-            : `Add ${formatINR(Math.max(0, 999 - afterDiscount))} more for free pan-India shipping.`;
-
-        const wrap = document.getElementById('cartItemsWrap');
-        if (!state.cart.length) {
-          wrap.innerHTML = `<div class="rounded-2xl bg-linen border border-sand p-6 text-center text-sm text-muted">Your bag is empty. Pick a jar from the shop or use the 40-day finder.</div>`;
-        } else {
-          wrap.innerHTML = state.cart
-            .map(
-              (c) => `
-            <div class="rounded-2xl border border-sand bg-linen/70 p-4 flex items-center justify-between gap-3">
-              <div>
-                <p class="font-medium text-sm text-ink">${c.name}</p>
-                <p class="text-xs text-muted">${c.weight} · ${formatINR(c.price)} each ${c.sub ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-herbLight text-herb text-[10px] font-semibold">Monthly -10%</span>' : ''}</p>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" data-qty-key="${c.key}" data-delta="-1" class="qty-btn w-7 h-7 rounded-full border border-sand bg-paper hover:border-forest text-xs font-semibold">−</button>
-                <span class="text-sm font-medium w-5 text-center">${c.qty}</span>
-                <button type="button" data-qty-key="${c.key}" data-delta="1" class="qty-btn w-7 h-7 rounded-full border border-sand bg-paper hover:border-forest text-xs font-semibold">+</button>
-              </div>
-            </div>
-          `
-            )
-            .join('');
-        }
-
-        document.getElementById('cartSubtotalDisplay').textContent = formatINR(subtotal);
-        document.getElementById('cartShippingDisplay').textContent = shipping === 0 ? 'Free' : formatINR(shipping);
-        const discRow = document.getElementById('cartDiscountRow');
-        if (discount > 0) {
-          discRow.classList.remove('hidden');
-          discRow.classList.add('flex');
-          document.getElementById('cartDiscountDisplay').textContent = '-' + formatINR(discount);
-        } else {
-          discRow.classList.add('hidden');
-          discRow.classList.remove('flex');
-        }
-        document.getElementById('cartTotalDisplay').textContent = formatINR(total);
-      }
-
-      function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
-      function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
-
-      function setCheckoutStep(step) {
-        const titles = {
-          1: 'Step 1: Delivery Details',
-          2: 'Step 2: Payment & Review',
-          3: 'Step 3: Order Confirmed'
-        };
-        document.getElementById('checkoutStepHeading').textContent = titles[step];
-        [1, 2, 3].forEach((n) => {
-          document.getElementById(`checkoutStep${n}`).classList.toggle('hidden', n !== step);
-          const pill = document.getElementById(`stepPill${n}`);
-          pill.className =
-            n === step
-              ? 'py-2 rounded-xl bg-forest text-paper'
-              : n < step
-              ? 'py-2 rounded-xl bg-herbLight text-herb border border-herb/30'
-              : 'py-2 rounded-xl bg-linen text-muted border border-sand';
-        });
-      }
-
-      function renderOrderReceipt(order) {
-        const itemLines = order.items
-          .map((i) => `<li class="flex justify-between"><span>${i.name} (${i.weight}${i.sub ? ' · Monthly' : ''}) × ${i.qty}</span><span class="font-medium">${formatINR(i.price * i.qty)}</span></li>`)
-          .join('');
-        document.getElementById('confirmedReceiptDetails').innerHTML = `
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div class="rounded-xl bg-paper border border-sand p-3">
-              <p class="text-muted">Order ID</p>
-              <p class="font-bold text-forest text-sm">${order.id}</p>
-              <p class="text-muted mt-1">Date: ${order.date}</p>
-            </div>
-            <div class="rounded-xl bg-paper border border-sand p-3">
-              <p class="text-muted">Deliver To</p>
-              <p class="font-semibold text-ink">${order.delivery.name} (${order.delivery.phone})</p>
-              <p class="text-muted">${order.delivery.address}, ${order.delivery.city} - ${order.delivery.pin}</p>
-            </div>
-          </div>
-          <ul class="space-y-1.5 pt-2 border-t border-sand text-xs">${itemLines}</ul>
-          <div class="border-t border-sand pt-2 space-y-1 text-xs">
-            <div class="flex justify-between"><span>Payment Method</span><span class="font-semibold text-ink">${order.payment}</span></div>
-            <div class="flex justify-between"><span>Shipping</span><span>${order.shipping === 0 ? 'Free' : formatINR(order.shipping)}</span></div>
-            ${order.discount ? `<div class="flex justify-between text-herb"><span>Promo (VEDPRABHA5)</span><span>-${formatINR(order.discount)}</span></div>` : ''}
-            <div class="flex justify-between text-sm font-bold text-ink pt-1"><span>Total Payable</span><span>${formatINR(order.total)}</span></div>
-            ${order.delivery.note ? `<p class="text-muted pt-1"><strong>Note:</strong> ${order.delivery.note}</p>` : ''}
-          </div>
-        `;
-
-        const waMsg = [
-          `Namaste Vedprabha Ayurveda! Order Confirmed (${order.id})`,
-          `Name: ${order.delivery.name} | Phone: ${order.delivery.phone}`,
-          `Address: ${order.delivery.address}, ${order.delivery.city} - ${order.delivery.pin}`,
-          `Payment: ${order.payment}`,
-          ...order.items.map((i, idx) => `${idx + 1}. ${i.name} (${i.weight}) x${i.qty} — ${formatINR(i.price * i.qty)}`),
-          order.delivery.note ? `Note: ${order.delivery.note}` : null,
-          `Total: ${formatINR(order.total)}`
-        ].filter(Boolean).join('\n');
-
-        document.getElementById('dispatchWaOrderBtn').href = `https://wa.me/919232665177?text=${encodeURIComponent(waMsg)}`;
-      }
-
-      function renderSavedOrders() {
-        document.getElementById('ordersCountBadge').textContent = savedOrders.length;
-        const wrap = document.getElementById('ordersListWrap');
-        if (!savedOrders.length) {
-          wrap.innerHTML = `<div class="rounded-2xl bg-linen border border-sand p-6 text-center text-sm text-muted">No orders placed yet. Your confirmed orders will appear here.</div>`;
-          return;
-        }
-        wrap.innerHTML = savedOrders
-          .map(
-            (o, idx) => `
-          <div class="rounded-2xl border border-sand bg-linen/60 p-4 space-y-2.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-forest text-sm">${o.id}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-herbLight text-herb font-semibold">${o.date}</span>
-            </div>
-            <p class="text-muted">${o.items.map((i) => `${i.name} (${i.weight}) ×${i.qty}`).join(', ')}</p>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-sand">
-              <span class="font-semibold text-ink">${formatINR(o.total)} · ${o.payment}</span>
-              <div class="flex gap-2">
-                <button type="button" data-print-order-idx="${idx}" class="print-saved-order-btn px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest text-ink font-medium transition">Print Receipt</button>
-                <button type="button" data-reorder-idx="${idx}" class="reorder-btn px-3 py-1.5 rounded-full bg-forest hover:bg-forestDark text-paper font-medium transition">Reorder Items</button>
-              </div>
-            </div>
-          </div>
-        `
-          )
-          .join('');
-      }
-
-      // =====================================================================
-      // 8. EVENT DELEGATION & CONTROLS
-      // =====================================================================
-      document.addEventListener('click', (e) => {
-        // Hero weight buttons
-        const heroW = e.target.closest('.hero-weight-btn');
-        if (heroW) {
-          document.querySelectorAll('.hero-weight-btn').forEach((b) => {
-            b.className = 'hero-weight-btn flex-1 py-2 rounded-xl text-xs font-medium border border-sand bg-paper text-ink hover:border-forest transition';
-          });
-          heroW.className = 'hero-weight-btn flex-1 py-2 rounded-xl text-xs font-semibold border border-forest bg-forest text-paper transition';
-          state.heroPrice = Number(heroW.dataset.heroPrice);
-          const w = heroW.dataset.heroW;
-          const display = state.heroPlan === 'subscribe' ? Math.round(state.heroPrice * 0.9) : state.heroPrice;
-          document.getElementById('heroPriceDisplay').textContent = formatINR(display);
-          document.getElementById('heroWeightDisplay').textContent = w;
-          document.getElementById('heroAddBtn').dataset.selectedWeight = w;
-          return;
-        }
-
-        // Hero One-Time vs. Subscribe toggle
-        const heroPlan = e.target.closest('.hero-plan-btn');
-        if (heroPlan) {
-          state.heroPlan = heroPlan.dataset.heroPlan;
-          document.querySelectorAll('.hero-plan-btn').forEach((b) => {
-            b.className = 'hero-plan-btn py-2 rounded-lg font-medium text-ink hover:text-forest transition';
-          });
-          heroPlan.className = 'hero-plan-btn py-2 rounded-lg font-semibold bg-forest text-paper transition';
-          const isSub = state.heroPlan === 'subscribe';
-          document.getElementById('heroPriceDisplay').textContent = formatINR(isSub ? Math.round(state.heroPrice * 0.9) : state.heroPrice);
-          document.getElementById('heroPlanLabel').textContent = isSub ? 'Monthly Subscription (-10%)' : 'Selected jar';
-          document.getElementById('heroAddBtn').dataset.subscribe = String(isSub);
-          return;
-        }
-
-        // Quick View Pincode Estimator
-        if (e.target.closest('#qvPinCheckBtn')) {
-          const pin = (document.getElementById('qvPinInput')?.value || '').trim();
-          const res = document.getElementById('qvPinResult');
-          if (!res) return;
-          const eta = getPincodeETA(pin);
-          res.classList.remove('hidden');
-          res.textContent = eta || 'Please enter a valid 6-digit Indian pincode.';
-          return;
-        }
-
-        // Day Finder: Add Recommended Pair
-        if (e.target.closest('#addRecommendedPairBtn')) {
-          if (state.stage === '8-21') {
-            addToCart('gond-giri', '200g', state.subscribeMode);
-            addToCart('dana-methi', '200g', state.subscribeMode);
-          } else if (state.stage === '22-40') {
-            addToCart('battisa-laddu', '200g', state.subscribeMode);
-            addToCart('nari-kalyan-panjiri', '200g', state.subscribeMode);
-          } else {
-            addToCart('ajwain-laddu', '200g', state.subscribeMode);
-            addToCart('gond-giri', '200g', state.subscribeMode);
+          const scrollShift = (window.scrollY || 0) * 0.00035;
+          if (mandalaPlane) {
+            const rx = 60 + mouseNY * 7;
+            const ry = mouseNX * -9;
+            const tz = -40 + Math.sin(scrollShift * 3) * 18;
+            mandalaPlane.style.transform = `translate3d(0, ${-scrollShift * 45}px, ${tz}px) rotateX(${rx}deg) rotateY(${ry}deg)`;
           }
-          openCart();
-          return;
-        }
 
-        // Wishlist heart toggle
-        const wlBtn = e.target.closest('.wishlist-btn');
-        if (wlBtn) {
-          const id = wlBtn.dataset.wishlistId;
-          if (wishlist.includes(id)) {
-            wishlist = wishlist.filter((x) => x !== id);
-            showToast('Removed from Saved wishlist');
-          } else {
-            wishlist.push(id);
-            showToast('Saved to your wishlist ♥');
+          const palette = PHOSPHOR_PARTICLES;
+          for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+            p.y -= p.speedY;
+            p.x += p.driftX;
+            p.angle += p.spin;
+            if (p.y < -0.95) {
+              particles[i] = spawnParticle(false);
+              continue;
+            }
+
+            // 3D perspective projection
+            const depthScale = 1 / p.z;
+            const sx = cw * 0.5 + (p.x * cw * 0.55 - mouseNX * 42) * depthScale;
+            const sy = ch * 0.5 + ((p.y - (scrollShift % 1.4)) * ch * 0.55 - mouseNY * 34) * depthScale;
+            const r = p.size * depthScale;
+
+            if (sx < -40 || sx > cw + 40 || sy < -40 || sy > ch + 40) continue;
+
+            ctx.save();
+            ctx.translate(sx, sy);
+            ctx.rotate(p.angle);
+            ctx.fillStyle = palette[p.colorIdx % palette.length];
+
+            if (p.shape === 'petal') {
+              ctx.beginPath();
+              ctx.moveTo(0, -r * 1.45);
+              ctx.quadraticCurveTo(r * 0.95, 0, 0, r * 1.45);
+              ctx.quadraticCurveTo(-r * 0.95, 0, 0, -r * 1.45);
+              ctx.fill();
+            } else {
+              ctx.beginPath();
+              ctx.arc(0, 0, r * 0.85, 0, Math.PI * 2);
+              ctx.fill();
+            }
+            ctx.restore();
           }
-          try { localStorage.setItem('vp_wishlist_v1', JSON.stringify(wishlist)); } catch (_) {}
-          renderProducts();
-          return;
+          requestAnimationFrame(render3dBackdrop);
         }
 
-        // Review filter pills
-        const revFilter = e.target.closest('.rev-filter-btn');
-        if (revFilter) {
-          state.reviewFilter = revFilter.dataset.revFilter;
-          document.querySelectorAll('.rev-filter-btn').forEach((b) => {
-            b.className = 'rev-filter-btn px-3.5 py-1.5 rounded-full bg-paper border border-sand hover:border-forest text-ink transition';
-          });
-          revFilter.className = 'rev-filter-btn px-3.5 py-1.5 rounded-full bg-forest text-paper font-medium transition';
-          renderReviews();
-          return;
-        }
+        requestAnimationFrame(render3dBackdrop);
+      }
 
-        // Product card weight pills
-        const weightPill = e.target.closest('.weight-pill');
-        if (weightPill) {
-          const pid = weightPill.dataset.cardId;
-          const w = weightPill.dataset.w;
-          const prod = PRODUCTS.find((p) => p.id === pid);
-          const card = weightPill.closest('article');
-          card.querySelectorAll('.weight-pill').forEach((btn) => {
-            btn.className = 'weight-pill flex-1 py-1.5 rounded-lg text-xs border border-sand bg-linen text-ink hover:border-forest transition';
-          });
-          weightPill.className = 'weight-pill flex-1 py-1.5 rounded-lg text-xs border border-forest bg-forest text-paper font-semibold transition';
-          const price = state.subscribeMode ? Math.round(prod.prices[w] * 0.9) : prod.prices[w];
-          document.getElementById(`price-${pid}`).textContent = formatINR(price);
-          card.querySelector('.add-to-cart-btn').dataset.selectedWeight = w;
-          return;
-        }
-
-        // Quick view button
-        const qvBtn = e.target.closest('.quick-view-btn');
-        if (qvBtn) {
-          openQuickView(qvBtn.dataset.quickView);
-          return;
-        }
-
-        // Add to cart button
-        const addBtn = e.target.closest('.add-to-cart-btn');
-        if (addBtn) {
-          const isSub = addBtn.dataset.subscribe === 'true';
-          addToCart(addBtn.dataset.addId, addBtn.dataset.selectedWeight || '200g', isSub);
-          closeQuickView();
-          return;
-        }
-
-        // Stage pills
-        const stageBtn = e.target.closest('.stage-btn');
-        if (stageBtn) {
-          state.stage = stageBtn.dataset.stage;
-          renderFinder();
-          return;
-        }
-
-        // Category tabs
-        const catBtn = e.target.closest('.cat-btn');
-        if (catBtn) {
-          state.category = catBtn.dataset.cat;
-          document.querySelectorAll('.cat-btn').forEach((b) => {
-            b.className =
-              b.dataset.cat === state.category
-                ? 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-forest text-paper font-medium transition'
-                : 'cat-btn px-4 py-2 rounded-full text-xs sm:text-sm bg-linen border border-sand text-ink hover:border-forest transition';
-          });
-          renderProducts();
-          return;
-        }
-
-        // Four Kitchens filter cards
-        const kCard = e.target.closest('.kitchen-filter-card');
-        if (kCard) {
-          const targetCat = kCard.dataset.kitchenCat;
-          const tab = document.querySelector(`.cat-btn[data-cat="${targetCat}"]`);
-          if (tab) tab.click();
-          document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-
-        // Quick search chips
-        const qs = e.target.closest('.quick-search');
-        if (qs) {
-          state.search = qs.dataset.quickSearch;
-          document.getElementById('searchInput').value = state.search;
-          renderProducts();
-          document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
-          return;
-        }
-
-        // Bag quantity buttons
-        const qtyBtn = e.target.closest('.qty-btn');
-        if (qtyBtn) {
-          const key = qtyBtn.dataset.qtyKey;
-          const delta = Number(qtyBtn.dataset.delta);
-          const item = state.cart.find((c) => c.key === key);
-          if (item) {
-            item.qty += delta;
-            if (item.qty <= 0) state.cart = state.cart.filter((c) => c.key !== key);
-            renderCart();
-          }
-          return;
-        }
-
-        // Consultation mode & slots
-        const cMode = e.target.closest('.consult-mode-btn');
-        if (cMode) {
-          state.consultMode = cMode.dataset.consultMode;
-          document.querySelectorAll('.consult-mode-btn').forEach((b) => {
-            b.className = 'consult-mode-btn py-2.5 rounded-lg font-medium text-ink hover:text-forest transition';
-          });
-          cMode.className = 'consult-mode-btn py-2.5 rounded-lg font-semibold bg-forest text-paper transition';
-          return;
-        }
-
-        const slotBtn = e.target.closest('.slot-btn');
-        if (slotBtn) {
-          state.consultSlot = slotBtn.dataset.slot;
-          document.querySelectorAll('.slot-btn').forEach((b) => {
-            b.className = 'slot-btn py-2 rounded-xl border border-sand bg-linen text-ink hover:border-forest transition';
-          });
-          slotBtn.className = 'slot-btn py-2 rounded-xl border border-forest bg-forest text-paper font-semibold transition';
-          return;
-        }
-
-        // Saved Orders: Reorder & Print Receipt
-        const reorderBtn = e.target.closest('.reorder-btn');
-        if (reorderBtn) {
-          const ord = savedOrders[Number(reorderBtn.dataset.reorderIdx)];
-          if (ord) {
-            ord.items.forEach((i) => addToCart(i.id, i.weight, i.sub));
-            document.getElementById('ordersModal').classList.add('hidden');
-            openCart();
-          }
-          return;
-        }
-
-        const printSavedBtn = e.target.closest('.print-saved-order-btn');
-        if (printSavedBtn) {
-          const ord = savedOrders[Number(printSavedBtn.dataset.printOrderIdx)];
-          if (ord) {
-            document.getElementById('ordersModal').classList.add('hidden');
-            renderOrderReceipt(ord);
-            setCheckoutStep(3);
-            document.getElementById('checkoutModal').classList.remove('hidden');
-            setTimeout(() => window.print(), 250);
-          }
-        }
-      });
-
-      // Day stepper
-      document.getElementById('dayMinusBtn').addEventListener('click', () => {
-        state.day = Math.max(1, state.day - 1);
-        state.stage = stageFromDay(state.day);
-        renderFinder();
-      });
-      document.getElementById('dayPlusBtn').addEventListener('click', () => {
-        state.day = Math.min(60, state.day + 1);
-        state.stage = stageFromDay(state.day);
-        renderFinder();
-      });
-
-      // Search & Promo Copy
-      document.getElementById('toggleSearchBtn').addEventListener('click', () => {
-        const wrap = document.getElementById('searchBarWrap');
-        wrap.classList.toggle('hidden');
-        if (!wrap.classList.contains('hidden')) document.getElementById('searchInput').focus();
-      });
-      document.getElementById('searchInput').addEventListener('input', (e) => {
-        state.search = e.target.value;
-        renderProducts();
-      });
-      document.getElementById('copyPromoTopBtn').addEventListener('click', () => {
-        copyText('VEDPRABHA5', 'Copied promo code: VEDPRABHA5 (5% off)');
-      });
-
-      // Shop Sort, Subscribe & Wishlist Header Button
-      document.getElementById('shopSortSelect').addEventListener('change', (e) => {
-        state.sort = e.target.value;
-        renderProducts();
-      });
-      document.getElementById('shopSubscribeToggle').addEventListener('click', () => {
-        state.subscribeMode = !state.subscribeMode;
-        const btn = document.getElementById('shopSubscribeToggle');
-        const dot = document.getElementById('shopSubDot');
-        btn.classList.toggle('border-herb', state.subscribeMode);
-        btn.classList.toggle('bg-herbLight', state.subscribeMode);
-        btn.classList.toggle('text-herb', state.subscribeMode);
-        dot.classList.toggle('bg-herb', state.subscribeMode);
-        dot.classList.toggle('bg-sand', !state.subscribeMode);
-        renderProducts();
-        showToast(state.subscribeMode ? 'Monthly Subscribe (-10%) pricing enabled' : 'Switched to One-Time jar pricing');
-      });
-      document.getElementById('openWishlistBtn').addEventListener('click', () => {
-        const savedTab = document.querySelector('.cat-btn[data-cat="saved"]');
-        if (savedTab) savedTab.click();
-        document.getElementById('shop').scrollIntoView({ behavior: 'smooth' });
-      });
-
-      // Reviews Form
-      document.getElementById('toggleReviewFormBtn').addEventListener('click', () => {
-        document.getElementById('reviewForm').classList.toggle('hidden');
-      });
-      document.getElementById('reviewForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const author = document.getElementById('revAuthor').value.trim();
-        const stars = Number(document.getElementById('revStars').value);
-        const text = '“' + document.getElementById('revText').value.trim().replace(/^“|”$/g, '') + '”';
-        if (!author || !text) return;
-        customReviews.unshift({ author, stars, text, tag: stars === 5 ? '5' : 'bitter' });
-        try { localStorage.setItem('vp_reviews_v1', JSON.stringify(customReviews)); } catch (_) {}
-        e.target.reset();
-        e.target.classList.add('hidden');
-        renderReviews();
-        showToast('Thank you! Your verified note has been added.');
-      });
-
-      // Bag, QuickView, Contact, Orders & Mobile Menu Controls
-      document.getElementById('openCartBtn').addEventListener('click', openCart);
-      document.getElementById('mobileBarBagBtn').addEventListener('click', openCart);
-      document.getElementById('closeCartBtn').addEventListener('click', closeCart);
-      document.getElementById('cartBackdrop').addEventListener('click', closeCart);
-
-      document.getElementById('closeQuickViewBtn').addEventListener('click', closeQuickView);
-      document.getElementById('quickViewBackdrop').addEventListener('click', closeQuickView);
-
-      document.getElementById('openContactBtn').addEventListener('click', () => document.getElementById('contactModal').classList.remove('hidden'));
-      document.getElementById('closeContactBtn').addEventListener('click', () => document.getElementById('contactModal').classList.add('hidden'));
-      document.getElementById('contactBackdrop').addEventListener('click', () => document.getElementById('contactModal').classList.add('hidden'));
-
-      document.getElementById('openOrdersBtn').addEventListener('click', () => {
-        renderSavedOrders();
-        document.getElementById('ordersModal').classList.remove('hidden');
-      });
-      document.getElementById('closeOrdersBtn').addEventListener('click', () => document.getElementById('ordersModal').classList.add('hidden'));
-      document.getElementById('ordersBackdrop').addEventListener('click', () => document.getElementById('ordersModal').classList.add('hidden'));
-
-      document.getElementById('openMobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenuDrawer').classList.remove('hidden'));
-      document.getElementById('closeMobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenuDrawer').classList.add('hidden'));
-      document.getElementById('mobileMenuBackdrop').addEventListener('click', () => document.getElementById('mobileMenuDrawer').classList.add('hidden'));
-      document.querySelectorAll('.mobile-nav-link').forEach((a) => {
-        a.addEventListener('click', () => document.getElementById('mobileMenuDrawer').classList.add('hidden'));
-      });
-      document.getElementById('mobileOrdersBtn').addEventListener('click', () => {
-        document.getElementById('mobileMenuDrawer').classList.add('hidden');
-        renderSavedOrders();
-        document.getElementById('ordersModal').classList.remove('hidden');
-      });
-      document.getElementById('mobileContactBtn').addEventListener('click', () => {
-        document.getElementById('mobileMenuDrawer').classList.add('hidden');
-        document.getElementById('contactModal').classList.remove('hidden');
-      });
-
-      // Promo Code in Bag
-      document.getElementById('applyPromoBtn').addEventListener('click', () => {
-        const code = document.getElementById('promoInput').value.trim().toUpperCase();
-        const fb = document.getElementById('promoFeedback');
-        fb.classList.remove('hidden');
-        if (code === 'VEDPRABHA5') {
-          state.promoApplied = true;
-          fb.textContent = 'Applied VEDPRABHA5 — 5% first-order discount active.';
-          showToast('Promo VEDPRABHA5 applied!');
-        } else {
-          state.promoApplied = false;
-          fb.textContent = 'Try code VEDPRABHA5 for 5% off.';
-        }
-        renderCart();
-      });
-
-      // Checkout Flow
-      document.getElementById('proceedCheckoutBtn').addEventListener('click', () => {
-        if (!state.cart.length) {
-          showToast('Add at least one formulation to your bag first.');
-          return;
-        }
-        document.getElementById('coNote').value = document.getElementById('bagNoteInput').value.trim();
-        closeCart();
-        setCheckoutStep(1);
-        document.getElementById('checkoutModal').classList.remove('hidden');
-      });
-
-      document.getElementById('closeCheckoutBtn').addEventListener('click', () => document.getElementById('checkoutModal').classList.add('hidden'));
-      document.getElementById('checkoutBackdrop').addEventListener('click', () => document.getElementById('checkoutModal').classList.add('hidden'));
-
-      document.getElementById('coPin').addEventListener('input', (e) => {
-        const eta = getPincodeETA(e.target.value.trim());
-        const el = document.getElementById('coPinEta');
-        if (eta) {
-          el.textContent = '✓ ' + eta;
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
-      });
-
-      document.getElementById('checkoutStep1').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('coName').value.trim();
-        const phone = document.getElementById('coPhone').value.trim();
-        const address = document.getElementById('coAddress').value.trim();
-        const city = document.getElementById('coCity').value.trim();
-        const pin = document.getElementById('coPin').value.trim();
-        const note = document.getElementById('coNote').value.trim();
-        const err = document.getElementById('coStep1Error');
-
-        if (!/^\d{10}$/.test(phone)) {
-          err.textContent = 'Please enter a valid 10-digit mobile number.';
-          err.classList.remove('hidden');
-          return;
-        }
-        if (!/^\d{6}$/.test(pin)) {
-          err.textContent = 'Please enter a valid 6-digit Indian pincode.';
-          err.classList.remove('hidden');
-          return;
-        }
-        err.classList.add('hidden');
-        state.delivery = { name, phone, address, city, pin, note };
-
-        const totals = getCartTotals();
-        document.getElementById('checkoutReviewSummary').innerHTML = `
-          <p class="font-semibold text-ink">Delivering to: ${name} (${phone})</p>
-          <p class="text-muted">${address}, ${city} - ${pin}</p>
-          <div class="border-t border-sand pt-2 mt-2 space-y-1">
-            ${state.cart.map((c) => `<div class="flex justify-between"><span>${c.name} (${c.weight}) × ${c.qty}</span><span>${formatINR(c.price * c.qty)}</span></div>`).join('')}
-            <div class="flex justify-between pt-1 border-t border-sand"><span>Shipping</span><span>${totals.shipping === 0 ? 'Free' : formatINR(totals.shipping)}</span></div>
-            ${totals.discount ? `<div class="flex justify-between text-herb"><span>Promo (VEDPRABHA5)</span><span>-${formatINR(totals.discount)}</span></div>` : ''}
-            <div class="flex justify-between font-bold text-ink text-sm pt-1"><span>Total Payable</span><span>${formatINR(totals.total)}</span></div>
-          </div>
-        `;
-        setCheckoutStep(2);
-      });
-
-      document.getElementById('backToStep1Btn').addEventListener('click', () => setCheckoutStep(1));
-      document.getElementById('copyUpiBtn').addEventListener('click', () => {
-        copyText('vedprabha@upi', 'Copied UPI ID: vedprabha@upi');
-      });
-
-      document.getElementById('placeOrderBtn').addEventListener('click', () => {
-        const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'UPI / QR Payment';
-        const totals = getCartTotals();
-        const orderId = 'VP-2027-' + String(Math.floor(1000 + Math.random() * 9000));
-        const order = {
-          id: orderId,
-          date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
-          delivery: state.delivery,
-          payment,
-          items: state.cart.map((c) => ({ ...c })),
-          ...totals
-        };
-        savedOrders.unshift(order);
-        try { localStorage.setItem('vp_orders_v1', JSON.stringify(savedOrders)); } catch (_) {}
-        state.cart = [];
-        state.promoApplied = false;
-        renderCart();
-        renderSavedOrders();
-        renderOrderReceipt(order);
-        setCheckoutStep(3);
-        launchConfetti();
-        showToast(`Order ${orderId} confirmed!`);
-      });
-
-      document.getElementById('printReceiptBtn').addEventListener('click', () => window.print());
-
-      // Consultation WhatsApp Booking
-      document.getElementById('bookConsultWaBtn').addEventListener('click', () => {
-        const name = document.getElementById('consultName').value.trim() || 'Patient';
-        const day = document.getElementById('consultDay').value;
-        const concern = document.getElementById('consultConcern').value.trim();
-        const msg = `Namaste Dr. Pragya Patne (Vedprabha Ayurveda), I would like to book a ${state.consultMode} for ${name} on ${day} at ${state.consultSlot}.${concern ? ' Concern: ' + concern : ''}`;
-        window.open(`https://wa.me/919232665177?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
-      });
-
-      // Global Escape key to dismiss modals/drawers
-      document.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
-        ['cartDrawer', 'mobileMenuDrawer', 'quickViewModal', 'contactModal', 'checkoutModal', 'ordersModal'].forEach((id) => {
-          document.getElementById(id)?.classList.add('hidden');
-        });
-      });
-
-      // =====================================================================
-      // 9. SCROLL PROGRESS, BACK-TO-TOP, SCROLL-SPY, 3D TILT & REVEALS
-      // =====================================================================
       const bttBtn = document.getElementById('backToTopBtn');
       const bttRing = document.getElementById('bttProgressRing');
       const progressBar = document.getElementById('scrollProgressBar');
@@ -2850,7 +2388,7 @@
         bttRing.style.strokeDashoffset = String(ringCircumference * (1 - pct));
 
         // Active Nav Scroll-Spy
-        const sections = ['top', 'finder', 'shop', 'kitchens', 'sequence', 'consultation'];
+        const sections = ['top', 'ayurveda', 'shop', 'finder', 'sequence', 'consultation'];
         let current = 'top';
         sections.forEach((id) => {
           const el = document.getElementById(id);
@@ -2865,16 +2403,33 @@
       window.addEventListener('scroll', handleScroll, { passive: true });
       bttBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-      // 3D Perspective Tilt (Desktop pointer only)
+      // 3D Perspective Tilt + Hero 3D Specular Sheen (Desktop pointer only)
       const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+        const hero3d = document.getElementById('hero3dCard');
+        if (hero3d) {
+          hero3d.addEventListener('mousemove', (e) => {
+            const rect = hero3d.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            hero3d.style.setProperty('--mx', (px * 100) + '%');
+            hero3d.style.setProperty('--my', (py * 100) + '%');
+            hero3d.style.transform = `perspective(1200px) rotateY(${(px - 0.5) * 10}deg) rotateX(${-(py - 0.5) * 10}deg)`;
+          });
+          hero3d.addEventListener('mouseleave', () => {
+            hero3d.style.transform = '';
+          });
+        }
+
         document.addEventListener('mousemove', (e) => {
           const card = e.target.closest('.tilt-card');
           if (!card) return;
           const rect = card.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width - 0.5;
-          const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+          const px = (e.clientX - rect.left) / rect.width;
+          const py = (e.clientY - rect.top) / rect.height;
+          card.style.setProperty('--mx', (px * 100) + '%');
+          card.style.setProperty('--my', (py * 100) + '%');
+          card.style.transform = `perspective(1000px) rotateY(${(px - 0.5) * 9}deg) rotateX(${-(py - 0.5) * 9}deg) translateY(-5px)`;
         });
         document.addEventListener('mouseout', (e) => {
           const card = e.target.closest('.tilt-card');
@@ -2949,6 +2504,13 @@
           const trimmed = node.nodeValue.trim();
           if (map[trimmed]) node.nodeValue = node.nodeValue.replace(trimmed, map[trimmed]);
         });
+        const heroH1 = document.getElementById('heroMainTagline');
+        if (heroH1) {
+          heroH1.innerHTML =
+            state.lang === 'hi'
+              ? 'पवित्र आयुर्वेद, जीवन के हर चरण के लिए <span class="tagline-phosphor">पूर्ण</span>।'
+              : 'Sacred Ayurveda, <span class="tagline-phosphor">Perfected</span> for Every Phase of Life.';
+        }
         document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
         const toggle = document.getElementById('languageToggle');
         if (toggle) {
@@ -2968,18 +2530,33 @@
       // =====================================================================
       // 11. INITIALIZE APP & DISMISS 0.8s PRELOADER
       // =====================================================================
-      renderFinder();
-      renderProducts();
-      renderReviews();
-      renderCart();
-      renderSavedOrders();
-      handleScroll();
+      function initApp() {
+        renderDoshaExplorer();
+        renderFinder();
+        renderProducts();
+        renderReviews();
+        renderCart();
+        renderSavedOrders();
+        handleScroll();
+      }
 
-      window.addEventListener('load', () => {
+      function dismissPreloader() {
         setTimeout(() => {
           document.getElementById('vpPreloader')?.classList.add('is-done');
         }, 750);
-      });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+
+      if (document.readyState === 'complete') {
+        dismissPreloader();
+      } else {
+        window.addEventListener('load', dismissPreloader);
+      }
     })();
   </script>
 </body>
