@@ -721,6 +721,43 @@
          match /patients/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; } } }
   -->
   <script>window.VP_FIREBASE = { apiKey: '', authDomain: '', projectId: '', appId: '' };</script>
+<style id="vp-motion">
+.preloader-emblem{position:relative;overflow:hidden;animation:vpBloom 1.1s cubic-bezier(.2,1.5,.4,1) both,vpShimmerPulse 1.8s ease-in-out 1.1s infinite!important}
+.preloader-emblem::after,.btn-phosphor-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,226,130,.65) 47%,rgba(110,231,183,.4) 55%,transparent 66%) 0 0/260% 100%;animation:vpWave 1.5s ease-in-out infinite}
+.btn-phosphor-cta::after{opacity:.6;animation-duration:3.2s}
+@keyframes vpBloom{from{opacity:0;scale:.25;rotate:-35deg}}
+@keyframes vpWave{from{background-position:130% 0}to{background-position:-60% 0}}
+#vpPreloader{clip-path:inset(0);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s,opacity .9s,visibility 0s .9s!important}
+#vpPreloader.is-done{clip-path:inset(0 0 100% 0);transform:scale(1.1)!important;opacity:.5!important}
+#vpPreloader>.relative{transition:.4s}#vpPreloader.is-done>.relative{opacity:0;translate:0 -40px}
+.vp-3d-surface{transition:transform .5s cubic-bezier(.2,1.5,.4,1),box-shadow .3s!important}
+.vp-3d-surface:hover{transition:transform .12s ease-out,box-shadow .3s!important}
+.vp-3d-surface::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,236,170,.38),rgba(16,185,129,.08) 40%,transparent 65%)!important}
+@media (hover:hover){.vp-3d-surface div{transform-style:preserve-3d}
+.vp-3d-surface :is(svg,span[class*=rounded],[class*=text-2xl]):not(.absolute){transition:translate .4s,scale .4s}
+.vp-3d-surface:hover :is(svg,span[class*=rounded],[class*=text-2xl]):not(.absolute){translate:0 0 28px;scale:1.07}}
+.vp-mag{transition:all .35s cubic-bezier(.2,1.4,.4,1)!important}
+.vp-rip{position:fixed;z-index:200;pointer-events:none;overflow:hidden}
+.vp-rip b{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.5),rgba(16,185,129,.3) 45%,transparent 70%);animation:vpRip .65s ease-out forwards}
+@keyframes vpRip{from{scale:0}to{scale:1;opacity:0}}
+:is(#cartDrawer,#quickViewModal,#checkoutModal,#ordersModal,#cmdSearchModal,#contactModal,#authModal,#settingsModal,#mobileMenuDrawer):not(.hidden)>:first-child{animation:vpFade .3s}
+:is(#quickViewModal,#checkoutModal,#ordersModal,#cmdSearchModal,#contactModal,#authModal,#settingsModal):not(.hidden)>:last-child{animation:vpRise .45s cubic-bezier(.2,1.25,.4,1)}
+#cartDrawer:not(.hidden)>:last-child{animation:vpSlideR .45s cubic-bezier(.2,.9,.2,1)}
+#mobileMenuDrawer:not(.hidden)>:last-child{animation:vpSlideL .45s cubic-bezier(.2,.9,.2,1)}
+.vp-out{pointer-events:none}.vp-out>*{animation:vpOut .2s ease-in forwards!important}
+@keyframes vpFade{from{opacity:0}}
+@keyframes vpRise{from{opacity:0;translate:0 44px;scale:.93}}
+@keyframes vpSlideR{from{translate:100% 0}}
+@keyframes vpSlideL{from{translate:-100% 0}}
+@keyframes vpOut{to{opacity:0;translate:0 18px}}
+#bioVataBar,#bioPittaBar,#bioKaphaBar{transition:width .9s cubic-bezier(.3,1.5,.4,1)!important}
+:is(#finder,#consultation,.hero-3d-card) button.bg-forest,.vp-seg button[aria-pressed=true]{animation:vpGlow 2.2s ease-in-out infinite}
+@keyframes vpGlow{0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,.55)}50%{box-shadow:0 0 14px 3px rgba(212,175,55,.35)}}
+#vp3dBgStage::before{translate:0 var(--vp-sy,0)}
+@media (prefers-reduced-motion:reduce){.vp-3d-surface,#hero3dCard{transform:none!important}}
+.btn-phosphor-cta{position:relative;overflow:hidden}
+html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animation:none!important}
+</style>
 </head>
 <body id="top" class="antialiased selection:bg-forest selection:text-paper">
 
@@ -3164,11 +3201,16 @@
       // 7. MODALS, QUICK VIEW, COMMAND SEARCH & CHECKOUT STEPS
       // =====================================================================
       function openModal(id) {
-        document.getElementById(id)?.classList.remove('hidden');
+        const el = document.getElementById(id);
+        clearTimeout(el?.vpTimer);
+        el?.classList.remove('hidden', 'vp-out');
         if (id === 'checkoutModal') fillPatient(false);
       }
       function closeModal(id) {
-        document.getElementById(id)?.classList.add('hidden');
+        const el = document.getElementById(id);
+        if (!el || el.classList.contains('hidden')) return;
+        el.classList.add('vp-out');
+        el.vpTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('vp-out'); }, 200);
       }
       function closeAllModals() {
         ['cartDrawer', 'quickViewModal', 'contactModal', 'checkoutModal', 'ordersModal', 'cmdSearchModal', 'mobileMenuDrawer', 'authModal', 'settingsModal'].forEach(closeModal);
@@ -3902,64 +3944,56 @@
       }
 
       function init3dCanvas() {
-        const canvas = document.getElementById('vpAyurvedic3dCanvas');
-        const plane = document.getElementById('vp3dMandalaPlane');
-        if (!canvas) return;
-        const ctx = canvas.getContext('2d');
+        const canvas = document.getElementById('vpAyurvedic3dCanvas'), plane = document.getElementById('vp3dMandalaPlane');
+        const ctx = canvas?.getContext('2d');
         if (!ctx) return;
-
-        let w = 0;
-        let h = 0;
-        const particles = Array.from({ length: 34 }, () => ({
-          x: Math.random(),
-          y: Math.random(),
-          z: 0.4 + Math.random() * 0.8,
-          r: 2 + Math.random() * 3.5,
-          vy: 0.00018 + Math.random() * 0.00035,
-          vx: (Math.random() - 0.5) * 0.0002,
-          gold: Math.random() > 0.55
-        }));
-
+        const fine = matchMedia('(pointer: fine)').matches, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const orb = (rgb) => {
+          const c = document.createElement('canvas');
+          c.width = c.height = 64;
+          const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          r.addColorStop(0, `rgba(${rgb},.95)`); r.addColorStop(.28, `rgba(${rgb},.45)`); r.addColorStop(1, `rgba(${rgb},0)`);
+          g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+          return c;
+        };
+        const orbs = [orb('212,175,55'), orb('16,185,129')];
+        const dots = Array.from({ length: fine ? 64 : 26 }, (_, i) => ({ x: Math.random(), y: Math.random(), z: .3 + Math.random() * .9, vx: (Math.random() - .5) * .00016, vy: .00012 + Math.random() * .0003, c: i % 2 }));
+        let w = 0, h = 0, mx = -999, my = -999;
         const resize = () => {
-          w = canvas.width = window.innerWidth;
-          h = canvas.height = window.innerHeight;
+          const d = Math.min(devicePixelRatio || 1, 1.5);
+          w = innerWidth; h = innerHeight;
+          canvas.width = w * d; canvas.height = h * d;
+          canvas.style.width = `${w}px`; canvas.style.height = `${h}px`;
+          ctx.setTransform(d, 0, 0, d, 0, 0);
         };
         resize();
-        window.addEventListener('resize', resize);
-
-        if (!window.matchMedia('(pointer: coarse)').matches && plane) {
-          window.addEventListener(
-            'mousemove',
-            (e) => {
-              const rx = 62 + ((e.clientY / Math.max(1, window.innerHeight)) - 0.5) * 10;
-              const rz = ((e.clientX / Math.max(1, window.innerWidth)) - 0.5) * 12;
-              plane.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateZ(${rz.toFixed(1)}deg)`;
-            },
-            { passive: true }
-          );
-        }
-
+        addEventListener('resize', resize);
+        if (fine && !reduce) addEventListener('mousemove', (e) => {
+          mx = e.clientX; my = e.clientY;
+          if (plane) plane.style.transform = `rotateX(${(62 + (my / h - .5) * 10).toFixed(1)}deg) rotateZ(${((mx / w - .5) * 12).toFixed(1)}deg)`;
+        }, { passive: true });
+        const line = (ax, ay, bx, by, a) => { ctx.strokeStyle = `rgba(190,150,40,${a})`; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); };
         const tick = () => {
           if (document.documentElement.classList.contains('vp-still')) return setTimeout(tick, 600);
           ctx.clearRect(0, 0, w, h);
-          for (const p of particles) {
-            p.y -= p.vy;
-            p.x += p.vx;
-            if (p.y < -0.05) {
-              p.y = 1.05;
-              p.x = Math.random();
-            }
-            if (p.x < -0.05) p.x = 1.05;
-            if (p.x > 1.05) p.x = -0.05;
-
-            ctx.beginPath();
-            ctx.arc(p.x * w, p.y * h, p.r * p.z, 0, Math.PI * 2);
-            ctx.fillStyle = p.gold ? 'rgba(212, 175, 55, 0.28)' : 'rgba(16, 185, 129, 0.24)';
-            ctx.fill();
+          const near = [];
+          for (const p of dots) {
+            p.y -= p.vy * p.z; p.x += p.vx;
+            if (p.y < -.05) { p.y = 1.05; p.x = Math.random(); }
+            p.x = (p.x + 1) % 1;
+            const x = p.x * w, y = p.y * h, size = 6 + p.z * p.z * 24;
+            ctx.globalAlpha = .2 + p.z * .35;
+            ctx.drawImage(orbs[p.c], x - size / 2, y - size / 2, size, size);
+            if (Math.hypot(x - mx, y - my) < 170) near.push([x, y]);
           }
-          requestAnimationFrame(tick);
+          ctx.globalAlpha = 1;
+          near.forEach(([x, y], i) => {
+            line(x, y, mx, my, .45 * (1 - Math.hypot(x - mx, y - my) / 170));
+            near.slice(i + 1).forEach(([a, b]) => line(x, y, a, b, .22));
+          });
+          if (!reduce) requestAnimationFrame(tick);
         };
-        requestAnimationFrame(tick);
+        tick();
       }
 
       // =====================================================================
@@ -4318,5 +4352,154 @@
       }
     })();
   </script>
+<script id="vp-motion-js">
+document.addEventListener('DOMContentLoaded', () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const $$ = (q, r = document) => [...r.querySelectorAll(q)];
+  const byId = (id) => document.getElementById(id);
+  const still = () => document.documentElement.classList.contains('vp-still');
+  const fine = matchMedia('(pointer: fine)').matches;
+  const ease = 'cubic-bezier(.2,.8,.2,1)';
+  const enter = (el, delay = 0, y = 30, duration = 800) => !still() && el.animate(
+    [{ opacity: 0, translate: `0 ${y}px`, filter: fine ? 'blur(8px)' : 'none' }, { opacity: 1, translate: '0 0', filter: 'none' }],
+    { duration, delay, easing: ease, fill: 'backwards' });
+
+  // Hero: badge, headline words, text, buttons, stats
+  const hero = document.querySelector('section[class*="E4F4EA"]');
+  const title = byId('heroMainTagline');
+  if (!still()) {
+    let t = 2100;
+    [...(hero?.querySelector('.relative.z-10 > div')?.children || [])].forEach((el) => {
+      if (el === title) {
+        [...title.childNodes].forEach((node) => {
+          const parts = node.nodeType === 3 ? node.textContent.split(/(\s+)/) : [node];
+          node.replaceWith(...parts.map((part) => {
+            if (typeof part === 'string' && !part.trim()) return part;
+            const w = document.createElement('span');
+            w.style.display = 'inline-block';
+            w.append(part);
+            enter(w, (t += 80), 36);
+            return w;
+          }));
+        });
+      } else if (el.classList.contains('grid')) [...el.children].forEach((c) => enter(c, (t += 90)));
+      else enter(el, (t += 130));
+    });
+    const card = byId('hero3dCard');
+    if (card) enter(card, 2300, 60, 1100);
+
+    // Scroll reveals with card-by-card stagger
+    const items = $$('[data-reveal], section .vp-card, section article, section table, footer > div').filter((el) => !hero?.contains(el));
+    const seen = new IntersectionObserver((list) => {
+      let i = 0;
+      list.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        seen.unobserve(target);
+        target.setAttribute('data-reveal', '');
+        target.style.opacity = '';
+        const d = target.dataset.revealDelay;
+        enter(target, d ? d * 110 : (i++ % 6) * 90, 40);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    items.forEach((el) => (el.style.opacity = '0'));
+    setTimeout(() => items.forEach((el) => seen.observe(el)), 2000);
+
+    // Stat counters
+    const count = new IntersectionObserver((list) => list.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      count.unobserve(target);
+      const end = Number(target.dataset.target), suffix = target.dataset.suffix || '', start = performance.now();
+      const step = (now) => {
+        const k = Math.max(0, Math.min(1, (now - start) / 1700));
+        target.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-IN') + suffix;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }), { threshold: .6 });
+    $$('.count-up[data-target]').forEach((el) => {
+      el.textContent = '0' + (el.dataset.suffix || '');
+      setTimeout(() => count.observe(el), 2200);
+    });
+  }
+
+  // Parallax: hero layers follow the mouse, background follows the scroll
+  let queued = false;
+  if (fine) hero?.addEventListener('mousemove', (e) => {
+    if (queued || still()) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      [['.vp-mote', 60], ['svg.mandala-spin', -36], ['.layer-z-front', 14], ['.layer-z-mid', 7], ['.hero-3d-stage', -10]]
+        .forEach(([q, k]) => $$(q, hero).forEach((n) => (n.style.translate = `${x * k}px ${y * k}px`)));
+    });
+  });
+  const stage = byId('vp3dBgStage'), plane = byId('vp3dMandalaPlane');
+  addEventListener('scroll', () => requestAnimationFrame(() => {
+    if (still()) return;
+    const y = Math.min(scrollY * .05, 220);
+    if (plane) plane.style.translate = `0 ${-y}px`;
+    stage?.style.setProperty('--vp-sy', `${y * .6}px`);
+  }), { passive: true });
+
+  // Magnetic buttons
+  let pulled = null;
+  if (fine) document.addEventListener('mousemove', (e) => {
+    const b = still() ? null : e.target.closest?.('.btn-shine:not(.tilt-card)');
+    if (pulled && pulled !== b) pulled.style.translate = '';
+    pulled = b;
+    if (!b) return;
+    const r = b.getBoundingClientRect();
+    b.classList.add('vp-mag');
+    b.style.translate = `${(e.clientX - r.left - r.width / 2) * .1}px ${(e.clientY - r.top - r.height / 2) * .22}px`;
+  }, { passive: true });
+
+  // Ripple on click, drawn over the button so its own layout is untouched
+  document.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('button, .btn-shine, a[class*="rounded-full"]');
+    if (!b || still()) return;
+    const r = b.getBoundingClientRect(), d = Math.hypot(r.width, r.height) * 2;
+    const wrap = document.createElement('i'), dot = document.createElement('b');
+    wrap.className = 'vp-rip';
+    wrap.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(b).borderRadius}`;
+    dot.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    wrap.append(dot);
+    document.body.append(wrap);
+    setTimeout(() => wrap.remove(), 650);
+  });
+
+  // Bounce the plan buttons when a therapy is added (capture, before re-render)
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('.add-to-cart-btn') && !still()) ['openCartBtn', 'mobileBarBagBtn'].forEach((id) => byId(id)?.animate(
+      [{ scale: 1 }, { scale: 1.28 }, { scale: .9 }, { scale: 1.1 }, { scale: 1 }], { duration: 650, easing: 'ease-out' }));
+  }, true);
+
+  // Cross-fade finder results and re-rendered therapy cards
+  const watch = (el, run) => el && new MutationObserver(() => !still() && run(el)).observe(el, { childList: true, subtree: el.id === 'finderResultCard' });
+  watch(byId('finderResultCard'), (el) => enter(el, 0, 12, 420));
+  watch(document.querySelector('[data-card-id]')?.parentElement, (el) => [...el.children].forEach((c, i) => enter(c, i * 70, 24, 500)));
+
+  // FAQ height animation
+  $$('details.vp-faq').forEach((d) => {
+    const head = d.querySelector('summary');
+    head.addEventListener('click', (e) => {
+      if (still()) return;
+      e.preventDefault();
+      if (d.dataset.busy) return;
+      d.dataset.busy = '1';
+      const opening = !d.open, from = d.offsetHeight, css = getComputedStyle(d);
+      if (opening) d.open = true;
+      const to = opening ? d.offsetHeight : head.offsetHeight + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) + 2;
+      d.style.overflow = 'hidden';
+      [...d.children].slice(1).forEach((c) => c.animate({ opacity: opening ? [0, 1] : [1, 0] }, 320));
+      d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 320, easing: ease }).onfinish = () => {
+        d.open = opening;
+        d.style.overflow = '';
+        delete d.dataset.busy;
+      };
+    });
+  });
+});
+</script>
 </body>
 </html>
