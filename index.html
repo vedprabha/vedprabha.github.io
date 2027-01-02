@@ -671,7 +671,40 @@
     .vp-in:focus{outline:none;border-color:#8C4D00}
     .vp-alt{width:100%;border:1px solid #DDD5C5;border-radius:999px;padding:.65rem .75rem;font-weight:600}
     .vp-alt:hover{border-color:#D4AF37}
-    @media(min-width:1280px){#siteHeader nav{gap:.7rem;font-size:.8rem;white-space:nowrap}#openCmdSearchBtn span,#openCmdSearchBtn kbd{display:none}}
+    /* Responsive layer */
+    html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+    img,svg,video,iframe,embed,object,canvas{max-width:100%}
+    .grid>*{min-width:0}
+    h3,p,li,dd{overflow-wrap:break-word}
+    .vp-box{max-height:90dvh}
+    @media (max-width:639.98px){
+      body .text-\[9px\],body .text-\[10px\],body .text-\[11px\]{font-size:clamp(.6875rem,3.1vw,.75rem)}
+      body p.text-xs{font-size:clamp(.8125rem,3.5vw,.875rem)}
+      #openCartBtn{display:none!important}
+      #siteHeader .header-inner{padding-left:.75rem;padding-right:.75rem;gap:.5rem}
+      #siteHeader .header-inner>a .font-editorial{font-size:1rem}
+      #languageToggle{padding-left:.6rem;padding-right:.6rem}
+    }
+    @media (max-width:439.98px){#siteHeader .header-inner>a .font-editorial .text-ink{display:none}}
+    @media (max-width:359.98px){#openCmdSearchBtn{display:none!important}}
+    @media (max-width:899.98px){#openOrdersBtn{display:none!important}}
+    @media (max-width:1024px){
+      #siteHeader .header-inner>a .font-hindi{display:none}
+      input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}
+    }
+    @media (max-width:1279.98px){#openCmdSearchBtn span,#openCmdSearchBtn kbd{display:none!important}}
+    @media (min-width:1025px){
+      html{scroll-padding-top:7.5rem}
+      #siteHeader .header-inner{flex-wrap:wrap;height:auto!important;padding-top:.5rem;padding-bottom:.5rem;row-gap:0}
+      #siteHeader nav{display:flex!important;order:3;width:100%;justify-content:center}
+      #openMobileMenuBtn{display:none!important}
+    }
+    @media (pointer:coarse){
+      button,select,textarea,summary,input:not([type=checkbox]):not([type=radio]),[role=button]{min-height:44px}
+      button,[role=button]{min-width:44px}
+      footer a,#siteHeader nav a,#siteHeader nav button{display:inline-flex;align-items:center;min-height:44px;min-width:44px}
+      #mobileMenuDrawer nav>*{display:flex;align-items:center;min-height:44px}
+    }
     html.vp-still #vp3dBgStage{display:none}
     html.vp-still .mandala-spin,html.vp-still .vp-3d-mandala-ring{animation:none!important}
     html.vp-still .vp-3d-surface,html.vp-still #hero3dCard{transform:none!important}
@@ -681,6 +714,13 @@
     html.vp-lg :is(section,footer,[id$=Modal],[id$=Drawer]) .text-sm{font-size:1rem;line-height:1.55rem}
     html.vp-lg :is(section,footer,[id$=Modal],[id$=Drawer]) .text-base{font-size:1.125rem}
   </style>
+  <!-- CROSS-DEVICE SYNC: paste your Firebase web config below (blank = data stays in this browser).
+       Enable Authentication > Email/Password, create Firestore, and publish these rules:
+       rules_version = '2';
+       service cloud.firestore { match /databases/{database}/documents {
+         match /patients/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; } } }
+  -->
+  <script>window.VP_FIREBASE = { apiKey: '', authDomain: '', projectId: '', appId: '' };</script>
 </head>
 <body id="top" class="antialiased selection:bg-forest selection:text-paper">
 
@@ -2612,6 +2652,7 @@
         } catch {
           // Ignore storage quota errors in private mode
         }
+        cloudPush();
       }
 
       // =====================================================================
@@ -3968,7 +4009,8 @@
         byId('vpIn').reset();
         up.reset();
         if (vpEditing && u) ['name:fullname', 'phone:phone', 'age:age', 'gender:gender'].forEach((pair) => { const [k, f] = pair.split(':'); up.elements[f].value = u[k]; });
-        up.elements.pin.placeholder = vpEditing ? 'New PIN (blank keeps current)' : 'Set a 4-digit PIN';
+        up.elements.pin.placeholder = cloudOn ? 'Password (8+ characters)' : vpEditing ? 'New PIN (blank keeps current)' : 'Set a 4-digit PIN';
+        up.elements.pin.hidden = up.elements.phone.readOnly = cloudOn && vpEditing;
         byId('vpUpBtn').textContent = vpEditing ? 'Save changes' : 'Create Account';
         if (v === 'me' && u) byId('vpDetails').innerHTML = [['Name', u.name], ['Mobile', '+91 ' + u.phone], ['Age', u.age], ['Gender', u.gender]]
           .map(([k, x]) => `<div><dt class="text-xs text-muted">${k}</dt><dd class="font-semibold text-ink break-words">${vpEsc(x)}</dd></div>`).join('');
@@ -3988,6 +4030,7 @@
         root.classList.toggle('vp-still', vpPrefs.motion === 'off');
         root.classList.toggle('vp-lg', vpPrefs.size === 'large');
         vpPut(VP_PREFS, vpPrefs);
+        cloudPush();
         if (vpPrefs.lang !== state.lang) byId('languageToggle').click();
         const spans = byId('languageToggle').querySelectorAll('span');
         spans[0]?.classList.toggle('font-bold', state.lang === 'hi');
@@ -4001,12 +4044,159 @@
         document.querySelector(`[data-consult-mode="${home ? 'Online Video Consultation' : 'In-Person (Indore Clinic)'}"]`)?.click();
       }
 
+      // CROSS-DEVICE SYNC (Firebase), active only when VP_FIREBASE is filled in
+      const cloudOn = !!window.VP_FIREBASE?.apiKey;
+      var cloudRef = null, cloudStop = null, cloudJson = '', cloudApplying = false, cloudMergeGuest = false, cloudReady = false, cloudBoot = null;
+      const cloudEmail = (phone) => `${phone}@patients.vedprabha.invalid`;
+      const cloudData = () => JSON.stringify({ profile: vpUser(), prefs: vpPrefs, cart: state.cart, wishlist: state.wishlist, bookings: state.bookings });
+      const cloudFail = () => showToast('Sync failed. Check your connection.');
+
+      function cloudPush() {
+        if (!cloudRef || !cloudReady || cloudApplying || !vpUser()) return;
+        const json = cloudData();
+        if (json === cloudJson) return;
+        cloudJson = json;
+        cloudRef.set({ json }).catch(cloudFail);
+      }
+
+      function cloudApply(json) {
+        const d = JSON.parse(json), merge = cloudMergeGuest, visit = vpPrefs.visit;
+        if (merge) {
+          const seen = new Set(d.bookings.map((b) => JSON.stringify(b)));
+          d.bookings.push(...state.bookings.filter((b) => !seen.has(JSON.stringify(b))));
+        }
+        cloudApplying = true;
+        vpUsers = { [d.profile.phone]: d.profile };
+        vpSession = d.profile.phone;
+        vpPut(VP_USERS, vpUsers);
+        vpPut(VP_SESSION, vpSession);
+        vpPrefs = { ...vpDefaults(), ...d.prefs };
+        Object.assign(state, { cart: d.cart, wishlist: d.wishlist, bookings: d.bookings });
+        saveState();
+        applyPrefs();
+        if (merge || visit !== vpPrefs.visit) applyVisit();
+        renderProducts();
+        renderCart();
+        renderSavedOrders();
+        renderAccount();
+        fillPatient(merge);
+        cloudApplying = false;
+        cloudMergeGuest = false;
+        if (merge) cloudPush();
+      }
+
+      function cloudInit() {
+        if (!cloudOn) return;
+        document.querySelectorAll('#authModal [name=pin]').forEach((i) => {
+          i.removeAttribute('maxlength');
+          i.removeAttribute('inputmode');
+          i.placeholder = 'Password (8+ characters)';
+          i.setAttribute('aria-label', 'Password');
+        });
+        const load = (n) => new Promise((ok, no) => {
+          const el = document.createElement('script');
+          el.src = `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`;
+          el.onload = ok;
+          el.onerror = no;
+          document.head.appendChild(el);
+        });
+        cloudBoot = load('app').then(() => Promise.all([load('auth'), load('firestore')])).then(() => {
+          firebase.initializeApp(window.VP_FIREBASE);
+          firebase.auth().onAuthStateChanged((user) => {
+            cloudStop?.();
+            cloudStop = cloudRef = null;
+            cloudReady = false;
+            if (!user) {
+              if (vpSession) { vpSession = null; vpPut(VP_SESSION, null); renderAccount(); }
+              return;
+            }
+            cloudRef = firebase.firestore().collection('patients').doc(user.uid);
+            cloudStop = cloudRef.onSnapshot((snap) => {
+              const json = snap.data()?.json;
+              cloudReady = true;
+              if (!json || snap.metadata.hasPendingWrites || json === cloudJson) return;
+              cloudJson = json;
+              cloudApply(json);
+            }, cloudFail);
+          });
+        });
+        cloudBoot.catch(cloudFail);
+      }
+
+      async function cloudRun(form, task) {
+        const btn = form.querySelector('[type=submit]'), err = form.querySelector('.vp-err');
+        btn.disabled = true;
+        err.textContent = '';
+        try {
+          await cloudBoot;
+          await task();
+        } catch (e) {
+          const code = e?.code || '';
+          err.textContent = /email-already/.test(code) ? 'This number already has an account. Sign in instead.'
+            : /credential|password|user-not-found/.test(code) ? 'Mobile number or password is incorrect.'
+            : /too-many/.test(code) ? 'Too many attempts. Try again later.'
+            : 'Couldn’t reach your account. Please try again.';
+        }
+        btn.disabled = false;
+      }
+
+      function cloudSignIn(form, phone, password) {
+        cloudRun(form, async () => {
+          cloudMergeGuest = true;
+          cloudJson = '';
+          await firebase.auth().signInWithEmailAndPassword(cloudEmail(phone), password);
+          closeModal('authModal');
+          showToast('Signed in');
+        });
+      }
+
+      function cloudSave(form, profile, password, old) {
+        cloudRun(form, async () => {
+          if (old) {
+            vpUsers[old] = profile;
+            vpPut(VP_USERS, vpUsers);
+            cloudPush();
+            return signedIn('Changes saved');
+          }
+          const { user } = await firebase.auth().createUserWithEmailAndPassword(cloudEmail(profile.phone), password);
+          vpUsers = { [profile.phone]: profile };
+          vpSession = profile.phone;
+          cloudJson = cloudData();
+          try {
+            await firebase.firestore().collection('patients').doc(user.uid).set({ json: cloudJson });
+          } catch (e) {
+            vpSession = null;
+            await user.delete();
+            throw e;
+          }
+          vpPut(VP_USERS, vpUsers);
+          vpPut(VP_SESSION, vpSession);
+          signedIn('Account created');
+        });
+      }
+
+      // Signing out removes this patient's data from the device; it stays in the cloud
+      function cloudLogout() {
+        cloudStop?.();
+        cloudStop = cloudRef = null;
+        cloudJson = '';
+        window.firebase?.apps.length && firebase.auth().signOut();
+        vpUsers = {};
+        vpPut(VP_USERS, vpUsers);
+        Object.assign(state, { cart: [], wishlist: [], bookings: [] });
+        saveState();
+        renderProducts();
+        renderCart();
+        renderSavedOrders();
+      }
+
       function initAccount() {
         byId('languageToggle').addEventListener('click', () => { vpPrefs.lang = state.lang; applyPrefs(); });
 
         byId('vpIn').addEventListener('submit', (e) => {
           e.preventDefault();
           const f = e.target.elements, phone = f.phone.value.trim();
+          if (cloudOn) return cloudSignIn(e.target, phone, f.pin.value);
           if (!vpUsers[phone] || vpUsers[phone].pin !== f.pin.value) {
             e.target.querySelector('.vp-err').textContent = 'That mobile number and PIN don’t match an account on this device.';
             return;
@@ -4024,8 +4214,10 @@
           if (!name) return fail('Enter your full name.');
           if (!/^\d{10}$/.test(phone)) return fail('Enter a 10-digit mobile number.');
           if (!(age >= 5 && age <= 110)) return fail('Enter an age from 5 to 110.');
-          if (!/^\d{4}$/.test(pin) && !(old && !pin)) return fail('The PIN must be exactly 4 digits.');
-          if (vpUsers[phone] && phone !== old) return fail('This number already has an account. Sign in instead.');
+          if (cloudOn && !old && pin.length < 8) return fail('Use a password of at least 8 characters.');
+          if (!cloudOn && !/^\d{4}$/.test(pin) && !(old && !pin)) return fail('The PIN must be exactly 4 digits.');
+          if (!cloudOn && vpUsers[phone] && phone !== old) return fail('This number already has an account. Sign in instead.');
+          if (cloudOn) return cloudSave(e.target, { name, phone, age, gender }, pin, old);
           const next = { ...vpUsers };
           const record = { name, phone, age, gender, pin: pin || vpUsers[old].pin };
           if (old) delete next[old];
@@ -4056,6 +4248,7 @@
             closeModal('authModal');
             byId('openOrdersBtn').click();
           } else if (d.vact === 'logout') {
+            if (cloudOn) cloudLogout();
             vpSession = null;
             vpPut(VP_SESSION, null);
             ['coName', 'coPhone', 'coAge', 'consultName'].forEach((id) => (byId(id).value = ''));
@@ -4096,6 +4289,7 @@
         applyPrefs();
         applyVisit();
         fillPatient(true);
+        cloudInit();
       }
 
       function initApp() {
