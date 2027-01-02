@@ -1158,6 +1158,205 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
 
 </style>
 
+
+<style id="vp-responsive-universal">
+  /* Responsive system: 320px+ phones, tablets and wide desktops. */
+  :root {
+    --vp-responsive-gutter: clamp(.75rem, 3.2vw, 2rem);
+    --vp-responsive-content: 1400px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden !important;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    width: 100%;
+    min-width: 320px;
+    max-width: 100%;
+    margin-inline: auto;
+    overflow-x: hidden !important;
+    overflow-wrap: anywhere;
+  }
+  img, video, iframe, embed, object, canvas, svg {
+    max-width: 100%;
+  }
+  img, video { height: auto; }
+  iframe { display: block; width: 100%; border: 0; }
+  :where(main, section, article, aside, footer, header, form, fieldset, .grid, .flex) { min-width: 0; }
+  .max-w-7xl { max-width: min(100%, 1400px); }
+  .max-w-6xl { max-width: min(100%, 1152px); }
+  .max-w-5xl { max-width: min(100%, 1024px); }
+  .max-w-4xl { max-width: min(100%, 896px); }
+  .max-w-3xl { max-width: min(100%, 768px); }
+  :where(h1, h2, h3) { max-width: 100%; overflow-wrap: break-word; }
+  h1:not(.vp-reference-heading) { font-size: clamp(1.9rem, 4.8vw, 3.6rem); }
+  h2 { font-size: clamp(1.45rem, 3.2vw, 2.35rem); }
+  p, li, dd, dt, label, button, a { overflow-wrap: anywhere; }
+  input, select, textarea, button { max-width: 100%; }
+  input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    width: 100%;
+    min-width: 0;
+    font-size: 16px;
+  }
+  table { width: 100%; max-width: 100%; border-collapse: collapse; }
+  :where(.overflow-x-auto, [role="region"][aria-label*="table" i]) {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .vp-map-frame { width: 100%; max-width: 100%; aspect-ratio: 16 / 10; height: auto; min-height: 260px; }
+  .vp-box { width: min(28rem, calc(100vw - 1.5rem)); max-width: calc(100vw - 1.5rem); }
+  #mobileMenuDrawer aside {
+    width: min(22rem, calc(100vw - 1rem));
+    max-width: calc(100vw - 1rem);
+    padding: clamp(1rem, 4vw, 1.5rem);
+  }
+  #mobileMenuDrawer nav a, #mobileMenuDrawer nav button { min-height: 44px; }
+  .vp-mobile-nav-link { min-height: 52px; }
+  #vpAdvancedBookingForm, #vpAdvancedBookingForm * { min-width: 0; }
+  #vpAdvancedBookingForm input, #vpAdvancedBookingForm select, #vpAdvancedBookingForm textarea { max-width: 100%; }
+
+  /* Touch controls: 44px minimum for comfortable taps, with no forced zoom lock. */
+  @media (pointer: coarse) {
+    button, [role="button"], input:not([type="checkbox"]):not([type="radio"]), select, textarea,
+    summary, #siteHeader a, #siteHeader button, #mobileMenuDrawer a,
+    #mobileMenuDrawer button, .vp-mobile-nav a, .vp-mobile-nav button,
+    footer a, .vp-map-underbar a, .vp-map-underbar button,
+    .vp-guide-card summary, .vp-journal-card summary, .vp-faq-card summary {
+      min-height: 44px;
+    }
+    button, [role="button"] { min-width: 44px; }
+    #siteHeader a, #mobileMenuDrawer a, #mobileMenuDrawer button,
+    footer a, .vp-map-underbar a { display: inline-flex; align-items: center; }
+    button, a, input, select, textarea { touch-action: manipulation; }
+  }
+
+  /* MOBILE: 0–639px */
+  @media (max-width: 639.98px) {
+    body { padding-bottom: calc(4.65rem + env(safe-area-inset-bottom)) !important; }
+    #siteHeader {
+      top: 6px !important;
+      width: calc(100% - 16px) !important;
+      margin: 6px auto 8px !important;
+      border-radius: 18px !important;
+    }
+    #siteHeader .header-inner {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      justify-content: space-between !important;
+      gap: .35rem !important;
+      min-height: 56px !important;
+      padding: .25rem .5rem !important;
+    }
+    #siteHeader .header-inner > a { min-width: 0; flex: 1 1 auto; gap: .45rem; }
+    #siteHeader .header-inner > a .font-editorial { font-size: clamp(.9rem, 4vw, 1.05rem) !important; }
+    #siteHeader .header-inner > a .font-hindi { display: none !important; }
+    #siteHeader nav { display: none !important; }
+    #openMobileMenuBtn { display: inline-flex !important; flex: 0 0 44px; align-items: center; justify-content: center; }
+    #siteHeader .header-inner > div:last-child { flex: 0 0 auto; gap: .25rem !important; }
+    #openWishlistBtn, #openOrdersBtn, #openCartBtn, #siteHeader .vp-settings-btn, #siteHeader .vp-login-btn { display: none !important; }
+    #openCmdSearchBtn { min-width: 40px; width: 40px; height: 44px; justify-content: center; padding: .5rem !important; }
+    #openCmdSearchBtn span, #openCmdSearchBtn kbd { display: none !important; }
+    #languageToggle { min-width: 62px; min-height: 44px; padding-inline: .55rem !important; }
+    .vp-reference-hero { padding: 4px 8px 16px !important; }
+    .vp-reference-hero > .max-w-7xl {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      width: 100% !important;
+      padding: clamp(1.05rem, 4.5vw, 1.5rem) !important;
+      border-radius: 20px !important;
+      gap: 1.35rem !important;
+    }
+    .vp-reference-hero .lg\:col-span-7,
+    .vp-reference-hero .lg\:col-span-5 { grid-column: auto !important; min-width: 0; }
+    .vp-reference-heading { font-size: clamp(3.05rem, 15vw, 5.7rem) !important; line-height: .9 !important; letter-spacing: -.07em !important; }
+    .vp-hero-subword { font-size: clamp(.95rem, 4.4vw, 1.25rem) !important; line-height: 1.18 !important; }
+    .vp-reference-hero .lg\:col-span-7 > p { font-size: .94rem !important; line-height: 1.65 !important; }
+    .vp-reference-hero .lg\:col-span-7 > .flex { align-items: stretch; }
+    .vp-reference-hero .lg\:col-span-7 > .flex a { min-height: 46px; justify-content: center; text-align: center; flex: 1 1 100%; }
+    .vp-reference-hero .lg\:col-span-7 > .grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: .65rem !important; }
+    #hero3dCard { width: 100%; min-width: 0; padding: .65rem !important; border-radius: 18px !important; }
+    .vp-hero-art-panel { width: 100%; min-height: 0 !important; aspect-ratio: 1.14 / 1 !important; border-radius: 14px !important; }
+    .vp-art-stamp { right: 7px; bottom: 7px; max-width: calc(100% - 14px); padding: .4rem .5rem; }
+    .vp-map-frame { min-height: 250px; aspect-ratio: 4 / 3; }
+    .vp-map-underbar { align-items: stretch !important; flex-direction: column !important; }
+    .vp-map-underbar a, .vp-map-underbar button { width: 100%; justify-content: center; text-align: center; }
+    .vp-location-panel, .vp-map-panel { border-radius: 18px !important; }
+    .vp-guide-card, .vp-journal-card, .vp-faq-card { padding: .95rem !important; }
+    #mobileMenuDrawer aside { height: 100dvh; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+    .vp-mobile-nav { grid-template-columns: repeat(6, minmax(0,1fr)) !important; }
+    .vp-mobile-nav-link { min-width: 0 !important; padding-inline: 0 !important; font-size: clamp(9px, 2.7vw, 10px) !important; }
+    .grid[class~="grid-cols-3"], .grid[class~="grid-cols-4"], .grid[class~="grid-cols-5"],
+    .grid[class~="grid-cols-6"], .grid[class~="grid-cols-12"] {
+      grid-template-columns: minmax(0,1fr) !important;
+    }
+    #vpAdvancedBookingForm { padding: 1rem !important; }
+    #vpAdvancedBookingForm .grid[class~="grid-cols-2"],
+    #vpUp .grid[class~="grid-cols-2"], #vpMe dl.grid { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+    :is(#cartDrawer, #quickViewModal, #checkoutModal, #ordersModal, #cmdSearchModal,
+        #contactModal, #authModal, #settingsModal, #mobileMenuDrawer) { max-width: 100vw; }
+    .vp-box { left: .75rem !important; right: .75rem !important; width: auto !important; max-width: none !important; max-height: calc(100dvh - 1.5rem) !important; padding: 1rem !important; }
+  }
+
+  /* TABLET: 640–1024px */
+  @media (min-width: 640px) and (max-width: 1024.98px) {
+    #siteHeader { top: 8px !important; width: calc(100% - 24px) !important; margin: 8px auto 10px !important; border-radius: 20px !important; }
+    #siteHeader .header-inner {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      gap: .55rem !important;
+      min-height: 64px !important;
+      padding: .35rem .75rem !important;
+    }
+    #siteHeader .header-inner > a { min-width: 0; flex: 1 1 auto; }
+    #siteHeader .header-inner > a .font-hindi { display: none !important; }
+    #siteHeader nav { display: none !important; }
+    #openMobileMenuBtn { display: inline-flex !important; align-items: center; justify-content: center; }
+    #siteHeader .header-inner > div:last-child { flex: 0 0 auto; gap: .4rem !important; }
+    #openWishlistBtn, #openOrdersBtn, #siteHeader .vp-settings-btn, #siteHeader .vp-login-btn { display: none !important; }
+    #openCartBtn { display: inline-flex !important; }
+    #siteHeader .header-inner > a .font-editorial { font-size: clamp(1rem, 2.2vw, 1.25rem); }
+    .vp-reference-hero > .max-w-7xl { width: 100% !important; padding: clamp(1.4rem, 3.5vw, 2.5rem) !important; gap: clamp(1rem, 2.6vw, 2rem) !important; }
+    .vp-reference-heading { font-size: clamp(3.8rem, 8.8vw, 6.5rem) !important; }
+    .vp-hero-art-panel { min-height: 0; aspect-ratio: 1.1 / 1; }
+    .vp-map-frame { min-height: 300px; aspect-ratio: 16 / 10; }
+    .grid[class~="grid-cols-3"], .grid[class~="grid-cols-4"], .grid[class~="grid-cols-5"],
+    .grid[class~="grid-cols-6"], .grid[class~="grid-cols-12"],
+    .grid[class~="md:grid-cols-3"], .grid[class~="md:grid-cols-4"],
+    .grid[class~="lg:grid-cols-3"], .grid[class~="lg:grid-cols-4"],
+    .grid[class~="xl:grid-cols-3"], .grid[class~="xl:grid-cols-4"] {
+      grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    }
+    #mobileMenuDrawer aside { width: min(24rem, calc(100vw - 2rem)); max-width: calc(100vw - 2rem); }
+    .vp-box { max-height: calc(100dvh - 2rem); }
+  }
+
+  /* DESKTOP: 1025px and wider */
+  @media (min-width: 1025px) {
+    #siteHeader .header-inner { flex-wrap: wrap !important; height: auto !important; row-gap: 0 !important; padding-top: .45rem !important; padding-bottom: .45rem !important; }
+    #siteHeader nav { display: flex !important; order: 3; width: 100%; justify-content: center; }
+    #openMobileMenuBtn { display: none !important; }
+    #openWishlistBtn, #openOrdersBtn, #openCartBtn, #siteHeader .vp-settings-btn, #siteHeader .vp-login-btn { display: inline-flex; }
+  }
+  @media (min-width: 1280px) {
+    #siteHeader .header-inner {
+      display: grid !important;
+      grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important;
+      flex-wrap: initial !important;
+    }
+    #siteHeader .header-inner > nav { width: auto !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+
 </head>
 <body id="top" class="antialiased selection:bg-forest selection:text-paper">
   <a class="vp-skip-link" href="#heroMainTagline">Skip to main content</a>
@@ -2537,7 +2736,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
     <div data-vclose class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
     <div class="vp-box bg-paper border border-[#D4AF37]/60 rounded-3xl shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between"><h3 id="vpAuthTitle" class="font-editorial text-2xl font-medium text-ink"></h3><button type="button" data-vclose class="px-3 py-1.5 rounded-full border border-sand text-sm" aria-label="Close">✕</button></div>
-      <p class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">This profile is stored in this browser unless the site owner connects Firebase. It is not a secure medical portal; do not store sensitive health information here. Appointment requests still require confirmation from the clinic.</p>
+      <p id="vpCloudSyncNotice" class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">Cross-device cloud sync is not enabled on this site yet. This profile and saved preferences stay in this browser. This is not a secure medical portal; do not store sensitive health information here. Appointment requests still require clinic confirmation.</p>
       <div id="vpTabs"><div class="vp-seg text-xs"><button type="button" data-vtab="in">Sign In</button><button type="button" data-vtab="up">Create Account</button></div></div>
       <form id="vpIn" novalidate class="space-y-3"><input name="phone" class="vp-in text-sm" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number"><input name="pin" class="vp-in text-sm" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" aria-label="4-digit PIN"><p class="vp-err text-xs text-red-600 font-medium" role="alert"></p><button type="submit" class="btn-shine btn-phosphor-cta w-full py-3 rounded-full text-sm font-semibold transition">Sign In</button><button type="button" data-vclose class="vp-alt text-xs">Continue as Guest</button></form>
       <form id="vpUp" novalidate class="space-y-3"><input name="fullname" class="vp-in text-sm" placeholder="Full name" aria-label="Full name"><input name="phone" class="vp-in text-sm" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number">
@@ -4702,6 +4901,10 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
 
       // CROSS-DEVICE SYNC (Firebase), active only when VP_FIREBASE is filled in
       const cloudOn = !!window.VP_FIREBASE?.apiKey;
+      const cloudNotice = document.getElementById('vpCloudSyncNotice');
+      if (cloudNotice) cloudNotice.textContent = cloudOn
+        ? 'Cloud account sync is configured. When you sign in, supported profile and preference data can sync across devices. Do not store sensitive medical information here.'
+        : 'Cross-device cloud sync is not enabled on this site yet. This profile and saved preferences stay in this browser. This is not a secure medical portal; do not store sensitive health information here. Appointment requests still require clinic confirmation.';
       var cloudRef = null, cloudStop = null, cloudJson = '', cloudApplying = false, cloudMergeGuest = false, cloudReady = false, cloudBoot = null;
       const cloudEmail = (phone) => `${phone}@patients.vedprabha.invalid`;
       const cloudData = () => JSON.stringify({ profile: vpUser(), prefs: vpPrefs, cart: state.cart, wishlist: state.wishlist, bookings: state.bookings });
@@ -5378,16 +5581,6 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
 
 
 
