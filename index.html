@@ -104,7 +104,7 @@
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #34D399, #F4D59B, #D4AF37);
-      animation: vpPreloaderProgress 1.95s cubic-bezier(.22,.8,.36,1) forwards;
+      animation: vpPreloaderProgress .62s cubic-bezier(.22,.8,.36,1) forwards;
     }
     @keyframes vpShimmerPulse {
       0%, 100% { transform: scale(1); filter: drop-shadow(0 6px 18px rgba(212,175,55,0.28)); }
@@ -727,9 +727,16 @@
 .btn-phosphor-cta::after{opacity:.6;animation-duration:3.2s}
 @keyframes vpBloom{from{opacity:0;scale:.25;rotate:-35deg}}
 @keyframes vpWave{from{background-position:130% 0}to{background-position:-60% 0}}
-#vpPreloader{clip-path:inset(0);transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform .9s,opacity .9s,visibility 0s .9s!important}
-#vpPreloader.is-done{clip-path:inset(0 0 100% 0);transform:scale(1.1)!important;opacity:.5!important}
-#vpPreloader>.relative{transition:.4s}#vpPreloader.is-done>.relative{opacity:0;translate:0 -40px}
+/* Fast, clean intro: keep the loading layer short and never leave a translucent overlay behind. */
+#vpPreloader{clip-path:none!important;transition:opacity .42s ease,transform .42s ease,visibility 0s linear .42s!important}
+#vpPreloader.is-done{clip-path:none!important;transform:translateY(-6px) scale(1.01)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#vpPreloader>.relative{transition:opacity .22s ease,translate .22s ease}
+#vpPreloader.is-done>.relative{opacity:0;translate:0 -10px}
+/* Headline text stays crisp and visible; no blur, delayed opacity or animated underline. */
+.tagline-phosphor{animation:none!important;background-position:50% 50%!important}
+.tagline-phosphor::after{animation:none!important;transform:scaleX(1)!important}
+.tagline-word{animation:none!important;filter:none!important;opacity:1!important}
+.tagline-word::after{animation:none!important;transform:scaleX(1)!important}
 .vp-3d-surface{transition:transform .5s cubic-bezier(.2,1.5,.4,1),box-shadow .3s!important}
 .vp-3d-surface:hover{transition:transform .12s ease-out,box-shadow .3s!important}
 .vp-3d-surface::after{background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(255,236,170,.38),rgba(16,185,129,.08) 40%,transparent 65%)!important}
@@ -4393,7 +4400,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
 
         const preloader = document.getElementById('vpPreloader');
         if (preloader) {
-          setTimeout(() => preloader.classList.add('is-done'), 2000);
+          setTimeout(() => preloader.classList.add('is-done'), 650);
         }
       }
 
@@ -4406,95 +4413,87 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
   </script>
 <script id="vp-motion-js">
 document.addEventListener('DOMContentLoaded', () => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const byId = (id) => document.getElementById(id);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const still = () => document.documentElement.classList.contains('vp-still');
   const fine = matchMedia('(pointer: fine)').matches;
   const ease = 'cubic-bezier(.2,.8,.2,1)';
-  const enter = (el, delay = 0, y = 30, duration = 800) => !still() && el.animate(
-    [{ opacity: 0, translate: `0 ${y}px`, filter: fine ? 'blur(8px)' : 'none' }, { opacity: 1, translate: '0 0', filter: 'none' }],
-    { duration, delay, easing: ease, fill: 'backwards' });
 
-  // Hero: badge, headline words, text, buttons, stats
+  // Show final statistic values immediately. This avoids rapidly changing text
+  // while the page is first opening.
+  $$('.count-up[data-target]').forEach((el) => {
+    const value = Number(el.dataset.target);
+    el.textContent = (Number.isFinite(value) ? value : 0).toLocaleString('en-IN') + (el.dataset.suffix || '');
+  });
+
+  if (reduceMotion || still()) return;
+
+  // Motion-only entrance: the text remains fully opaque and sharp at all times.
+  const enter = (el, delay = 0, distance = 10, duration = 440) => {
+    if (!el || el.dataset.vpMotionPlayed === '1') return;
+    el.dataset.vpMotionPlayed = '1';
+    el.animate(
+      [{ translate: `0 ${distance}px` }, { translate: '0 0' }],
+      { duration, delay, easing: ease, fill: 'none' }
+    );
+  };
+
+  // Keep the hero as one composed element instead of revealing individual words.
   const hero = document.querySelector('section[class*="E4F4EA"]');
-  const title = byId('heroMainTagline');
-  if (!still()) {
-    let t = 2100;
-    [...(hero?.querySelector('.relative.z-10 > div')?.children || [])].forEach((el) => {
-      if (el === title) {
-        [...title.childNodes].forEach((node) => {
-          const parts = node.nodeType === 3 ? node.textContent.split(/(\s+)/) : [node];
-          node.replaceWith(...parts.map((part) => {
-            if (typeof part === 'string' && !part.trim()) return part;
-            const w = document.createElement('span');
-            w.style.display = 'inline-block';
-            w.append(part);
-            enter(w, (t += 80), 36);
-            return w;
-          }));
-        });
-      } else if (el.classList.contains('grid')) [...el.children].forEach((c) => enter(c, (t += 90)));
-      else enter(el, (t += 130));
-    });
-    const card = byId('hero3dCard');
-    if (card) enter(card, 2300, 60, 1100);
+  const heroContent = hero?.querySelector('.relative.z-10 > div');
+  const heroCard = byId('hero3dCard');
+  enter(heroContent, 35, 8, 460);
+  enter(heroCard, 90, 10, 480);
 
-    // Scroll reveals with card-by-card stagger
-    const items = $$('[data-reveal], section .vp-card, section article, section table, footer > div').filter((el) => !hero?.contains(el));
-    const seen = new IntersectionObserver((list) => {
-      let i = 0;
-      list.forEach(({ isIntersecting, target }) => {
+  // Reveal only the outermost marked blocks. No elements are hidden while
+  // waiting for an observer, and nested blocks do not animate on top of each other.
+  const revealItems = $$('[data-reveal]').filter((el) =>
+    !hero?.contains(el) && !el.parentElement?.closest('[data-reveal]')
+  );
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ isIntersecting, target }) => {
         if (!isIntersecting) return;
-        seen.unobserve(target);
-        target.setAttribute('data-reveal', '');
-        target.style.opacity = '';
-        const d = target.dataset.revealDelay;
-        enter(target, d ? d * 110 : (i++ % 6) * 90, 40);
+        observer.unobserve(target);
+        enter(target, 0, 8, 420);
       });
-    }, { rootMargin: '0px 0px -6% 0px' });
-    items.forEach((el) => (el.style.opacity = '0'));
-    setTimeout(() => items.forEach((el) => seen.observe(el)), 2000);
-
-    // Stat counters
-    const count = new IntersectionObserver((list) => list.forEach(({ isIntersecting, target }) => {
-      if (!isIntersecting) return;
-      count.unobserve(target);
-      const end = Number(target.dataset.target), suffix = target.dataset.suffix || '', start = performance.now();
-      const step = (now) => {
-        const k = Math.max(0, Math.min(1, (now - start) / 1700));
-        target.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-IN') + suffix;
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }), { threshold: .6 });
-    $$('.count-up[data-target]').forEach((el) => {
-      el.textContent = '0' + (el.dataset.suffix || '');
-      setTimeout(() => count.observe(el), 2200);
-    });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.04 });
+    revealItems.forEach((el) => observer.observe(el));
   }
 
-  // Parallax: hero layers follow the mouse, background follows the scroll
+  // Gentle parallax is limited to desktop pointers and never changes text opacity.
   let queued = false;
-  if (fine) hero?.addEventListener('mousemove', (e) => {
+  if (fine && hero) hero.addEventListener('mousemove', (e) => {
     if (queued || still()) return;
     queued = true;
     requestAnimationFrame(() => {
       queued = false;
-      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      [['.vp-mote', 60], ['svg.mandala-spin', -36], ['.layer-z-front', 14], ['.layer-z-mid', 7], ['.hero-3d-stage', -10]]
-        .forEach(([q, k]) => $$(q, hero).forEach((n) => (n.style.translate = `${x * k}px ${y * k}px`)));
+      const x = e.clientX / innerWidth - .5;
+      const y = e.clientY / innerHeight - .5;
+      [['.vp-mote', 30], ['svg.mandala-spin', -18], ['.layer-z-front', 7], ['.layer-z-mid', 4], ['.hero-3d-stage', -5]]
+        .forEach(([q, k]) => $$(q, hero).forEach((n) => {
+          n.style.translate = `${x * k}px ${y * k}px`;
+        }));
     });
-  });
-  const stage = byId('vp3dBgStage'), plane = byId('vp3dMandalaPlane');
-  addEventListener('scroll', () => requestAnimationFrame(() => {
-    if (still()) return;
-    const y = Math.min(scrollY * .05, 220);
-    if (plane) plane.style.translate = `0 ${-y}px`;
-    stage?.style.setProperty('--vp-sy', `${y * .6}px`);
-  }), { passive: true });
+  }, { passive: true });
 
-  // Magnetic buttons
+  const stage = byId('vp3dBgStage');
+  const plane = byId('vp3dMandalaPlane');
+  let scrollQueued = false;
+  addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => {
+      scrollQueued = false;
+      if (still()) return;
+      const y = Math.min(scrollY * .025, 120);
+      if (plane) plane.style.translate = `0 ${-y}px`;
+      stage?.style.setProperty('--vp-sy', `${y * .35}px`);
+    });
+  }, { passive: true });
+
+  // Subtle magnetic movement; reset cleanly when the pointer leaves a button.
   let pulled = null;
   if (fine) document.addEventListener('mousemove', (e) => {
     const b = still() ? null : e.target.closest?.('.btn-shine:not(.tilt-card)');
@@ -4503,15 +4502,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!b) return;
     const r = b.getBoundingClientRect();
     b.classList.add('vp-mag');
-    b.style.translate = `${(e.clientX - r.left - r.width / 2) * .1}px ${(e.clientY - r.top - r.height / 2) * .22}px`;
+    b.style.translate = `${(e.clientX - r.left - r.width / 2) * .06}px ${(e.clientY - r.top - r.height / 2) * .12}px`;
   }, { passive: true });
 
-  // Ripple on click, drawn over the button so its own layout is untouched
+  // Lightweight click ripple that does not affect layout.
   document.addEventListener('pointerdown', (e) => {
     const b = e.target.closest('button, .btn-shine, a[class*="rounded-full"]');
     if (!b || still()) return;
-    const r = b.getBoundingClientRect(), d = Math.hypot(r.width, r.height) * 2;
-    const wrap = document.createElement('i'), dot = document.createElement('b');
+    const r = b.getBoundingClientRect();
+    const d = Math.hypot(r.width, r.height) * 1.7;
+    const wrap = document.createElement('i');
+    const dot = document.createElement('b');
     wrap.className = 'vp-rip';
     wrap.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(b).borderRadius}`;
     dot.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
@@ -4520,31 +4521,32 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => wrap.remove(), 650);
   });
 
-  // Bounce the plan buttons when a therapy is added (capture, before re-render)
-  document.addEventListener('click', (e) => {
-    if (e.target.closest('.add-to-cart-btn') && !still()) ['openCartBtn', 'mobileBarBagBtn'].forEach((id) => byId(id)?.animate(
-      [{ scale: 1 }, { scale: 1.28 }, { scale: .9 }, { scale: 1.1 }, { scale: 1 }], { duration: 650, easing: 'ease-out' }));
-  }, true);
+  // Smoothly introduce newly rendered finder results without hiding existing content.
+  const watch = (el, run) => {
+    if (!el || !('MutationObserver' in window)) return;
+    new MutationObserver(() => { if (!still()) run(el); })
+      .observe(el, { childList: true, subtree: el.id === 'finderResultCard' });
+  };
+  watch(byId('finderResultCard'), (el) => enter(el, 0, 6, 360));
+  const cardList = document.querySelector('[data-card-id]')?.parentElement;
+  watch(cardList, (el) => [...el.children].forEach((child, i) => enter(child, i * 35, 7, 380)));
 
-  // Cross-fade finder results and re-rendered therapy cards
-  const watch = (el, run) => el && new MutationObserver(() => !still() && run(el)).observe(el, { childList: true, subtree: el.id === 'finderResultCard' });
-  watch(byId('finderResultCard'), (el) => enter(el, 0, 12, 420));
-  watch(document.querySelector('[data-card-id]')?.parentElement, (el) => [...el.children].forEach((c, i) => enter(c, i * 70, 24, 500)));
-
-  // FAQ height animation
+  // FAQ panels use a short, restrained height transition.
   $$('details.vp-faq').forEach((d) => {
     const head = d.querySelector('summary');
+    if (!head) return;
     head.addEventListener('click', (e) => {
       if (still()) return;
       e.preventDefault();
       if (d.dataset.busy) return;
       d.dataset.busy = '1';
-      const opening = !d.open, from = d.offsetHeight, css = getComputedStyle(d);
+      const opening = !d.open;
+      const from = d.offsetHeight;
+      const css = getComputedStyle(d);
       if (opening) d.open = true;
       const to = opening ? d.offsetHeight : head.offsetHeight + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) + 2;
       d.style.overflow = 'hidden';
-      [...d.children].slice(1).forEach((c) => c.animate({ opacity: opening ? [0, 1] : [1, 0] }, 320));
-      d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 320, easing: ease }).onfinish = () => {
+      d.animate({ height: [`${from}px`, `${to}px`] }, { duration: 260, easing: ease }).onfinish = () => {
         d.open = opening;
         d.style.overflow = '';
         delete d.dataset.busy;
