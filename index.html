@@ -1357,6 +1357,167 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
   }
 </style>
 
+
+<style id="vp-header-layout-fixes">
+  /* Header controls: keep each label on one line and prevent flex compression. */
+  #siteHeader, #siteHeader * { box-sizing: border-box; }
+  #siteHeader .vp-header-brand,
+  #siteHeader .vp-header-brand *,
+  #siteHeader .vp-primary-nav a,
+  #siteHeader .vp-primary-nav button,
+  #siteHeader .header-actions > button,
+  #siteHeader .vp-header-search,
+  #siteHeader .vp-header-search button,
+  #siteHeader .vp-header-search input {
+    flex-shrink: 0;
+    white-space: nowrap !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+  }
+  #siteHeader .vp-header-brand { min-width: max-content; text-decoration: none; }
+  #siteHeader .vp-brand-wordmark { display: block; white-space: nowrap !important; }
+  #siteHeader .vp-brand-tagline { white-space: nowrap !important; }
+  #siteHeader .header-actions { min-width: max-content; flex: 0 0 auto; justify-content: flex-end; }
+  #siteHeader .header-actions > button { max-width: none !important; min-width: 40px; min-height: 44px; }
+  #siteHeader #openWishlistBtn,
+  #siteHeader #openOrdersBtn,
+  #siteHeader #languageToggle,
+  #siteHeader .vp-login-btn,
+  #siteHeader #openCartBtn { white-space: nowrap !important; flex: 0 0 auto !important; }
+  #siteHeader #openOrdersBtn { gap: .35rem; padding-inline: .55rem; font-size: 11px; }
+  #siteHeader #openOrdersBtn > span:first-child { white-space: nowrap !important; }
+  #siteHeader #openCartBtn { gap: .35rem; padding-inline: .7rem; }
+  #siteHeader #openCartBtn > span { white-space: nowrap !important; }
+  #siteHeader #openMobileMenuBtn { width: 44px; min-width: 44px; height: 44px; flex: 0 0 44px; align-items: center; justify-content: center; }
+
+  /* Search stays a compact icon in the bar; the input opens as an anchored popover. */
+  #siteHeader .vp-header-search { position: relative; display: inline-flex; align-items: center; }
+  #siteHeader .vp-search-label, #siteHeader #openCmdSearchBtn kbd { display: none !important; }
+  #siteHeader #openCmdSearchBtn { min-width: 42px; min-height: 44px; justify-content: center; padding: .55rem .7rem; }
+  #siteHeader .vp-header-search-popover[hidden] { display: none !important; }
+  #siteHeader .vp-header-search-popover:not([hidden]) {
+    position: absolute; z-index: 90; top: calc(100% + 10px); right: 0;
+    display: flex; align-items: center; gap: .4rem;
+    width: min(300px, calc(100vw - 2rem)); padding: .45rem .5rem .45rem .8rem;
+    border: 1px solid #D9E1D4; border-radius: 999px; background: #FBFAF1;
+    box-shadow: 0 14px 36px rgba(20,45,28,.16);
+  }
+  #siteHeader .vp-header-search-popover input {
+    width: 100%; min-width: 0; height: 40px; border: 0; outline: 0;
+    background: transparent; color: #173C29; font: 500 14px/1.2 Inter,system-ui,sans-serif;
+  }
+  #siteHeader .vp-header-search-popover input::placeholder { color: #788477; }
+  #siteHeader .vp-header-search-popover button {
+    width: 36px; min-width: 36px; height: 36px; min-height: 36px; padding: 0;
+    border: 0; border-radius: 50%; background: #E8EEE4; color: #173C29;
+  }
+
+  /* Drawer secondary controls are easy to find and have comfortable tap targets. */
+  .vp-drawer-actions { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #E5DDCE; }
+  .vp-drawer-actions-title { margin: 0 0 .65rem; color: #788477; font: 700 .68rem/1.3 Inter,system-ui,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .vp-drawer-action-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+  .vp-drawer-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    min-width: 0; min-height: 46px; padding: .55rem .6rem;
+    border: 1px solid #D9E1D4; border-radius: 999px; background: #FBFAF1; color: #174A32;
+    font: 650 .75rem/1.2 Inter,system-ui,sans-serif; white-space: nowrap; overflow-wrap: normal;
+  }
+  .vp-drawer-action-primary { background: #174A32; border-color: #174A32; color: #FBFAF1; }
+
+  /* Desktop: fixed three-zone header, with no wrapping or collisions. */
+  @media (min-width: 1280px) {
+    #siteHeader .header-inner {
+      display: grid !important;
+      width: 100% !important;
+      max-width: 1400px !important;
+      grid-template-columns: max-content minmax(0,1fr) max-content !important;
+      align-items: center !important; justify-content: space-between !important;
+      column-gap: 16px !important; row-gap: 0 !important;
+      flex-wrap: nowrap !important; height: auto !important;
+      min-height: 72px; padding: .45rem .5rem !important;
+    }
+    #siteHeader .header-inner > .vp-header-brand { grid-column: 1; grid-row: 1; min-width: max-content; }
+    #siteHeader .header-inner > .vp-primary-nav {
+      grid-column: 2; grid-row: 1; display: flex !important;
+      align-items: center !important; justify-content: center !important;
+      flex-wrap: nowrap !important; width: auto !important; min-width: 0;
+      gap: 16px !important; order: initial !important;
+      overflow: visible; white-space: nowrap;
+    }
+    #siteHeader .vp-primary-nav > a,
+    #siteHeader .vp-primary-nav > button {
+      display: inline-flex; align-items: center; min-width: max-content;
+      min-height: 44px; padding: 0; flex: 0 0 auto;
+      font-size: clamp(10px, .78vw, 11.5px); line-height: 1.1;
+      white-space: nowrap !important; overflow-wrap: normal !important;
+    }
+    #siteHeader .header-actions { grid-column: 3; grid-row: 1; gap: 3px !important; }
+    #siteHeader .header-actions > button { min-height: 42px; }
+    #siteHeader #openWishlistBtn { padding-inline: .55rem; }
+    #siteHeader #openOrdersBtn { padding-inline: .5rem; }
+    #siteHeader #languageToggle { padding-inline: .6rem; }
+    #siteHeader .vp-login-btn { padding-inline: .65rem; }
+    #siteHeader #openCartBtn { padding-inline: .65rem; }
+    #siteHeader #openMobileMenuBtn { display: none !important; }
+    #siteHeader .vp-brand-tagline { display: block !important; }
+  }
+
+  /* All screens below 1280px: simplified bar + drawer. */
+  @media (max-width: 1279.98px) {
+    #siteHeader .header-inner {
+      display: flex !important; flex-wrap: nowrap !important;
+      align-items: center !important; justify-content: space-between !important;
+      gap: .6rem !important; width: 100%; height: auto !important;
+      min-height: 60px; padding: .35rem .75rem !important;
+    }
+    #siteHeader .header-inner > .vp-header-brand { flex: 0 0 auto !important; min-width: max-content; }
+    #siteHeader .vp-brand-tagline { display: none !important; }
+    #siteHeader .vp-primary-nav, #siteHeader nav[aria-label="Primary Navigation"] { display: none !important; }
+    #siteHeader .header-actions { flex: 0 0 auto !important; margin-left: auto; gap: .35rem !important; }
+    #siteHeader #languageToggle,
+    #siteHeader #openWishlistBtn,
+    #siteHeader #openOrdersBtn,
+    #siteHeader .vp-settings-btn { display: none !important; }
+    #siteHeader .vp-login-btn { display: inline-flex !important; align-items: center; justify-content: center; min-width: 48px; padding: .55rem .7rem !important; }
+    #siteHeader #openCartBtn { display: inline-flex !important; align-items: center; justify-content: center; min-width: 58px; padding: .55rem .7rem !important; }
+    #siteHeader #openCmdSearchBtn { width: 42px; min-width: 42px; padding: .5rem !important; }
+    #siteHeader .vp-search-label, #siteHeader #openCmdSearchBtn kbd { display: none !important; }
+    #siteHeader #openMobileMenuBtn { display: inline-flex !important; }
+  }
+
+  @media (max-width: 639.98px) {
+    #siteHeader { width: calc(100% - 16px) !important; margin: 6px auto 8px !important; }
+    #siteHeader .header-inner { min-height: 56px; padding: .25rem .4rem !important; gap: .3rem !important; }
+    #siteHeader .logo-3d-medallion { width: 2.2rem !important; height: 2.2rem !important; }
+    #siteHeader .vp-header-brand { gap: .4rem !important; }
+    #siteHeader .vp-brand-wordmark { font-size: clamp(.88rem, 3.8vw, 1.05rem) !important; letter-spacing: -.025em !important; }
+    #siteHeader .vp-brand-tagline { display: none !important; }
+    #siteHeader .header-actions { gap: .22rem !important; }
+    #siteHeader .header-actions > button { min-height: 42px; }
+    #siteHeader #openCmdSearchBtn { width: 40px; min-width: 40px; }
+    #siteHeader .vp-login-btn { min-width: 44px; padding-inline: .5rem !important; font-size: 11px !important; }
+    #siteHeader #openCartBtn { min-width: 52px; padding-inline: .5rem !important; gap: .25rem; font-size: 11px !important; }
+    #siteHeader #openCartBtn #cartCountBadge { padding-inline: .32rem !important; }
+    #siteHeader #openMobileMenuBtn { width: 42px; min-width: 42px; flex-basis: 42px; padding: .45rem !important; }
+    #siteHeader .vp-header-search-popover:not([hidden]) { right: -88px; }
+  }
+  @media (max-width: 359.98px) {
+    #siteHeader { width: calc(100% - 8px) !important; }
+    #siteHeader .header-inner { padding-inline: .25rem !important; gap: .2rem !important; }
+    #siteHeader .logo-3d-medallion { width: 2rem !important; height: 2rem !important; }
+    #siteHeader .vp-header-brand { gap: .3rem !important; }
+    #siteHeader .vp-brand-wordmark { font-size: .86rem !important; }
+    #siteHeader .header-actions { gap: .14rem !important; }
+    #siteHeader #openCmdSearchBtn { width: 36px; min-width: 36px; }
+    #siteHeader .vp-login-btn { min-width: 40px; padding-inline: .38rem !important; font-size: 10px !important; }
+    #siteHeader #openCartBtn { min-width: 48px; padding-inline: .35rem !important; font-size: 10px !important; }
+    #siteHeader #openMobileMenuBtn { width: 38px; min-width: 38px; flex-basis: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #siteHeader .vp-header-search-popover { transition: none !important; }
+  }
+</style>
+
 </head>
 <body id="top" class="antialiased selection:bg-forest selection:text-paper">
   <a class="vp-skip-link" href="#heroMainTagline">Skip to main content</a>
@@ -1553,22 +1714,22 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
   ===================================================================== -->
   <header id="siteHeader" class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-sand no-print">
     <div class="header-inner max-w-7xl 2xl:max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      <!-- Brand Logo Badge + Wordmark -->
-      <a href="#top" class="flex items-center gap-2.5 sm:gap-3 leading-none group">
+      <!-- Zone 1: Brand -->
+      <a href="#top" class="vp-header-brand flex items-center gap-2.5 sm:gap-3 leading-none group" aria-label="Vedprabha Ayurveda home">
         <span class="logo-3d-medallion h-11 w-11 sm:h-12 sm:w-12 shrink-0 rounded-2xl border-2 border-[#D4AF37]/65 flex items-center justify-center p-1">
           <img alt="Ved Prabha™ Logo" class="vp-brand-logo w-full h-full object-contain rounded-xl" />
         </span>
-        <span class="flex flex-col">
-          <span class="whitespace-nowrap font-editorial text-lg sm:text-xl font-semibold tracking-tight">
+        <span class="flex flex-col min-w-0">
+          <span class="vp-brand-wordmark whitespace-nowrap font-editorial text-lg sm:text-xl font-semibold tracking-tight">
             <span class="text-herb">Ved</span><span class="text-forest">prabha</span>
-            <span class="text-ink font-medium">Ayurveda</span><sup class="text-[9px] text-muted ml-0.5">TM</sup>
+            <span class="vp-brand-ayurveda text-ink font-medium">Ayurveda</span><sup class="text-[9px] text-muted ml-0.5">TM</sup>
           </span>
-          <span class="font-hindi text-[11px] text-muted mt-0.5">वेदप्रभा आयुर्वेदिक · पंचकर्म एवं चिकित्सा</span>
+          <span class="vp-brand-tagline font-hindi text-[11px] text-muted mt-0.5">वेदप्रभा आयुर्वेदिक · पंचकर्म एवं चिकित्सा</span>
         </span>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden xl:flex items-center gap-6 text-sm text-ink/85" aria-label="Primary Navigation">
+      <!-- Zone 2: Primary navigation (desktop only) -->
+      <nav class="vp-primary-nav hidden xl:flex items-center gap-4 text-sm text-ink/85" aria-label="Primary Navigation">
         <a href="#top" class="nav-link is-active hover:text-forest transition">Home</a>
         <a href="#ayurveda" class="nav-link hover:text-forest transition">Tridosha</a>
         <a href="#therapies" class="nav-link hover:text-forest transition">Therapies</a>
@@ -1576,17 +1737,25 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         <a href="#sequence" class="nav-link hover:text-forest transition">Panchakarma</a>
         <a href="#consultation" class="nav-link hover:text-forest transition">Consultation</a>
         <button id="openContactBtn" type="button" class="nav-link hover:text-forest transition">Contact</button>
+        <a href="#vp-journal" class="nav-link hover:text-forest transition">Education</a>
       </nav>
 
-      <!-- Header Actions -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5">
-        <button id="openCmdSearchBtn" type="button" class="inline-flex items-center gap-2 px-3 py-2 rounded-full border border-sand bg-linen/70 hover:border-[#F4D59B] text-ink text-xs font-medium transition" aria-label="Open Command Search (Ctrl+K)">
-          <svg class="w-4 h-4 text-herb" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
-          </svg>
-          <span class="hidden sm:inline text-muted">Search</span>
-          <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] rounded bg-paper border border-sand text-forest font-mono">⌘K</kbd>
-        </button>
+      <!-- Zone 3: Actions. Under 1280px, only Search, Login, Plan and Menu remain visible. -->
+      <div class="header-actions flex items-center gap-1.5 sm:gap-2.5">
+        <div class="vp-header-search">
+          <button id="openCmdSearchBtn" type="button" class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-full border border-sand bg-linen/70 hover:border-[#F4D59B] text-ink text-xs font-medium transition" aria-label="Expand search" aria-expanded="false" aria-controls="headerQuickSearchPanel">
+            <svg class="w-4 h-4 text-herb" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" />
+            </svg>
+            <span class="vp-search-label text-muted">Search</span>
+            <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] rounded bg-paper border border-sand text-forest font-mono">⌘K</kbd>
+          </button>
+          <form id="headerQuickSearchPanel" class="vp-header-search-popover" role="search" hidden>
+            <label class="sr-only" for="headerQuickSearchInput">Search Vedprabha Ayurveda</label>
+            <input id="headerQuickSearchInput" type="search" placeholder="Search treatments, therapies…" autocomplete="off" />
+            <button id="headerQuickSearchClose" type="button" aria-label="Close search">✕</button>
+          </form>
+        </div>
 
         <button id="languageToggle" type="button" aria-label="Switch website language" class="inline-flex items-center gap-1 border border-sand text-forest bg-paper hover:bg-linen px-3 py-2 rounded-full text-xs font-semibold transition whitespace-nowrap">
           <span>हिंदी</span><span class="opacity-40">/</span><span class="font-bold">EN</span>
@@ -1602,7 +1771,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
           <span id="ordersCountBadge" class="bg-herbLight text-herb text-[11px] font-semibold px-1.5 py-0.5 rounded-full">0</span>
         </button>
 
-        <button type="button" class="vp-settings-btn hidden lg:inline-flex p-2 rounded-full border border-sand bg-paper hover:border-[#D4AF37] text-forest transition" aria-label="Settings"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
+        <button type="button" class="vp-settings-btn hidden lg:inline-flex p-2 rounded-full border border-sand bg-paper hover:border-[#D4AF37] text-forest transition" aria-label="Settings"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></button>
         <button type="button" class="vp-login-btn hidden lg:inline-flex items-center gap-1.5 border border-[#D4AF37] bg-paper hover:bg-linen text-forest text-xs font-semibold px-3 py-2 rounded-full transition whitespace-nowrap">Login</button>
 
         <button id="openCartBtn" type="button" class="btn-shine btn-3d inline-flex items-center gap-2 bg-forest hover:bg-forestDark text-paper text-xs sm:text-sm font-medium px-3.5 sm:px-4 py-2.5 rounded-full transition">
@@ -1610,8 +1779,8 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
           <span id="cartCountBadge" class="bg-paper text-forest text-xs font-bold px-2 py-0.5 rounded-full">0</span>
         </button>
 
-        <button id="openMobileMenuBtn" type="button" class="xl:hidden p-2.5 rounded-full border border-sand hover:border-forest text-ink transition" aria-label="Open menu">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button id="openMobileMenuBtn" type="button" class="xl:hidden p-2.5 rounded-full border border-sand hover:border-forest text-ink transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenuDrawer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
         </button>
@@ -2783,6 +2952,14 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
           <button type="button" class="vp-login-btn flex items-center gap-1.5 py-1.5 text-forest font-semibold">Login</button>
           <button type="button" class="vp-settings-btn text-left py-1.5 hover:text-forest">⚙ Settings</button>
         </nav>
+        <div class="vp-drawer-actions" aria-label="More website actions">
+          <p class="vp-drawer-actions-title">Quick actions</p>
+          <div class="vp-drawer-action-grid">
+            <button id="mobileLanguageToggle" type="button" class="vp-drawer-action">हिंदी / EN</button>
+            <button id="mobileWishlistBtn" type="button" class="vp-drawer-action"><span aria-hidden="true">♥</span> Saved therapies</button>
+            <button id="mobilePlanBtn" type="button" class="vp-drawer-action vp-drawer-action-primary">Plan <span id="mobileCartCountBadge">0</span></button>
+          </div>
+        </div>
       </div>
       <div class="text-xs text-muted border-t border-sand pt-4">
         <p class="font-semibold text-ink">Indore Clinic</p>
@@ -4499,14 +4676,52 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
       document.getElementById('openMobileMenuBtn')?.addEventListener('click', () => openModal('mobileMenuDrawer'));
       document.getElementById('closeMobileMenuBtn')?.addEventListener('click', () => closeModal('mobileMenuDrawer'));
       document.getElementById('mobileMenuBackdrop')?.addEventListener('click', () => closeModal('mobileMenuDrawer'));
+      document.getElementById('mobileLanguageToggle')?.addEventListener('click', () => {
+        closeModal('mobileMenuDrawer');
+        document.getElementById('languageToggle')?.click();
+      });
+      document.getElementById('mobileWishlistBtn')?.addEventListener('click', () => {
+        closeModal('mobileMenuDrawer');
+        document.getElementById('openWishlistBtn')?.click();
+      });
+      document.getElementById('mobilePlanBtn')?.addEventListener('click', () => {
+        closeModal('mobileMenuDrawer');
+        document.getElementById('openCartBtn')?.click();
+      });
 
       document.getElementById('closeQuickViewBtn')?.addEventListener('click', () => closeModal('quickViewModal'));
       document.getElementById('quickViewBackdrop')?.addEventListener('click', () => closeModal('quickViewModal'));
 
-      document.getElementById('openCmdSearchBtn')?.addEventListener('click', () => {
-        renderCmdSearch('');
+      const headerSearchToggle = document.getElementById('openCmdSearchBtn');
+      const headerSearchPanel = document.getElementById('headerQuickSearchPanel');
+      const headerSearchInput = document.getElementById('headerQuickSearchInput');
+      const closeHeaderSearch = () => {
+        if (headerSearchPanel) headerSearchPanel.hidden = true;
+        headerSearchToggle?.setAttribute('aria-expanded', 'false');
+      };
+      headerSearchToggle?.addEventListener('click', () => {
+        const opening = !!headerSearchPanel?.hidden;
+        if (headerSearchPanel) headerSearchPanel.hidden = !opening;
+        headerSearchToggle.setAttribute('aria-expanded', String(opening));
+        if (opening) setTimeout(() => headerSearchInput?.focus(), 30);
+      });
+      document.getElementById('headerQuickSearchClose')?.addEventListener('click', closeHeaderSearch);
+      headerSearchPanel?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const query = (headerSearchInput?.value || '').trim();
+        closeHeaderSearch();
+        renderCmdSearch(query);
         openModal('cmdSearchModal');
-        setTimeout(() => document.getElementById('cmdSearchInput')?.focus(), 50);
+        setTimeout(() => {
+          const modalInput = document.getElementById('cmdSearchInput');
+          if (modalInput) { modalInput.value = query; renderCmdSearch(query); modalInput.focus(); }
+        }, 50);
+      });
+      headerSearchInput?.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') { event.preventDefault(); closeHeaderSearch(); headerSearchToggle?.focus(); }
+      });
+      document.addEventListener('pointerdown', (event) => {
+        if (!event.target.closest('.vp-header-search')) closeHeaderSearch();
       });
       document.getElementById('closeCmdSearchBtn')?.addEventListener('click', () => closeModal('cmdSearchModal'));
       document.getElementById('cmdSearchBackdrop')?.addEventListener('click', () => closeModal('cmdSearchModal'));
@@ -5395,11 +5610,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hero) hero.classList.add('vp-premium-hero');
 
   // Keep the existing primary navigation and quick drawer, adding links to the new sections.
-  const mainNav = document.querySelector('#siteHeader nav[aria-label="Primary Navigation"]');
-  if (mainNav && !mainNav.querySelector('[href="#vp-location"]')) {
-    const link = (href, text) => { const a = document.createElement('a'); a.href = href; a.className = 'nav-link hover:text-forest transition'; a.textContent = text; return a; };
-    mainNav.append(link('#vp-location', 'Location'));
-  }
+  // Location stays in the drawer/footer so the desktop primary nav remains a balanced eight-link row.
   const drawerNav = document.querySelector('#mobileMenuDrawer nav');
   if (drawerNav && !drawerNav.querySelector('[href="#vp-journal"]')) {
     [['#vp-treatment-guides','Treatment Guides'],['#vp-journal','Ayurveda Journal'],['#vp-faq-assistant','FAQ Help'],['#vp-location','Clinic Location']].forEach(([href,label]) => {
@@ -5436,7 +5647,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return heading && /[\u0900-\u097F]/.test(heading.textContent) ? 'hi' : 'en';
   }
   const oldTranslations = {
-    'Home':'मुखपृष्ठ','Tridosha':'त्रिदोष','Therapies':'चिकित्साएँ','Therapy Finder':'उपचार खोजें','Panchakarma':'पंचकर्म','Consultation':'परामर्श','Contact':'संपर्क','Guides':'मार्गदर्शिका','Journal':'जर्नल','Location':'स्थान','Indore Consultation':'इंदौर परामर्श','Request an Appointment':'अपॉइंटमेंट का अनुरोध','Treatment Guides':'उपचार मार्गदर्शिका','Ayurveda Journal':'आयुर्वेद जर्नल','FAQ Help':'सामान्य प्रश्न','Clinic Location':'क्लिनिक का स्थान','My Bookings / Track':'मेरी बुकिंग / स्थिति','Login':'लॉग इन'
+    'Home':'मुखपृष्ठ','Tridosha':'त्रिदोष','Therapies':'चिकित्साएँ','Therapy Finder':'उपचार खोजें','Panchakarma':'पंचकर्म','Consultation':'परामर्श','Contact':'संपर्क','Guides':'मार्गदर्शिका','Journal':'जर्नल','Location':'स्थान','Indore Consultation':'इंदौर परामर्श','Request an Appointment':'अपॉइंटमेंट का अनुरोध','Treatment Guides':'उपचार मार्गदर्शिका','Ayurveda Journal':'आयुर्वेद जर्नल','FAQ Help':'सामान्य प्रश्न','Clinic Location':'क्लिनिक का स्थान','My Bookings / Track':'मेरी बुकिंग / स्थिति','Login':'लॉग इन','Education':'शिक्षा'
   };
   const oldEnglish = new Map(Object.entries(oldTranslations).map(([en,hi]) => [hi,en]));
   function applyLanguage(lang) {
@@ -5579,18 +5790,32 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 })();
 </script>
+
+<script id="vp-header-layout-enhancements">
+(() => {
+  'use strict';
+  const byId = (id) => document.getElementById(id);
+  const openMenu = byId('openMobileMenuBtn');
+  const drawer = byId('mobileMenuDrawer');
+  const syncMenuState = () => openMenu?.setAttribute('aria-expanded', String(!!drawer && !drawer.classList.contains('hidden')));
+  if (openMenu && drawer) {
+    const observer = new MutationObserver(syncMenuState);
+    observer.observe(drawer, { attributes: true, attributeFilter: ['class'] });
+    syncMenuState();
+  }
+  const copyCartCount = () => {
+    const source = byId('cartCountBadge');
+    const target = byId('mobileCartCountBadge');
+    if (source && target) target.textContent = source.textContent.trim() || '0';
+  };
+  if (byId('cartCountBadge')) {
+    new MutationObserver(copyCartCount).observe(byId('cartCountBadge'), { childList: true, characterData: true, subtree: true });
+    copyCartCount();
+  }
+})();
+</script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
 
 
 
