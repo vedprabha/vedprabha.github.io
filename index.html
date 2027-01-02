@@ -1944,7 +1944,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         <div class="flex flex-wrap gap-3 pt-1">
           <a href="https://youtube.com/@healingwithvedprabha?si=5cIUoDeGcCuAMfiV" target="_blank" rel="noopener" class="text-[#F4D59B] hover:underline">YouTube</a>
           <a href="https://www.instagram.com/healingwithvedprabha?jplx=MWI1bGoxdjR1ZjA0cg==" target="_blank" rel="noopener" class="text-[#F4D59B] hover:underline">Instagram</a>
-          <a href="https://www.google.com/maps?ll=22.642643,75.837891&z=10&t=m&hl=en-GB&gl=US&mapclient=embed&q=374,silver+star+city+,sllicon++city+indore" target="_blank" rel="noopener" class="text-[#F4D59B] hover:underline">Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=374%20Silver%20Star%20City%2C%20Silicon%20City%2C%20Indore%2C%20Madhya%20Pradesh" target="_blank" rel="noopener" class="text-[#F4D59B] hover:underline">Google Maps</a>
         </div>
       </div>
     </div>
@@ -1957,6 +1957,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
     <div data-vclose class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
     <div class="vp-box bg-paper border border-[#D4AF37]/60 rounded-3xl shadow-2xl p-6 space-y-4">
       <div class="flex items-center justify-between"><h3 id="vpAuthTitle" class="font-editorial text-2xl font-medium text-ink"></h3><button type="button" data-vclose class="px-3 py-1.5 rounded-full border border-sand text-sm" aria-label="Close">✕</button></div>
+      <p class="rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">This profile is stored in this browser unless the site owner connects Firebase. It is not a secure medical portal; do not store sensitive health information here. Appointment requests still require confirmation from the clinic.</p>
       <div id="vpTabs"><div class="vp-seg text-xs"><button type="button" data-vtab="in">Sign In</button><button type="button" data-vtab="up">Create Account</button></div></div>
       <form id="vpIn" novalidate class="space-y-3"><input name="phone" class="vp-in text-sm" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number"><input name="pin" class="vp-in text-sm" type="password" inputmode="numeric" maxlength="4" placeholder="4-digit PIN" aria-label="4-digit PIN"><p class="vp-err text-xs text-red-600 font-medium" role="alert"></p><button type="submit" class="btn-shine btn-phosphor-cta w-full py-3 rounded-full text-sm font-semibold transition">Sign In</button><button type="button" data-vclose class="vp-alt text-xs">Continue as Guest</button></form>
       <form id="vpUp" novalidate class="space-y-3"><input name="fullname" class="vp-in text-sm" placeholder="Full name" aria-label="Full name"><input name="phone" class="vp-in text-sm" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" aria-label="Mobile number">
@@ -2031,7 +2032,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
   </div>
 
   <!-- =====================================================================
-       MY BOOKINGS & LIVE 4-STAGE APPOINTMENT TRACKER MODAL
+       MY APPOINTMENT REQUESTS MODAL
   ===================================================================== -->
   <div id="ordersModal" class="fixed inset-0 z-50 hidden no-print">
     <div id="ordersBackdrop" class="absolute inset-0 bg-ink/50 backdrop-blur-[2px]"></div>
@@ -2040,14 +2041,14 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         <div class="flex items-center justify-between gap-4 border-b border-sand pb-4">
           <div>
             <p class="text-xs uppercase tracking-[0.16em] text-herb font-semibold">Indore Clinic Appointments</p>
-            <h3 class="font-editorial text-2xl font-medium text-ink">Track &amp; Manage Bookings</h3>
+            <h3 class="font-editorial text-2xl font-medium text-ink">Appointment Requests</h3>
           </div>
           <button id="closeOrdersBtn" type="button" class="p-2 rounded-full border border-sand hover:border-forest text-sm" aria-label="Close bookings">✕</button>
         </div>
 
-        <!-- Live Booking ID Tracker Input -->
+        <!-- Local Appointment Request Lookup -->
         <div class="rounded-2xl bg-linen border border-sand p-4 space-y-3">
-          <label for="trackOrderIdInput" class="text-xs font-semibold text-forest block">Track by Booking ID (e.g. VP-APT-XXXX)</label>
+          <label for="trackOrderIdInput" class="text-xs font-semibold text-forest block">Find a request saved on this device</label>
           <div class="flex gap-2">
             <input id="trackOrderIdInput" type="text" placeholder="Enter Booking ID..." class="flex-1 bg-paper border border-sand rounded-xl px-3.5 py-2 text-xs focus:outline-none focus:border-forest" />
             <button id="trackOrderBtn" type="button" class="px-4 py-2 rounded-xl bg-forest hover:bg-forestDark text-paper text-xs font-semibold transition">Track</button>
@@ -2146,14 +2147,14 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         <div class="grid grid-cols-3 gap-2.5 text-center text-xs font-medium">
           <a href="https://youtube.com/@healingwithvedprabha?si=5cIUoDeGcCuAMfiV" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-2 text-ink transition">YouTube</a>
           <a href="https://www.instagram.com/healingwithvedprabha?jplx=MWI1bGoxdjR1ZjA0cg==" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-2 text-ink transition">Instagram</a>
-          <a href="https://www.google.com/maps?ll=22.642643,75.837891&z=10&t=m&hl=en-GB&gl=US&mapclient=embed&q=374,silver+star+city+,sllicon++city+indore" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-2 text-ink transition">Google Maps</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=374%20Silver%20Star%20City%2C%20Silicon%20City%2C%20Indore%2C%20Madhya%20Pradesh" target="_blank" rel="noopener" class="rounded-xl bg-linen border border-sand hover:border-forest py-3 px-2 text-ink transition">Google Maps</a>
         </div>
       </div>
     </div>
   </div>
 
   <!-- =====================================================================
-       3-STEP THERAPY BOOKING MODAL (PATIENT & SLOT -> PAYMENT -> CONFIRMED)
+       3-STEP APPOINTMENT REQUEST MODAL (PATIENT & SLOT -> REVIEW -> REQUEST SAVED)
   ===================================================================== -->
   <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
     <div id="checkoutBackdrop" class="absolute inset-0 bg-black/70 backdrop-blur-sm no-print"></div>
@@ -2173,7 +2174,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-semibold no-print">
           <div id="stepPill1" class="py-2 rounded-xl bg-forest text-paper">1. Patient &amp; Slot</div>
           <div id="stepPill2" class="py-2 rounded-xl bg-linen text-muted border border-sand">2. Confirmation</div>
-          <div id="stepPill3" class="py-2 rounded-xl bg-linen text-muted border border-sand">3. Booked Pass</div>
+          <div id="stepPill3" class="py-2 rounded-xl bg-linen text-muted border border-sand">3. Request Saved</div>
         </div>
 
         <!-- STEP 1: Patient & Appointment Slot Form -->
@@ -2244,21 +2245,21 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
               <input type="radio" name="paymentMethod" value="Pay at Indore Clinic" checked class="mt-1 accent-[#10B981]" />
               <div>
                 <p class="font-semibold text-ink">Pay at Clinic (Recommended)</p>
-                <p class="text-muted mt-0.5">Reserve your suite now and settle via Cash, Card, or UPI at our Indore reception.</p>
+                <p class="text-muted mt-0.5">After the clinic confirms your appointment, settle by Cash, Card, or UPI at the Indore reception.</p>
               </div>
             </label>
             <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-sand bg-linen/60 cursor-pointer hover:border-forest transition">
               <input type="radio" name="paymentMethod" value="UPI Advance (vedprabha@upi)" class="mt-1 accent-[#10B981]" />
               <div class="flex-1">
                 <p class="font-semibold text-ink">UPI Advance Booking</p>
-                <p class="text-muted mt-0.5">Priority slot lock via GPay, PhonePe, or Paytm to <strong class="text-forest">vedprabha@upi</strong></p>
+                <p class="text-muted mt-0.5">Only transfer an advance after the clinic confirms availability and verifies the UPI details with you. <strong class="text-forest">vedprabha@upi</strong></p>
                 <button id="copyUpiBtn" type="button" class="mt-2 px-3 py-1 rounded-full bg-paper border border-sand hover:border-forest text-[11px] font-semibold text-forest transition">Copy UPI ID ⧉</button>
               </div>
             </label>
           </div>
 
           <p class="text-[11px] text-muted bg-herbLight/70 border border-herb/20 rounded-xl px-3.5 py-2">
-            By clicking <strong>Okay &amp; Open WhatsApp</strong>, your appointment pass will be created and WhatsApp will open automatically with your name, date, time, and selected treatments pre-filled.
+            This creates a request saved in your browser; it does not reserve a slot or process payment. WhatsApp opens with your details so the clinic can confirm availability and payment directly.
           </p>
 
           <div class="flex gap-3 pt-1">
@@ -2267,7 +2268,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
           </div>
         </div>
 
-        <!-- STEP 3: Confirmed Appointment Pass & Printable Receipt -->
+        <!-- STEP 3: Local Appointment Request Summary -->
         <div id="checkoutStep3" class="hidden space-y-4">
           <div id="printableReceiptArea" class="rounded-2xl bg-linen border border-sand p-5 space-y-4">
             <div class="flex items-center justify-between border-b border-sand pb-3">
@@ -2275,17 +2276,17 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
                 <img alt="Ved Prabha™ Logo" class="vp-brand-logo w-10 h-10 object-contain rounded-xl bg-white p-1 border border-[#D4AF37]/60" />
                 <div>
                   <p class="font-editorial text-lg font-semibold text-ink">Vedprabha Ayurveda</p>
-                  <p class="text-[11px] text-herb font-semibold">Appointment Confirmed · Indore Chikitsalaya Pass</p>
+                  <p class="text-[11px] text-forest font-semibold">Appointment Request · Awaiting Clinic Confirmation</p>
                 </div>
               </div>
-              <span class="px-2.5 py-1 rounded-full bg-herbLight text-herb text-xs font-bold">✓ Booked</span>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">Request Saved</span>
             </div>
             <div id="confirmedReceiptDetails" class="space-y-3"></div>
           </div>
 
           <div class="flex flex-col sm:flex-row gap-2.5 no-print">
             <button id="printReceiptBtn" type="button" class="flex-1 py-3 rounded-full border border-sand bg-linen hover:border-forest text-xs sm:text-sm font-semibold text-ink transition">
-              Print / Save Pass
+              Print / Save Request
             </button>
             <a id="dispatchWaOrderBtn" href="#" target="_blank" rel="noopener" class="btn-shine flex-1 py-3 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white text-center text-xs sm:text-sm font-semibold transition">
               Confirm on WhatsApp →
@@ -2680,6 +2681,49 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         draftPatient: null
       };
 
+      // Local storage can be edited by the visitor or contain old/corrupt data.
+      // Rebuild catalog entries from known products and never trust stored names/prices.
+      function normalizeCatalogLine(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const item = ALL_ITEMS.find((x) => x.id === raw.id);
+        if (!item) return null;
+        const pack = String(raw.pack || item.options[0].label).slice(0, 60);
+        const option = item.options.find((o) => o.label === pack);
+        const customDays = /^(?:[1-9]|1[0-4])-Day Protocol$/.test(pack) ? Number(pack.match(/^([0-9]+)/)[1]) : 0;
+        if (!option && !customDays) return null;
+        const subscribe = raw.subscribe === true && !!option;
+        const basePrice = option ? option.price : customDays * 150;
+        const qty = Math.max(1, Math.min(50, Math.floor(Number(raw.qty) || 1)));
+        return { id: item.id, name: item.name, pack, price: subscribe ? Math.round(basePrice * 0.9) : basePrice, qty, subscribe };
+      }
+      state.cart = (Array.isArray(state.cart) ? state.cart : []).map(normalizeCatalogLine).filter(Boolean).slice(0, 100);
+      state.wishlist = [...new Set((Array.isArray(state.wishlist) ? state.wishlist : []).filter((id) => ALL_ITEMS.some((x) => x.id === id)))];
+      state.reviews = (Array.isArray(state.reviews) ? state.reviews : DEFAULT_REVIEWS).filter((r) => r && typeof r === 'object')
+        .slice(0, 100).map((r, i) => ({
+          id: String(r.id || `review-${i}`).slice(0, 60),
+          author: String(r.author || 'Guest').slice(0, 80),
+          stars: Math.max(1, Math.min(5, Math.round(Number(r.stars) || 5))),
+          tag: r.tag === 'therapy' ? 'therapy' : 'general',
+          text: String(r.text || '').slice(0, 700)
+        })).filter((r) => r.text.length > 0);
+      state.bookings = (Array.isArray(state.bookings) ? state.bookings : []).filter((b) => b && typeof b === 'object' && Array.isArray(b.items))
+        .slice(0, 100).map((b) => ({
+          id: String(b.id || '').slice(0, 60),
+          name: String(b.name || '').slice(0, 100),
+          phone: String(b.phone || '').replace(/\D/g, '').slice(0, 10),
+          age: String(b.age || '').slice(0, 3),
+          gender: String(b.gender || '').slice(0, 30),
+          date: String(b.date || '').slice(0, 20),
+          slot: String(b.slot || '').slice(0, 30),
+          mode: String(b.mode || '').slice(0, 80),
+          note: String(b.note || '').slice(0, 500),
+          payment: String(b.payment || 'Pay at Indore Clinic').slice(0, 80),
+          discount: Math.max(0, Math.min(100000, Number(b.discount) || 0)),
+          total: Math.max(0, Math.min(1000000, Number(b.total) || 0)),
+          items: b.items.map(normalizeCatalogLine).filter(Boolean).slice(0, 30),
+          createdAt: String(b.createdAt || '').slice(0, 40)
+        })).filter((b) => b.id && b.name && b.phone.length === 10 && b.items.length);
+
       function saveState() {
         try {
           localStorage.setItem('vp_clinic_plan_v2', JSON.stringify(state.cart));
@@ -2699,6 +2743,18 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         return '₹' + Math.round(Number(num) || 0).toLocaleString('en-IN');
       }
 
+      // Escape all user-controlled or browser-stored values before placing them in innerHTML.
+      function escapeHTML(value) {
+        return String(value ?? '').replace(/[&<>\"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;'
+        })[ch]);
+      }
+
+      function localDateISO(date = new Date()) {
+        const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+        return local.toISOString().slice(0, 10);
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('vpToast');
@@ -2713,19 +2769,25 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         }, 2800);
       }
 
-      function copyText(text, successMsg) {
+      async function copyText(text, successMsg) {
         try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(String(text));
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = String(text);
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const copied = document.execCommand('copy');
+            ta.remove();
+            if (!copied) throw new Error('Clipboard unavailable');
+          }
           showToast(successMsg || 'Copied!');
         } catch {
-          showToast(successMsg || 'Copied: ' + text);
+          showToast('Could not copy automatically. Please select and copy the text manually.');
         }
       }
 
@@ -2814,6 +2876,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
               <span class="text-[11px] font-semibold uppercase tracking-wider text-herb">Live Recommendation</span>
               <h4 class="font-editorial text-xl font-medium text-ink">${map.label}</h4>
               <p class="text-xs text-muted leading-relaxed">${map.desc}</p>
+            <p class="text-[11px] text-muted">This self-check is informational only, not a diagnosis or a determination that a therapy is suitable. Please consult a qualified clinician.</p>
             </div>
             <button type="button" data-add-id="${map.therapyId}" data-selected-weight="${map.pack}" class="add-to-cart-btn btn-shine shrink-0 px-5 py-2.5 rounded-full bg-forest hover:bg-forestDark text-paper text-xs font-semibold transition">
               ${map.cta}
@@ -2855,6 +2918,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
               </div>
               <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-ink">${info.title}</h3>
               <p class="text-sm text-muted leading-relaxed">${info.summary}</p>
+              <p class="text-[11px] text-muted">This finder is informational only. A qualified clinician must assess suitability before any therapy; it does not replace medical care.</p>
               <div class="rounded-xl bg-linen/80 border border-sand p-3.5 text-xs text-ink">
                 <strong>Primary Therapy:</strong> ${info.therapyName} · <span class="text-muted">${info.note}</span>
               </div>
@@ -2989,10 +3053,10 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
             (r) => `
             <article class="vp-card rounded-2xl bg-paper border border-sand p-4 flex flex-col justify-between gap-3">
               <div class="space-y-1.5">
-                <p class="text-xs text-turmeric tracking-wider">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</p>
-                <p class="text-xs text-ink leading-relaxed">“${r.text}”</p>
+                <p class="text-xs text-turmeric tracking-wider">${'★'.repeat(Math.max(1, Math.min(5, Number(r.stars) || 5)))}${'☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.stars) || 5)))}</p>
+                <p class="text-xs text-ink leading-relaxed">“${escapeHTML(r.text)}”</p>
               </div>
-              <p class="text-[11px] font-semibold text-muted border-t border-sand/70 pt-2">${r.author}</p>
+              <p class="text-[11px] font-semibold text-muted border-t border-sand/70 pt-2">${escapeHTML(r.author)}</p>
             </article>
           `
           )
@@ -3027,8 +3091,8 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
                 (item, idx) => `
                 <div class="rounded-2xl bg-linen/70 border border-sand p-3.5 flex items-center justify-between gap-3">
                   <div class="min-w-0">
-                    <p class="font-medium text-sm text-ink truncate">${item.name}</p>
-                    <p class="text-[11px] text-muted">${item.pack}${item.subscribe ? ' · Pass -10%' : ''}</p>
+                    <p class="font-medium text-sm text-ink truncate">${escapeHTML(item.name)}</p>
+                    <p class="text-[11px] text-muted">${escapeHTML(item.pack)}${item.subscribe ? ' · Pass -10%' : ''}</p>
                     <p class="text-xs font-semibold text-forest mt-0.5">${formatINR(item.price)} × ${item.qty}</p>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
@@ -3078,7 +3142,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
       function buildOrderWhatsAppUrl(order) {
         const lines = [
           'Namaste Vedprabha Ayurveda! 🌿',
-          'I would like to confirm my Ayurvedic Therapy Appointment:',
+          'I would like to request an Ayurvedic therapy appointment. Please confirm availability:',
           '',
           `Booking ID: ${order.id}`,
           `Patient Name: ${order.name}`,
@@ -3104,17 +3168,17 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         if (!box) return;
         box.innerHTML = `
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <div><span class="text-muted block">Booking ID</span><strong class="text-forest font-mono">${order.id}</strong></div>
-            <div><span class="text-muted block">Date &amp; Slot</span><strong class="text-ink">${order.date} · ${order.slot}</strong></div>
-            <div><span class="text-muted block">Patient</span><strong class="text-ink">${order.name} (${order.age}y, ${order.gender})</strong></div>
-            <div><span class="text-muted block">Mobile</span><strong class="text-ink">+91 ${order.phone}</strong></div>
+            <div><span class="text-muted block">Request ID</span><strong class="text-forest font-mono">${escapeHTML(order.id)}</strong></div>
+            <div><span class="text-muted block">Date &amp; Slot</span><strong class="text-ink">${escapeHTML(order.date)} · ${escapeHTML(order.slot)}</strong></div>
+            <div><span class="text-muted block">Patient</span><strong class="text-ink">${escapeHTML(order.name)} (${escapeHTML(order.age)}y, ${escapeHTML(order.gender)})</strong></div>
+            <div><span class="text-muted block">Mobile</span><strong class="text-ink">+91 ${escapeHTML(order.phone)}</strong></div>
           </div>
           <div class="border-t border-sand pt-2.5 text-xs space-y-1">
             ${order.items
               .map(
                 (it) => `
               <div class="flex justify-between">
-                <span>${it.name} (${it.pack}) × ${it.qty}</span>
+                <span>${escapeHTML(it.name)} (${escapeHTML(it.pack)}) × ${it.qty}</span>
                 <span class="font-semibold">${formatINR(it.price * it.qty)}</span>
               </div>
             `
@@ -3122,10 +3186,10 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
               .join('')}
           </div>
           <div class="border-t border-sand pt-2.5 flex items-center justify-between text-sm font-semibold">
-            <span>Total Fee (${order.payment})</span>
+            <span>Total Fee (${escapeHTML(order.payment)})</span>
             <span class="font-editorial text-xl text-forest">${formatINR(order.total)}</span>
           </div>
-          ${order.note ? `<p class="text-[11px] text-muted bg-paper rounded-xl p-2.5 border border-sand">Note: ${order.note}</p>` : ''}
+          ${order.note ? `<p class="text-[11px] text-muted bg-paper rounded-xl p-2.5 border border-sand">Note: ${escapeHTML(order.note)}</p>` : ''}
         `;
       }
 
@@ -3135,7 +3199,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         if (state.bookings.length === 0) {
           wrap.innerHTML = `
             <div class="rounded-2xl bg-linen/60 border border-sand p-6 text-center text-xs text-muted">
-              No appointments booked on this device yet. Add any ₹150 therapy to your plan to book.
+              No appointment requests saved on this device yet. Add a therapy to start a request.
             </div>
           `;
           return;
@@ -3146,16 +3210,16 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
             <div class="rounded-2xl bg-linen/70 border border-sand p-4 space-y-2.5 text-xs">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <span class="font-mono font-bold text-forest">${b.id}</span>
-                  <span class="text-muted ml-2">${b.date} · ${b.slot}</span>
+                  <span class="font-mono font-bold text-forest">${escapeHTML(b.id)}</span>
+                  <span class="text-muted ml-2">${escapeHTML(b.date)} · ${escapeHTML(b.slot)}</span>
                 </div>
                 <span class="font-semibold text-ink">${formatINR(b.total)}</span>
               </div>
-              <p class="text-muted">${b.items.map((i) => `${i.name} ×${i.qty}`).join(', ')}</p>
+              <p class="text-muted">${b.items.map((i) => `${escapeHTML(i.name)} ×${i.qty}`).join(', ')}</p>
               <div class="flex flex-wrap gap-2 pt-1">
-                <button type="button" data-track-id="${b.id}" class="track-saved-btn px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest font-semibold text-forest">Track Status</button>
+                <button type="button" data-track-id="${escapeHTML(b.id)}" class="track-saved-btn px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest font-semibold text-forest">View Request</button>
                 <a href="${buildOrderWhatsAppUrl(b)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-full bg-[#25D366] text-white font-semibold">WhatsApp</a>
-                <button type="button" data-print-booking="${b.id}" class="print-saved-btn px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest font-medium text-ink">View Pass</button>
+                <button type="button" data-print-booking="${escapeHTML(b.id)}" class="print-saved-btn px-3 py-1.5 rounded-full bg-paper border border-sand hover:border-forest font-medium text-ink">View Request</button>
               </div>
             </div>
           `
@@ -3169,30 +3233,15 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         const found = state.bookings.find((b) => b.id.toUpperCase() === orderId.toUpperCase());
         el.classList.remove('hidden');
         if (!found) {
-          el.innerHTML = `<p class="text-xs text-red-600 font-medium">No booking found matching "${orderId}". Check your VP-APT ID.</p>`;
+          el.innerHTML = `<p class="text-xs text-red-600 font-medium">No request found matching "${escapeHTML(orderId)}". Check your request ID.</p>`;
           return;
         }
-        const steps = [
-          'Appointment Slot Reserved',
-          'BAMS Nadi & Dosha Chart Prepared',
-          'Herbal Oils & Suite Sanitized',
-          `Ready for Visit (${found.date} · ${found.slot})`
-        ];
         el.innerHTML = `
-          <p class="text-xs font-semibold text-herb">Tracking ${found.id} · ${found.name}</p>
-          <div class="space-y-2 mt-2">
-            ${steps
-              .map(
-                (st, i) => `
-              <div class="flex items-center gap-2.5 text-xs">
-                <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
-                  i < 2 ? 'bg-herb text-white' : 'bg-paper border border-sand text-muted'
-                }">${i < 2 ? '✓' : i + 1}</span>
-                <span class="${i < 2 ? 'text-ink font-medium' : 'text-muted'}">${st}</span>
-              </div>
-            `
-              )
-              .join('')}
+          <p class="text-xs font-semibold text-ink">Request ${escapeHTML(found.id)} · ${escapeHTML(found.name)}</p>
+          <div class="rounded-xl border border-sand bg-paper p-3 mt-2 space-y-1">
+            <p class="text-xs text-muted">Saved on this device: ${escapeHTML(found.date)} · ${escapeHTML(found.slot)}</p>
+            <p class="text-xs font-semibold text-forest">Waiting for clinic confirmation</p>
+            <p class="text-[11px] text-muted">This page cannot see the clinic’s live schedule or booking status. Use WhatsApp to ask the clinic to confirm your slot.</p>
           </div>
         `;
       }
@@ -3305,8 +3354,8 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         const heading = document.getElementById('checkoutStepHeading');
         const titles = {
           1: 'Step 1: Patient & Slot',
-          2: 'Step 2: Review & Confirm',
-          3: 'Step 3: Appointment Confirmed'
+          2: 'Step 2: Review Request',
+          3: 'Step 3: Request Saved'
         };
         if (heading) heading.textContent = titles[step] || titles[1];
         [1, 2, 3].forEach((n) => {
@@ -3762,7 +3811,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         }
         const dateInp = document.getElementById('coDate');
         if (dateInp && !dateInp.value) {
-          const today = new Date().toISOString().split('T')[0];
+          const today = localDateISO();
           dateInp.min = today;
           dateInp.value = today;
         }
@@ -3790,9 +3839,12 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         const note = document.getElementById('coNote')?.value.trim() || '';
         const err = document.getElementById('coStep1Error');
 
-        if (!name || phone.length !== 10 || !age || !date) {
+        const today = localDateISO();
+        const dateInput = document.getElementById('coDate');
+        if (dateInput) dateInput.min = today;
+        if (!name || phone.length !== 10 || !age || !date || date < today) {
           if (err) {
-            err.textContent = 'Please enter your name, valid 10-digit mobile number, age, and preferred date.';
+            err.textContent = 'Please enter your name, valid 10-digit mobile number, age, and a date that is today or later.';
             err.classList.remove('hidden');
           }
           return;
@@ -3807,15 +3859,15 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
           revBox.innerHTML = `
             <p class="font-semibold text-forest uppercase tracking-wider text-[11px]">Confirm Your Details</p>
             <div class="grid grid-cols-2 gap-1.5 text-xs">
-              <p><span class="text-muted">Name:</span> <strong>${name}</strong></p>
-              <p><span class="text-muted">Mobile:</span> <strong>+91 ${phone}</strong></p>
-              <p><span class="text-muted">Age/Gender:</span> <strong>${age}y / ${gender}</strong></p>
-              <p><span class="text-muted">Date &amp; Time:</span> <strong>${date} · ${slot}</strong></p>
+              <p><span class="text-muted">Name:</span> <strong>${escapeHTML(name)}</strong></p>
+              <p><span class="text-muted">Mobile:</span> <strong>+91 ${escapeHTML(phone)}</strong></p>
+              <p><span class="text-muted">Age/Gender:</span> <strong>${escapeHTML(age)}y / ${escapeHTML(gender)}</strong></p>
+              <p><span class="text-muted">Date &amp; Time:</span> <strong>${escapeHTML(date)} · ${escapeHTML(slot)}</strong></p>
             </div>
-            <p class="text-xs"><span class="text-muted">Location:</span> <strong>${mode}</strong></p>
+            <p class="text-xs"><span class="text-muted">Location:</span> <strong>${escapeHTML(mode)}</strong></p>
             <div class="border-t border-sand pt-2 space-y-1">
               ${state.cart
-                .map((it) => `<div class="flex justify-between"><span>${it.name} (${it.pack}) × ${it.qty}</span><span class="font-semibold">${formatINR(it.price * it.qty)}</span></div>`)
+                .map((it) => `<div class="flex justify-between"><span>${escapeHTML(it.name)} (${escapeHTML(it.pack)}) × ${it.qty}</span><span class="font-semibold">${formatINR(it.price * it.qty)}</span></div>`)
                 .join('')}
             </div>
             <div class="border-t border-sand pt-2 flex justify-between font-semibold text-sm">
@@ -3834,7 +3886,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
         if (!state.draftPatient || state.cart.length === 0) return;
         const payment = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Pay at Indore Clinic';
         const { total, discount } = getCartTotals();
-        const orderId = 'VP-APT-' + Math.floor(1000 + Math.random() * 9000);
+        const orderId = 'VP-REQ-' + Date.now().toString(36).toUpperCase();
 
         const order = {
           id: orderId,
@@ -3860,7 +3912,7 @@ html.vp-still button,html.vp-still :is(button,.btn-phosphor-cta)::after{animatio
 
         setCheckoutStep(3);
         launchConfetti();
-        showToast(`Booking ${orderId} ready — opening WhatsApp...`);
+        showToast(`Request ${orderId} saved — opening WhatsApp...`);
         window.open(waUrl, '_blank', 'noopener,noreferrer');
       });
 
